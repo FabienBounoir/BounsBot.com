@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
-    background-color: #202225;
+    background-color: var(--dc-input);
     margin: 10px 0 0 0;
     padding: 10px;
     border-radius: 10px;
@@ -112,9 +112,9 @@
     flex-direction: row;
     align-items: center;
     gap: 5px;
-    background-color: #383a40;
+    background-color: var(--dc-raised);
     border-radius: 4px;
-    border: 1px solid #4d4b4b;
+    border: 1px solid var(--dc-border);
     padding: 0 0 0 10px;
     width: 100%;
 }
@@ -126,7 +126,7 @@
 
 .inputContainer input {
     all: unset;
-    background-color: #202225;
+    background-color: var(--dc-input);
     border: 0;
     border-radius: 4px;
     color: #fff;
@@ -153,12 +153,12 @@
 
 
 .inputContainer select option {
-    background-color: #202225;
+    background-color: var(--dc-input);
     color: #fff;
 }
 
 .inputContainer select option:checked {
-    background-color: #202225;
+    background-color: var(--dc-input);
     color: #fff;
     font-weight: 500;
 }
@@ -177,7 +177,7 @@
 .spacerInfraction>div {
     width: 80%;
     height: 100%;
-    background-color: #595959;
+    background-color: var(--dc-border);
     border-radius: 10px;
 
 }
@@ -196,19 +196,19 @@
 
 
 .orderSelecter button {
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     color: white;
     border: none;
     border-radius: 10px;
     font-size: 1.2rem;
     cursor: pointer;
     transition: 0.3s;
-    border: 1px solid #4d4b4b;
+    border: 1px solid var(--dc-border);
     box-sizing: border-box;
 }
 
 .orderSelecter button:hover {
-    background-color: #4d4b4b;
+    background-color: var(--dc-border);
 }
 
 .orderSelecter button:disabled {
@@ -217,12 +217,12 @@
 }
 
 .orderSelecter button:disabled:hover {
-    background-color: #33353b;
+    background-color: var(--dc-raised);
 }
 
 .automatedInfraction {
     color: white;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     border-radius: 10px;
     padding: 16px;
     display: flex;
@@ -230,7 +230,7 @@
     gap: 10px;
     align-items: center;
     place-content: space-between;
-    border: 1px solid #4d4b4b;
+    border: 1px solid var(--dc-border);
     flex-wrap: wrap;
 }
 
@@ -279,7 +279,7 @@
 
 .block .load_more_data {
     align-items: center;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     border-radius: 10px;
     margin-top: 10px;
 
@@ -352,7 +352,7 @@
 }
 
 .block table tbody tr:hover {
-    background-color: #2f3136;
+    background-color: var(--dc-sunken);
 }
 
 .block table .user {
@@ -422,7 +422,7 @@
     width: 2.5em;
     height: 2.5em;
     border-radius: 50%;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     animation: skeleton 1s infinite alternate;
 }
 
@@ -436,7 +436,7 @@
 .avatar_moderator .skeleton .skeleton-text .skeleton-text-line{
     min-width: 80px;
     min-height: 1em;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     border-radius: 4px;
     animation: skeleton 1s infinite alternate;
     font-size: 7px;
@@ -445,7 +445,7 @@
 
 @keyframes skeleton {
     0% {
-        background-color: #33353b;
+        background-color: var(--dc-raised);
     }
     100% {
         background-color: rgb(90, 89, 89)
@@ -456,7 +456,7 @@
     width: 2.5em;
     height: 2.5em;
     border-radius: 50%;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
 }
 
 .avatar_moderator>div {
@@ -595,7 +595,7 @@ svg.disableSVGButton {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
-    background: #212125;
+    background: var(--dc-sunken);
 }
 
 .roleElements {
@@ -607,7 +607,7 @@ svg.disableSVGButton {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
-    background: #212125;
+    background: var(--dc-sunken);
 }
 
 .roleElements select{
@@ -672,7 +672,7 @@ svg.disableSVGButton {
     padding: 5px 10px;
     text-wrap: nowrap;
     text-overflow: ellipsis;
-    background-color: #212125;
+    background-color: var(--dc-sunken);
     cursor: pointer;
     user-select: none;
 }
@@ -738,7 +738,7 @@ svg.disableSVGButton {
     appearance: none;
     width: 100%;
     height: 8px;
-    background: white;
+    background: var(--dc-active);
     outline: none;
     -webkit-transition: .2s;
     transition: opacity .2s;
@@ -769,7 +769,7 @@ svg.disableSVGButton {
     width: 100%;
     height: 8px;
     border-radius: 5px;
-    background: white;
+    background: var(--dc-active);
     outline: none;
     -webkit-transition: .2s;
     transition: opacity .2s;
@@ -817,7 +817,7 @@ svg.disableSVGButton {
 input[type="radio"] {
     -webkit-appearance: none;
     appearance: none;
-    background-color: #fff;
+    background-color: var(--dc-active);
     margin: 0;
 
     font: inherit;
@@ -937,7 +937,7 @@ input[type="radio"]:checked::before {
     margin: 0;
     padding: 0;
     color: #fff;
-    border-bottom: 1px solid #4d4b4b;
+    border-bottom: 1px solid var(--dc-border);
 }
 
 .file-attente {
@@ -1003,7 +1003,7 @@ input[type="radio"]:checked::before {
 
 .playing-bar {
     grid-area: player;
-    background-color: #2e3137;
+    background-color: var(--dc-raised);
     height: 90px;
     border: 1px solid var(--color-principal);
     border-radius: 10px;
@@ -1133,7 +1133,7 @@ input[type="radio"]:checked::before {
     position: relative;
     line-height: 22px;
     min-height: 22px;
-    color: #72767d;
+    color: var(--dc-muted);
     white-space: break-spaces;
     margin: 0;
 }
@@ -1161,7 +1161,7 @@ input[type="radio"]:checked::before {
 
 .demo .message .content .header_info .timestamp {
     font-size: 12px;
-    color: #72767d;
+    color: var(--dc-muted);
     margin-left: 5px;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -1184,6 +1184,7 @@ input[type="radio"]:checked::before {
 }
 
 .demo .message .content .message_content pre {
+    font-family: inherit;
     text-align: left;
     color: #fff;
     line-break: anywhere;
@@ -1200,7 +1201,7 @@ input[type="radio"]:checked::before {
 .sendMessageContainer {
     border-radius: 5px;
     padding: 10px;
-    background-color: #14171d;
+    background-color: var(--dc-sunken);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -1210,7 +1211,7 @@ input[type="radio"]:checked::before {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: #36393f;
+    background-color: var(--dc-main);
     padding: 10px;
     border-radius: 5px;
     max-width: 650px;
@@ -1313,7 +1314,7 @@ input[type="radio"]:checked::before {
     margin: 0;
     padding: 1em 0.5em;
     border-radius: 0.5em;
-    border: 1px solid #33353a;
+    border: 1px solid var(--dc-raised);
     color: #fff;
     font-size: 0.8em;
     font-weight: 500;
@@ -1327,7 +1328,7 @@ input[type="radio"]:checked::before {
 
 .channelForSend p:hover {
     cursor: pointer;
-    background-color: #33353a;
+    background-color: var(--dc-raised);
 }
 
 @media screen and (max-width: 1310px) {
@@ -1446,7 +1447,7 @@ input[type="radio"]:checked::before {
     flex-direction: row;
     margin: 1em 0;
 
-    border-top: 1px #4d4b4b solid;
+    border-top: 1px var(--dc-border) solid;
 }
 
 .block h5 {
@@ -1462,7 +1463,7 @@ input[type="radio"]:checked::before {
 }
 
 .tag {
-    background-color: #14171d;
+    background-color: var(--dc-sunken);
     color: #ffffff;
     font-size: 12px;
     font-weight: 600;
@@ -1473,7 +1474,7 @@ input[type="radio"]:checked::before {
 }
 
 .colorModule {
-    background-color: #14171d;
+    background-color: var(--dc-sunken);
     color: #ffffff;
     padding: 5px 10px;
     border-radius: 5px;
@@ -1586,7 +1587,7 @@ input[type="radio"]:checked::before {
     flex-wrap: wrap;
     position: relative;
     padding: 15px 15px 15px 18px;
-    background-color: #232530;
+    background-color: var(--dc-sunken);
     border-radius: 4px;
     gap: 10px;
 }
@@ -1629,9 +1630,9 @@ input[type="radio"]:checked::before {
     font-weight: 400;
     line-height: 1.5;
     color: #ffffff;
-    background-color: #414457;
+    background-color: var(--dc-input);
     background-clip: padding-box;
-    border: 1px solid #4e5459;
+    border: 1px solid var(--dc-raised);
     -webkit-appearance: none;
     appearance: none;
     border-radius: 0.25rem;
@@ -1647,7 +1648,7 @@ input[type="radio"]:checked::before {
     flex-wrap: wrap;
     position: relative;
     padding: 15px 15px 15px 18px;
-    background-color: #262834;
+    background-color: var(--dc-sunken);
     border-radius: 4px;
     gap: 10px;
     align-items: center;
@@ -1739,7 +1740,7 @@ input[type="radio"]:checked::before {
 }
 
 .saveConfig {
-    background-color: rgb(23, 24, 30);
+    background-color: var(--dc-sunken);
     padding: 12px 16px;
     display: flex;
     flex-flow: row wrap;
@@ -1753,17 +1754,19 @@ input[type="radio"]:checked::before {
     gap: 1em;
     border-radius: 8px;
     animation: breatheBorder 2s infinite linear;
-    border: 2px solid var(--color-principal)
+    border: 1px solid var(--color-principal);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .saveButton {
-    padding: 5px 15px 5px 15px;
+    padding: 9px 16px;
     color: #fff;
     background-color: var(--color-principal);
-    border-radius: 4px;
+    border-radius: 8px;
     text-decoration: none;
     position: relative;
-    font-size: 18px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -1787,14 +1790,15 @@ input[type="radio"]:checked::before {
 }
 
 .cancelButton {
-    padding: 5px 15px 5px 15px;
+    padding: 9px 16px;
     color: #fff;
     background-color: rgba(255, 255, 255, 0.05);
     ;
-    border-radius: 4px;
+    border-radius: 8px;
     text-decoration: none;
     position: relative;
-    font-size: 18px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -1845,8 +1849,9 @@ input[type="radio"]:checked::before {
 }
 
 .block {
-    background-color: #292B30;
-    border-radius: 5px;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
     margin-bottom: 1.5em;
     animation: spawn 0.5s ease-in-out;
 }
@@ -1864,8 +1869,9 @@ input[type="radio"]:checked::before {
 }
 
 .block.automargin {
-    background-color: #292B30;
-    border-radius: 5px;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
     margin-bottom: auto !important;
 }
 
@@ -1890,7 +1896,7 @@ input[type="radio"]:checked::before {
     display: block;
     width: 100%;
     height: 1px;
-    background-color: #4d4b4b;
+    background-color: var(--dc-border);
     margin: 0;
 }
 
@@ -1929,10 +1935,9 @@ input[type="radio"]:checked::before {
 }
 
 .guildModule {
-    background-color: rgb(49, 52, 66);
+    background-color: var(--dc-raised);
     border-radius: 4px;
-    box-shadow: rgb(0 0 0 / 8%) 0px 4px 4px;
-    padding: 24px;
+    padding: 16px;
     cursor: default;
     user-select: none;
     color: white;
@@ -1942,7 +1947,7 @@ input[type="radio"]:checked::before {
 }
 
 .guildModule.logbackground {
-    background-color: #292B30 !important;
+    background-color: var(--dc-card) !important;
 }
 
 .config>.guildModule .top {

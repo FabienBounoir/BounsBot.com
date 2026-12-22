@@ -1,19 +1,34 @@
+:root {
+    /* couleurs du thème sombre de Discord */
+    --dc-sunken: #121214;
+    --dc-main: #1a1a1e;
+    --dc-card: #202024;
+    --dc-raised: #29292d;
+    --dc-input: #17171a;
+    --dc-border: rgba(151, 151, 159, 0.16);
+    --dc-hover: rgba(151, 151, 159, 0.12);
+    --dc-active: rgba(151, 151, 159, 0.2);
+    --dc-text: #dfe0e2;
+    --dc-muted: #94959c;
+}
+
 .dashboard {
     display: flex;
-    background-color: #383c41;
+    background-color: var(--dc-main);
+    color: var(--dc-text);
     height: var(--dashboard-height, calc(100dvh - 60px));
     overflow-x: hidden;
 }
 
 .servers {
     min-width: 72px;
-    background-color: #202225;
+    background-color: var(--dc-sunken);
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
 
     overflow: hidden scroll;
-    padding-right: 0px;
+    padding: 10px 0 0;
 }
 
 .servers::-webkit-scrollbar {
@@ -21,8 +36,8 @@
 }
 
 .servers .list_item .guildAvatar, .userAvatar {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
@@ -33,7 +48,7 @@
 
 .servers .list_item {
     position: relative;
-    margin: 8px 0 8px;
+    margin: 0 0 8px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -49,8 +64,8 @@
 
 .servers .list_item .guildAvatar img {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     -o-object-fit: cover;
     object-fit: cover;
     pointer-events: none;
@@ -58,8 +73,8 @@
 
 .servers .list_item .userAvatar img {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     -o-object-fit: cover;
     object-fit: cover;
     pointer-events: none;
@@ -67,21 +82,21 @@
 
 .userAvatar img {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     -o-object-fit: cover;
     object-fit: cover;
     pointer-events: none;
-    border-radius: 50%;
+    border-radius: 12px;
 }
 
 .servers .list_item .guildAvatar img {
-    border-radius: 50%;
-    transition: border-radius 0.3s ease-out 0s;
+    border-radius: 12px;
+    transition: filter 0.15s ease-out;
 }
 
 .list_item:hover .guildAvatar img {
-    border-radius: 30%;
+    filter: brightness(1.15);
 }
 
 .list_item:active .guildAvatar img {
@@ -92,15 +107,11 @@
     height: 29px;
 }
 
-.list_item.active .guildAvatar img {
-    border-radius: 30%;
-}
-
 .balise {
     position: relative;
     overflow: hidden;
     width: 8px;
-    height: 48px;
+    height: 40px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -170,4 +181,42 @@
 
 .servers {
     transition: width 0.4s ease-in-out, min-width 0.4s ease-in-out, max-width 0.4s ease-in-out;
+}
+
+.dashboard h3 {
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: normal !important;
+}
+
+.dashboard .form-control,
+.dashboard .form-select {
+    background-color: var(--dc-input);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
+    color: var(--dc-text);
+}
+
+.dashboard .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394959c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.dashboard .form-control::placeholder {
+    color: var(--dc-muted);
+}
+
+.dashboard .form-control:focus,
+.dashboard .form-select:focus {
+    border-color: var(--color-principal);
+    box-shadow: none;
+}
+
+.dashboard .form-switch .form-check-input {
+    width: 40px;
+    height: 24px;
+    background-color: var(--dc-active);
+    border-color: transparent;
+    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    cursor: pointer;
 }
