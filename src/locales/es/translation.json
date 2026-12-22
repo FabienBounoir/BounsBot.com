@@ -213,7 +213,10 @@
             "utility": "Utilidades",
             "sendMessage": "Enviar Mensaje",
             "moderation": "Moderación",
-            "infractions": "Infracciones"
+            "infractions": "Infracciones",
+            "tickets": "Tickets",
+            "channels": "Canales",
+            "recurrents": "Mensajes recurrentes"
         },
         "info": {
             "text1": "¡Hola, usuario de Bouns'bot!",
@@ -408,6 +411,104 @@
             "banner": "Bouns'Bot no responde: los canales y roles mostrados son los últimos conocidos y el envío de mensajes está desactivado. Tus cambios se aplicarán cuando vuelva.",
             "saved": "Guardado. El cambio se aplicará cuando vuelva el bot.",
             "back": "¡Bouns'Bot ha vuelto!"
+        },
+        "none": "Ninguno",
+        "channel": "Canal",
+        "tickets": {
+            "category": {
+                "title": "Categoría de los tickets",
+                "description": "Dónde crear los nuevos tickets. Si está vacío: la categoría del panel."
+            },
+            "roles": {
+                "title": "Roles del equipo",
+                "description": "Estos roles ven y gestionan los tickets."
+            },
+            "ping": {
+                "title": "Avisar al equipo",
+                "description": "Menciona al equipo cuando se abre un ticket."
+            },
+            "onlineOnly": {
+                "title": "Primero los miembros en línea",
+                "description": "Solo menciona a los miembros del equipo en línea, si los hay."
+            },
+            "requestBeforeOpen": {
+                "title": "Pedir el motivo",
+                "description": "La persona explica su problema antes de abrir el ticket."
+            },
+            "transcriptChannel": {
+                "title": "Canal de transcripciones",
+                "description": "Dónde guardar una copia de los tickets cerrados."
+            },
+            "autoTranscript": {
+                "title": "Transcripción automática",
+                "description": "Guarda la copia automáticamente al cerrar."
+            },
+            "open": {
+                "title": "Tickets abiertos",
+                "empty": "No hay tickets abiertos.",
+                "see": "Ver",
+                "claimed": "En curso",
+                "waiting": "En espera"
+            },
+            "hint": "Para enviar el panel de apertura a un canal, usa /ticket setup en Discord."
+        },
+        "channels": {
+            "restriction": {
+                "title": "Canales restringidos",
+                "description": "Solo acepta un tipo de mensaje en un canal. No afecta a los moderadores."
+            },
+            "rules": {
+                "MEDIA": "Imágenes y archivos",
+                "MEDIA_LINK": "Imágenes, archivos y enlaces",
+                "EMOTE": "Emojis",
+                "SLASHCOMMAND": "Comandos",
+                "POLL": "Encuestas"
+            },
+            "thread": {
+                "title": "Hilos automáticos",
+                "description": "Abre un hilo bajo cada mensaje de estos canales."
+            },
+            "starboard": {
+                "title": "Canal del starboard",
+                "description": "Los mensajes con suficientes estrellas se copian allí."
+            },
+            "stars": {
+                "title": "Estrellas necesarias",
+                "description": "Número de ⭐ antes de copiar un mensaje."
+            },
+            "camera": {
+                "title": "Cámara",
+                "description": "Prohíbe la cámara en los canales de voz."
+            },
+            "cameraRoles": {
+                "title": "Roles autorizados",
+                "description": "Estos roles pueden encender la cámara."
+            }
+        },
+        "recurrents": {
+            "empty": "Todavía no hay mensajes recurrentes.",
+            "active": "Activo",
+            "delete": "Eliminar",
+            "new": "Nuevo mensaje",
+            "content": "Texto del mensaje",
+            "time": "La hora es la de París.",
+            "ignoreDuplicates": "No reenviar si ya es el último mensaje del canal",
+            "add": "Añadir"
+        },
+        "levels": {
+            "enabled": {
+                "title": "Sistema de niveles",
+                "description": "Los miembros ganan XP al chatear."
+            },
+            "levelUp": {
+                "title": "Mensaje de subida de nivel",
+                "description": "Dónde felicitar a un miembro que sube de nivel.",
+                "none": "No enviar",
+                "ACTUAL_CHANNEL": "En el canal donde escribe",
+                "CUSTOM_CHANNEL": "En un canal concreto",
+                "DM": "Por mensaje privado",
+                "placeholder": "¡Bravo {user}, eres nivel {level}!"
+            }
         }
     },
     "moderation": {

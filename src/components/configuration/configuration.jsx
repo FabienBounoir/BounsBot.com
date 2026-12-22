@@ -23,6 +23,9 @@ import { useStore } from "../../utils/store";
 import { useTranslation } from "react-i18next";
 import { Moderation } from "../dashboardElements/moderation";
 import { Infractions } from "../dashboardElements/infractions";
+import { Tickets } from "../dashboardElements/tickets";
+import { Channels } from "../dashboardElements/channels";
+import { Recurrents } from "../dashboardElements/recurrents";
 import ErrorBoundary from "../ErrorBoundary";
 import LoadingComponent from "../loading/LoadingComponent";
 import { clearSession } from "../../utils/API/request";
@@ -103,6 +106,16 @@ export const Configuration = (props) => {
                             "url": "levels"
                         },
                         {
+                            "name": "dashboard.menu.tickets",
+                            "url": "tickets",
+                            "new": true
+                        },
+                        {
+                            "name": "dashboard.menu.channels",
+                            "url": "channels",
+                            "new": true
+                        },
+                        {
                             "name": "dashboard.menu.logs",
                             "url": "logs"
                         },
@@ -119,6 +132,11 @@ export const Configuration = (props) => {
                 {
                     "name": "dashboard.menu.utility",
                     "elements": [
+                        {
+                            "name": "dashboard.menu.recurrents",
+                            "url": "recurrents",
+                            "new": true
+                        },
                         {
                             "name": "dashboard.menu.sendMessage",
                             "url": "guild_message"
@@ -270,7 +288,7 @@ export const Configuration = (props) => {
                 list.push(<Link key={i + "-" + j} onClick={() => triggerListServer(false)} to={`/dashboard/${activeGuild}/` + menu[i].elements[j].url}><li className={"element " + (type === menu[i].elements[j].url ? "active" : "")}>
                     <div>
                         <p>{t(menu[i].elements[j].name)}</p>
-                        {menu[i].elements[j].new && <p className="newModule" >NEW</p>}
+                        {menu[i].elements[j].new && <p className="newModule">NEW</p>}
                     </div>
                 </li></Link>)
             }
@@ -299,6 +317,12 @@ export const Configuration = (props) => {
                 return <Send guildId={id} channels={channels} loading={loading} offline={offline} />;
             case "levels":
                 return <LevelsConfig guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
+            case "tickets":
+                return <Tickets guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
+            case "channels":
+                return <Channels guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
+            case "recurrents":
+                return <Recurrents guildId={id} channels={channels} loading={loading} />;
             case "rename":
                 return <Rename guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} loading={loading} />;
             case "musique":

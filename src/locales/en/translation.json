@@ -213,7 +213,10 @@
             "utility": "Utilities",
             "sendMessage": "Send Message",
             "moderation": "Moderation",
-            "infractions": "Infractions"
+            "infractions": "Infractions",
+            "tickets": "Tickets",
+            "channels": "Channels",
+            "recurrents": "Recurring messages"
         },
         "info": {
             "text1": "Hello, Bouns'bot user!",
@@ -373,7 +376,20 @@
             "roleWithoutExcept": "XP only for these roles",
             "addRole": "Add a role",
             "addChannel": "Add a channel",
-            "level": "Level"
+            "level": "Level",
+            "enabled": {
+                "title": "Level system",
+                "description": "Members earn XP by chatting."
+            },
+            "levelUp": {
+                "title": "Level-up message",
+                "description": "Where to congratulate a member who levels up.",
+                "none": "Don't send",
+                "ACTUAL_CHANNEL": "In the channel where they write",
+                "CUSTOM_CHANNEL": "In a specific channel",
+                "DM": "By direct message",
+                "placeholder": "Well done {user}, you are level {level}!"
+            }
         },
         "error": {
             "bot": "Bouns'Bot is not responding right now. Try again in a moment.",
@@ -388,6 +404,89 @@
             "banner": "Bouns'Bot is not responding: the channels and roles shown are the last known ones and sending messages is disabled. Your changes will apply when it comes back.",
             "saved": "Saved. The change will apply when the bot comes back.",
             "back": "Bouns'Bot is back!"
+        },
+        "none": "None",
+        "channel": "Channel",
+        "tickets": {
+            "category": {
+                "title": "Ticket category",
+                "description": "Where to create new tickets. If empty: the panel's category."
+            },
+            "roles": {
+                "title": "Team roles",
+                "description": "These roles can see and manage tickets."
+            },
+            "ping": {
+                "title": "Notify the team",
+                "description": "Mentions the team when a ticket is opened."
+            },
+            "onlineOnly": {
+                "title": "Online members first",
+                "description": "Only mentions team members who are online, if there are any."
+            },
+            "requestBeforeOpen": {
+                "title": "Ask for a reason",
+                "description": "The person explains their problem before opening the ticket."
+            },
+            "transcriptChannel": {
+                "title": "Transcript channel",
+                "description": "Where to keep a copy of closed tickets."
+            },
+            "autoTranscript": {
+                "title": "Automatic transcript",
+                "description": "Saves the copy by itself when the ticket is closed."
+            },
+            "open": {
+                "title": "Open tickets",
+                "empty": "No open tickets.",
+                "see": "View",
+                "claimed": "Claimed",
+                "waiting": "Waiting"
+            },
+            "hint": "To send the opening panel in a channel, use /ticket setup on Discord."
+        },
+        "channels": {
+            "restriction": {
+                "title": "Restricted channels",
+                "description": "Only accepts one type of message in a channel. Moderators are not affected."
+            },
+            "rules": {
+                "MEDIA": "Images and files",
+                "MEDIA_LINK": "Images, files and links",
+                "EMOTE": "Emojis",
+                "SLASHCOMMAND": "Commands",
+                "POLL": "Polls"
+            },
+            "thread": {
+                "title": "Automatic threads",
+                "description": "Opens a thread under each message in these channels."
+            },
+            "starboard": {
+                "title": "Starboard channel",
+                "description": "Messages that get enough stars are copied there."
+            },
+            "stars": {
+                "title": "Stars needed",
+                "description": "Number of ⭐ before a message is copied."
+            },
+            "camera": {
+                "title": "Camera",
+                "description": "Forbids the camera in voice channels."
+            },
+            "cameraRoles": {
+                "title": "Allowed roles",
+                "description": "These roles can still turn on their camera."
+            }
+        },
+        "recurrents": {
+            "empty": "No recurring messages yet.",
+            "active": "Active",
+            "delete": "Delete",
+            "new": "New message",
+            "content": "Message text",
+            "time": "The time is Paris time.",
+            "ignoreDuplicates": "Don't resend if it is already the last message in the channel",
+            "add": "Add"
         }
     },
     "status": {
