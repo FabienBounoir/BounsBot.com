@@ -108,7 +108,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
         {["ERROR", "LOADING"].includes(loading) ?
             <LoadingComponent error={loading == "ERROR"} errorMessage="Une erreur est survenue" />
             : <>
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 1024 1024">
@@ -138,7 +138,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     })()}
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 16 16">
@@ -169,7 +169,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     })()}
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 50 50">
@@ -186,7 +186,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.users")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
 
@@ -206,7 +206,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.infractions")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 297 297">
@@ -224,7 +224,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.ban_unban")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 512 512" >
@@ -244,7 +244,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.join_leave")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 188 160" >
@@ -263,7 +263,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.guild")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 310 320" >
@@ -281,7 +281,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.roles")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 145 134">
@@ -298,7 +298,7 @@ export const Logs = ({ guildId, configuration, updateConfiguration, channels, lo
                     <div>{t("dashboard.logs.description.channels")}</div>
                 </div>
 
-                <div className="guildModule logbackground" style={{ marginBottom: "1em" }} >
+                <div className="guildModule logbackground">
                     <div className="top">
                         <div className="type">
                             <svg className="pictoLog" width="35" height="35" viewBox="0 0 295 295" fill="none" xmlns="http://www.w3.org/2000/svg">

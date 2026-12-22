@@ -206,3 +206,14 @@
 
     }
 }
+
+.retryButton {
+    display: block;
+    margin: 0 auto 1em;
+    padding: 0.5em 1.2em;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-principal);
+    color: white;
+    cursor: pointer;
+}

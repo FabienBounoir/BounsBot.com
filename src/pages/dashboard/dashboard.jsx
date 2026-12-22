@@ -5,8 +5,12 @@ import { Configuration } from "../../components/configuration/configuration";
 import * as guildsAPI from "../../utils/API/authAPI";
 import { useStore } from "../../utils/store";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { clearSession } from "../../utils/API/request";
 
 export const Dashboard = () => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const [guilds, setGuilds] = useState([])
     const [loading, setLoading] = useState(true)
@@ -29,15 +33,20 @@ export const Dashboard = () => {
     const getGuilds = async () => {
         try {
             const res = await guildsAPI.getGuilds()
-            if ((!res) || res.length == 0) throw new Error("No guilds")
-            setGuilds(res)
-            setLoading(false)
+            setGuilds(res || [])
         } catch (e) {
             console.error("get user guilds error", e)
+            if (e.status !== 401) {
+                toast.error(t(e.status === 503 ? "dashboard.error.bot" : "dashboard.error.load"), { action: { label: t("dashboard.error.retry"), onClick: getGuilds }, duration: Infinity })
+                return
+            }
+
+            clearSession()
             dispatch({ logged: false, user: null })
-            navigate("/login")
-            localStorage.removeItem('user')
-            localStorage.removeItem('token')
+            navigate("/login?status=invalidToken")
+        }
+        finally {
+            setLoading(false)
         }
     }
 
@@ -47,7 +56,6 @@ export const Dashboard = () => {
 
         //get the height of nav
         const nav = document.querySelector(".nav")
-        console.log("nav", nav)
         const navHeight = nav?.offsetHeight || 80
         //create a variable for the height of the dashboard
         doc.style.setProperty('--dashboard-height', `calc(100dvh - ${navHeight}px)`)
@@ -57,21 +65,15 @@ export const Dashboard = () => {
         onResize()
         document.getElementsByTagName("body")[0].style.overflow = "hidden";
         getGuilds();
-        window.addEventListener("resize", () => {
-            onResize()
-        })
+        window.addEventListener("resize", onResize)
 
         //when rotate the phone
-        window.addEventListener("orientationchange", () => {
-            onResize()
-        })
+        window.addEventListener("orientationchange", onResize)
 
         //when nav element change size
         const nav = document.querySelector("nav")
         if (nav) {
-            nav.addEventListener("transitionend", () => {
-                onResize()
-            })
+            nav.addEventListener("transitionend", onResize)
         }
 
         return () => {

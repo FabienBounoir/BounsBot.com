@@ -77,7 +77,6 @@ export const Infractions = ({ guildId, configuration, updateConfiguration, chann
 
             setPage(page + 1)
             setInfractions(infractions.concat(result))
-            console.log("infractions", infractions)
         } catch (error) {
             console.log(error)
         }
@@ -87,7 +86,6 @@ export const Infractions = ({ guildId, configuration, updateConfiguration, chann
     const getUsers = async (ids, guildId) => {
         try {
             const users = await userAPI.getUserInformations(ids, guildId)
-            console.log("users", users)
             if (users) {
                 setUsersInformation(usersInformation.concat(users))
             }

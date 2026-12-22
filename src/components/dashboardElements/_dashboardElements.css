@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
-    background-color: #202225;
+    background-color: var(--dc-input);
     margin: 10px 0 0 0;
     padding: 10px;
     border-radius: 10px;
@@ -32,6 +32,8 @@
 }
 
 .channelExcluded .channelExcludedList .channelExcludedElement{
+    border: none;
+    color: inherit;
     display: flex;
     flex-direction: row;
     text-wrap: nowrap;
@@ -77,6 +79,7 @@
     border: 1px solid rgba(var(--color-red), var(--color-green), var(--color-blue), 0.4);
     border-radius: 0.3em;
     background-color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.2);
+    color: transparent;
     padding: 0;
     cursor: pointer;
 }
@@ -112,9 +115,9 @@
     flex-direction: row;
     align-items: center;
     gap: 5px;
-    background-color: #383a40;
+    background-color: var(--dc-raised);
     border-radius: 4px;
-    border: 1px solid #4d4b4b;
+    border: 1px solid var(--dc-border);
     padding: 0 0 0 10px;
     width: 100%;
 }
@@ -126,7 +129,7 @@
 
 .inputContainer input {
     all: unset;
-    background-color: #202225;
+    background-color: var(--dc-input);
     border: 0;
     border-radius: 4px;
     color: #fff;
@@ -153,12 +156,12 @@
 
 
 .inputContainer select option {
-    background-color: #202225;
+    background-color: var(--dc-input);
     color: #fff;
 }
 
 .inputContainer select option:checked {
-    background-color: #202225;
+    background-color: var(--dc-input);
     color: #fff;
     font-weight: 500;
 }
@@ -177,7 +180,7 @@
 .spacerInfraction>div {
     width: 80%;
     height: 100%;
-    background-color: #595959;
+    background-color: var(--dc-border);
     border-radius: 10px;
 
 }
@@ -196,19 +199,19 @@
 
 
 .orderSelecter button {
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     color: white;
     border: none;
     border-radius: 10px;
     font-size: 1.2rem;
     cursor: pointer;
     transition: 0.3s;
-    border: 1px solid #4d4b4b;
+    border: 1px solid var(--dc-border);
     box-sizing: border-box;
 }
 
 .orderSelecter button:hover {
-    background-color: #4d4b4b;
+    background-color: var(--dc-border);
 }
 
 .orderSelecter button:disabled {
@@ -217,12 +220,12 @@
 }
 
 .orderSelecter button:disabled:hover {
-    background-color: #33353b;
+    background-color: var(--dc-raised);
 }
 
 .automatedInfraction {
     color: white;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     border-radius: 10px;
     padding: 16px;
     display: flex;
@@ -230,7 +233,7 @@
     gap: 10px;
     align-items: center;
     place-content: space-between;
-    border: 1px solid #4d4b4b;
+    border: 1px solid var(--dc-border);
     flex-wrap: wrap;
 }
 
@@ -279,7 +282,7 @@
 
 .block .load_more_data {
     align-items: center;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     border-radius: 10px;
     margin-top: 10px;
 
@@ -352,7 +355,7 @@
 }
 
 .block table tbody tr:hover {
-    background-color: #2f3136;
+    background-color: var(--dc-sunken);
 }
 
 .block table .user {
@@ -422,7 +425,7 @@
     width: 2.5em;
     height: 2.5em;
     border-radius: 50%;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     animation: skeleton 1s infinite alternate;
 }
 
@@ -436,7 +439,7 @@
 .avatar_moderator .skeleton .skeleton-text .skeleton-text-line{
     min-width: 80px;
     min-height: 1em;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
     border-radius: 4px;
     animation: skeleton 1s infinite alternate;
     font-size: 7px;
@@ -445,7 +448,7 @@
 
 @keyframes skeleton {
     0% {
-        background-color: #33353b;
+        background-color: var(--dc-raised);
     }
     100% {
         background-color: rgb(90, 89, 89)
@@ -456,7 +459,7 @@
     width: 2.5em;
     height: 2.5em;
     border-radius: 50%;
-    background-color: #33353b;
+    background-color: var(--dc-raised);
 }
 
 .avatar_moderator>div {
@@ -595,7 +598,7 @@ svg.disableSVGButton {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
-    background: #212125;
+    background: var(--dc-sunken);
 }
 
 .roleElements {
@@ -607,7 +610,7 @@ svg.disableSVGButton {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
-    background: #212125;
+    background: var(--dc-sunken);
 }
 
 .roleElements select{
@@ -672,7 +675,7 @@ svg.disableSVGButton {
     padding: 5px 10px;
     text-wrap: nowrap;
     text-overflow: ellipsis;
-    background-color: #212125;
+    background-color: var(--dc-sunken);
     cursor: pointer;
     user-select: none;
 }
@@ -738,7 +741,7 @@ svg.disableSVGButton {
     appearance: none;
     width: 100%;
     height: 8px;
-    background: white;
+    background: var(--dc-active);
     outline: none;
     -webkit-transition: .2s;
     transition: opacity .2s;
@@ -769,7 +772,7 @@ svg.disableSVGButton {
     width: 100%;
     height: 8px;
     border-radius: 5px;
-    background: white;
+    background: var(--dc-active);
     outline: none;
     -webkit-transition: .2s;
     transition: opacity .2s;
@@ -817,7 +820,7 @@ svg.disableSVGButton {
 input[type="radio"] {
     -webkit-appearance: none;
     appearance: none;
-    background-color: #fff;
+    background-color: var(--dc-active);
     margin: 0;
 
     font: inherit;
@@ -937,7 +940,7 @@ input[type="radio"]:checked::before {
     margin: 0;
     padding: 0;
     color: #fff;
-    border-bottom: 1px solid #4d4b4b;
+    border-bottom: 1px solid var(--dc-border);
 }
 
 .file-attente {
@@ -1003,7 +1006,7 @@ input[type="radio"]:checked::before {
 
 .playing-bar {
     grid-area: player;
-    background-color: #2e3137;
+    background-color: var(--dc-raised);
     height: 90px;
     border: 1px solid var(--color-principal);
     border-radius: 10px;
@@ -1133,7 +1136,7 @@ input[type="radio"]:checked::before {
     position: relative;
     line-height: 22px;
     min-height: 22px;
-    color: #72767d;
+    color: var(--dc-muted);
     white-space: break-spaces;
     margin: 0;
 }
@@ -1161,7 +1164,7 @@ input[type="radio"]:checked::before {
 
 .demo .message .content .header_info .timestamp {
     font-size: 12px;
-    color: #72767d;
+    color: var(--dc-muted);
     margin-left: 5px;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -1184,6 +1187,7 @@ input[type="radio"]:checked::before {
 }
 
 .demo .message .content .message_content pre {
+    font-family: inherit;
     text-align: left;
     color: #fff;
     line-break: anywhere;
@@ -1200,7 +1204,7 @@ input[type="radio"]:checked::before {
 .sendMessageContainer {
     border-radius: 5px;
     padding: 10px;
-    background-color: #14171d;
+    background-color: var(--dc-sunken);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -1210,7 +1214,7 @@ input[type="radio"]:checked::before {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: #36393f;
+    background-color: var(--dc-main);
     padding: 10px;
     border-radius: 5px;
     max-width: 650px;
@@ -1313,7 +1317,7 @@ input[type="radio"]:checked::before {
     margin: 0;
     padding: 1em 0.5em;
     border-radius: 0.5em;
-    border: 1px solid #33353a;
+    border: 1px solid var(--dc-raised);
     color: #fff;
     font-size: 0.8em;
     font-weight: 500;
@@ -1327,7 +1331,7 @@ input[type="radio"]:checked::before {
 
 .channelForSend p:hover {
     cursor: pointer;
-    background-color: #33353a;
+    background-color: var(--dc-raised);
 }
 
 @media screen and (max-width: 1310px) {
@@ -1446,7 +1450,7 @@ input[type="radio"]:checked::before {
     flex-direction: row;
     margin: 1em 0;
 
-    border-top: 1px #4d4b4b solid;
+    border-top: 1px var(--dc-border) solid;
 }
 
 .block h5 {
@@ -1462,7 +1466,7 @@ input[type="radio"]:checked::before {
 }
 
 .tag {
-    background-color: #14171d;
+    background-color: var(--dc-sunken);
     color: #ffffff;
     font-size: 12px;
     font-weight: 600;
@@ -1473,7 +1477,7 @@ input[type="radio"]:checked::before {
 }
 
 .colorModule {
-    background-color: #14171d;
+    background-color: var(--dc-sunken);
     color: #ffffff;
     padding: 5px 10px;
     border-radius: 5px;
@@ -1586,7 +1590,7 @@ input[type="radio"]:checked::before {
     flex-wrap: wrap;
     position: relative;
     padding: 15px 15px 15px 18px;
-    background-color: #232530;
+    background-color: var(--dc-sunken);
     border-radius: 4px;
     gap: 10px;
 }
@@ -1629,9 +1633,9 @@ input[type="radio"]:checked::before {
     font-weight: 400;
     line-height: 1.5;
     color: #ffffff;
-    background-color: #414457;
+    background-color: var(--dc-input);
     background-clip: padding-box;
-    border: 1px solid #4e5459;
+    border: 1px solid var(--dc-raised);
     -webkit-appearance: none;
     appearance: none;
     border-radius: 0.25rem;
@@ -1647,7 +1651,7 @@ input[type="radio"]:checked::before {
     flex-wrap: wrap;
     position: relative;
     padding: 15px 15px 15px 18px;
-    background-color: #262834;
+    background-color: var(--dc-sunken);
     border-radius: 4px;
     gap: 10px;
     align-items: center;
@@ -1739,7 +1743,7 @@ input[type="radio"]:checked::before {
 }
 
 .saveConfig {
-    background-color: rgb(23, 24, 30);
+    background-color: var(--dc-sunken);
     padding: 12px 16px;
     display: flex;
     flex-flow: row wrap;
@@ -1753,17 +1757,19 @@ input[type="radio"]:checked::before {
     gap: 1em;
     border-radius: 8px;
     animation: breatheBorder 2s infinite linear;
-    border: 2px solid var(--color-principal)
+    border: 1px solid var(--color-principal);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .saveButton {
-    padding: 5px 15px 5px 15px;
+    padding: 9px 16px;
     color: #fff;
     background-color: var(--color-principal);
-    border-radius: 4px;
+    border-radius: 8px;
     text-decoration: none;
     position: relative;
-    font-size: 18px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -1787,14 +1793,15 @@ input[type="radio"]:checked::before {
 }
 
 .cancelButton {
-    padding: 5px 15px 5px 15px;
+    padding: 9px 16px;
     color: #fff;
     background-color: rgba(255, 255, 255, 0.05);
     ;
-    border-radius: 4px;
+    border-radius: 8px;
     text-decoration: none;
     position: relative;
-    font-size: 18px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -1845,8 +1852,9 @@ input[type="radio"]:checked::before {
 }
 
 .block {
-    background-color: #292B30;
-    border-radius: 5px;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
     margin-bottom: 1.5em;
     animation: spawn 0.5s ease-in-out;
 }
@@ -1864,8 +1872,9 @@ input[type="radio"]:checked::before {
 }
 
 .block.automargin {
-    background-color: #292B30;
-    border-radius: 5px;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
     margin-bottom: auto !important;
 }
 
@@ -1885,33 +1894,23 @@ input[type="radio"]:checked::before {
     margin: 1rem 0;
 }
 
-.block h3::after {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 1px;
-    background-color: #4d4b4b;
-    margin: 0;
+/* liste de réglages : une ligne par réglage, comme les paramètres de Discord */
+.block:has(> .modules) {
+    background: none;
+    border: none;
 }
 
-.block .modules {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    padding: 0 1rem 1rem 1rem;
+.block:has(> .modules) h3 {
+    padding: 0;
 }
 
-@media screen and (max-width: 1200px) {
-    .block .modules {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.modules {
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
 }
 
 @media screen and (max-width: 950px) {
-    .block .modules {
-        grid-template-columns: repeat(1, 1fr);
-    }
-
     .saveConfig {
         justify-content: center;
     }
@@ -1929,47 +1928,161 @@ input[type="radio"]:checked::before {
 }
 
 .guildModule {
-    background-color: rgb(49, 52, 66);
-    border-radius: 4px;
-    box-shadow: rgb(0 0 0 / 8%) 0px 4px 4px;
-    padding: 24px;
-    cursor: default;
-    user-select: none;
-    color: white;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    column-gap: 16px;
+    padding: 16px;
+    color: var(--dc-muted);
+    font-size: 14px;
     text-align: left;
-    border-radius: 8px;
-    animation: spawn 0.5s ease-in-out;
+}
+
+.guildModule + .guildModule {
+    border-top: 1px solid var(--dc-border);
 }
 
 .guildModule.logbackground {
-    background-color: #292B30 !important;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-bottom: 0;
 }
 
-.config>.guildModule .top {
+.guildModule.logbackground:not(.logbackground + .logbackground) {
+    border-radius: 8px 8px 0 0;
+}
+
+.guildModule.logbackground:not(:has(+ .logbackground)) {
+    border-bottom: 1px solid var(--dc-border);
+    border-radius: 0 0 8px 8px;
+}
+
+.guildModule .top,
+.guildModule .type {
+    display: contents;
+}
+
+.guildModule .top svg,
+.guildModule .top .emoji {
+    grid-area: 1 / 1 / span 2;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+}
+
+.guildModule h5 {
+    grid-area: 1 / 2;
+    margin: 0;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.guildModule > div:not(.top, .channelExcluded),
+.guildModule > p {
+    grid-column: 2;
+    margin: 0;
+}
+
+.guildModule .top .form-check,
+.guildModule .top .form-control,
+.guildModule .top .form-select,
+.guildModule .top .rowActions {
+    grid-area: 1 / 3 / span 2;
+}
+
+.guildModule .top .emoji {
+    font-size: 22px;
+    line-height: 28px;
+    text-align: center;
+}
+
+.guildModule .top a.form-control {
+    text-decoration: none;
+}
+
+.rowActions,
+.addLine,
+.recurrentForm .days {
     display: flex;
-    -webkit-box-align: center;
-    align-items: center;
-    -webkit-box-pack: justify;
-    justify-content: space-between;
-    flex-direction: row;
-    margin-bottom: 1em;
     flex-wrap: wrap;
-    gap: 1em;
-}
-
-.modules .guildModule .top {
-    display: flex;
-    -webkit-box-align: center;
     align-items: center;
-    -webkit-box-pack: justify;
-    justify-content: space-between;
-    flex-direction: row;
-    margin-bottom: 2em;
+    gap: 8px;
 }
 
-.guildModule .top h1 {
-    margin-bottom: 4em;
-    margin-top: 2em;
+.addLine > * {
+    flex: 1 1 200px;
+}
+
+.channelExcluded > * + * {
+    margin-top: 8px;
+}
+
+.messagePreview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--dc-text);
+    max-height: 6em;
+    overflow: hidden;
+}
+
+.recurrentForm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--dc-text);
+}
+
+.recurrentForm .form-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+}
+
+.recurrentForm .form-check .form-check-input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.recurrentForm input[type="time"] {
+    color-scheme: dark;
+}
+
+.recurrentForm h5 {
+    margin: 0;
+}
+
+.recurrentForm .addLine {
+    width: 100%;
+}
+
+.dashboard .hint {
+    margin: 0;
+    color: var(--dc-muted);
+    font-size: 14px;
+    text-align: left;
+}
+
+.guildModule .newModule {
+    grid-area: 1 / 2;
+    justify-self: end;
+    margin: 0;
+}
+
+.guildModule > .channelExcluded {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .guildModule .top .form-select,
+    .guildModule .top .form-control[type="text"] {
+        grid-area: 4 / 1 / auto / -1;
+        max-width: none;
+        margin-top: 12px;
+    }
 }
 
 .picto {

@@ -213,7 +213,10 @@
             "utility": "Utilitaires",
             "sendMessage": "Envoyer un message",
             "moderation": "Modération",
-            "infractions": "Infractions"
+            "infractions": "Infractions",
+            "tickets": "Tickets",
+            "channels": "Salons",
+            "recurrents": "Messages récurrents"
         },
         "info": {
             "text1": "Salut toi, utilisateur de Bouns'bot !",
@@ -373,7 +376,117 @@
             "roleWithoutExcept": "Xp que pour ces rôles",
             "addRole": "Ajouter un rôle",
             "addChannel": "Ajouter un channel",
-            "level": "Niveau"
+            "level": "Niveau",
+            "enabled": {
+                "title": "Système de niveaux",
+                "description": "Les membres gagnent de l'XP en discutant."
+            },
+            "levelUp": {
+                "title": "Message de montée de niveau",
+                "description": "Où féliciter un membre qui gagne un niveau.",
+                "none": "Ne pas envoyer",
+                "ACTUAL_CHANNEL": "Dans le salon où il écrit",
+                "CUSTOM_CHANNEL": "Dans un salon précis",
+                "DM": "En message privé",
+                "placeholder": "Bravo {user}, tu es niveau {level} !"
+            }
+        },
+        "error": {
+            "bot": "Bouns'Bot ne répond pas pour le moment. Réessaie dans quelques instants.",
+            "access": "Tu n'as pas accès à la configuration de ce serveur.",
+            "load": "Impossible de charger les données. Vérifie ta connexion et réessaie.",
+            "save": "La configuration n'a pas pu être enregistrée.",
+            "send": "Le message n'a pas pu être envoyé. Vérifie que le bot peut écrire dans ce salon.",
+            "crash": "Cette page a rencontré un problème.",
+            "retry": "Réessayer"
+        },
+        "offline": {
+            "banner": "Bouns'Bot ne répond pas : les salons et rôles affichés sont les derniers connus et l'envoi de messages est désactivé. Tes changements s'appliqueront à son retour.",
+            "saved": "Enregistré. Le changement s'appliquera au retour du bot.",
+            "back": "Bouns'Bot est de retour !"
+        },
+        "none": "Aucun",
+        "channel": "Salon",
+        "tickets": {
+            "category": {
+                "title": "Catégorie des tickets",
+                "description": "Où créer les nouveaux tickets. Sans choix : la catégorie du panneau."
+            },
+            "roles": {
+                "title": "Rôles de l'équipe",
+                "description": "Ces rôles voient et gèrent les tickets."
+            },
+            "ping": {
+                "title": "Prévenir l'équipe",
+                "description": "Mentionne l'équipe à l'ouverture d'un ticket."
+            },
+            "onlineOnly": {
+                "title": "D'abord les membres en ligne",
+                "description": "Ne mentionne que les membres de l'équipe en ligne, s'il y en a."
+            },
+            "requestBeforeOpen": {
+                "title": "Demander la raison",
+                "description": "La personne explique son problème avant d'ouvrir le ticket."
+            },
+            "transcriptChannel": {
+                "title": "Salon des transcriptions",
+                "description": "Où garder une copie des tickets fermés."
+            },
+            "autoTranscript": {
+                "title": "Transcription automatique",
+                "description": "Enregistre la copie toute seule à la fermeture."
+            },
+            "open": {
+                "title": "Tickets ouverts",
+                "empty": "Aucun ticket ouvert.",
+                "see": "Voir",
+                "claimed": "Pris en charge",
+                "waiting": "En attente"
+            },
+            "hint": "Pour envoyer le panneau d'ouverture dans un salon, utilise /ticket setup sur Discord."
+        },
+        "channels": {
+            "restriction": {
+                "title": "Salons restreints",
+                "description": "N'accepte qu'un type de message dans un salon. L'équipe de modération n'est pas concernée."
+            },
+            "rules": {
+                "MEDIA": "Images et fichiers",
+                "MEDIA_LINK": "Images, fichiers et liens",
+                "EMOTE": "Emojis",
+                "SLASHCOMMAND": "Commandes",
+                "POLL": "Sondages"
+            },
+            "thread": {
+                "title": "Fils automatiques",
+                "description": "Ouvre un fil sous chaque message de ces salons."
+            },
+            "starboard": {
+                "title": "Salon du starboard",
+                "description": "Les messages qui reçoivent assez d'étoiles y sont recopiés."
+            },
+            "stars": {
+                "title": "Étoiles nécessaires",
+                "description": "Nombre de ⭐ avant qu'un message soit recopié."
+            },
+            "camera": {
+                "title": "Caméra",
+                "description": "Interdit la caméra dans les salons vocaux."
+            },
+            "cameraRoles": {
+                "title": "Rôles autorisés",
+                "description": "Ces rôles peuvent quand même allumer leur caméra."
+            }
+        },
+        "recurrents": {
+            "empty": "Aucun message récurrent pour le moment.",
+            "active": "Actif",
+            "delete": "Supprimer",
+            "new": "Nouveau message",
+            "content": "Texte du message",
+            "time": "L'heure est celle de Paris.",
+            "ignoreDuplicates": "Ne pas renvoyer si c'est déjà le dernier message du salon",
+            "add": "Ajouter"
         }
     },
     "status": {
@@ -394,7 +507,17 @@
         "waitingForServers": "En attente des serveurs",
         "identification": "Identification",
         "resumption": "Reprise",
-        "error": "Une erreur est survenue lors de la récupération des statuts. Veuillez réessayer plus tard."
+        "error": "Une erreur est survenue lors de la récupération des statuts. Veuillez réessayer plus tard.",
+        "state": {
+            "loading": "Vérification en cours…",
+            "up": "Bouns'Bot fonctionne",
+            "partial": "Bouns'Bot fonctionne sur une partie des serveurs",
+            "down": "Bouns'Bot est hors ligne",
+            "downDetail": "Ses commandes ne répondent pas pour le moment.",
+            "unknown": "Impossible de connaître l'état du bot : le site n'arrive pas à joindre son API."
+        },
+        "databaseDown": "Base de données injoignable",
+        "musicDown": "La musique est indisponible."
     },
     "moderation": {
         "linkSendWhenMemberBan": "Lien envoyer lorsqu'une personne est banni de votre serveur",

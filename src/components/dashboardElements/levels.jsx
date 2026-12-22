@@ -5,6 +5,7 @@ import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { Form } from 'react-bootstrap/'
 import { useTranslation } from "react-i18next";
 
+import { Picker, Setting, TEXT, Toggle } from "./settings";
 export const LevelsConfig = ({ guildId, configuration, setConfiguration, channels, roles, loading }) => {
     const { t } = useTranslation();
     const [newElement, setNewElement] = useState({ level: "", role: { id: "" } })
@@ -43,14 +44,14 @@ export const LevelsConfig = ({ guildId, configuration, setConfiguration, channel
         let rolesRewards = []
 
         if (configuration?.gainRolesLevels?.length !== 0) {
-            configuration?.gainRolesLevels.sort((a, b) => a.level - b.level)
+            const rewards = [...configuration?.gainRolesLevels ?? []].sort((a, b) => a.level - b.level)
 
-            for (let i = 0; i < configuration?.gainRolesLevels?.length; i++) {
+            for (let i = 0; i < rewards.length; i++) {
                 rolesRewards.push(
                     <div className="roleRewardElement" onClick={() => {
-                        setConfiguration({ ...configuration, gainRolesLevels: configuration.gainRolesLevels.filter(r => r.level !== configuration.gainRolesLevels[i].level) })
+                        setConfiguration({ ...configuration, gainRolesLevels: configuration.gainRolesLevels.filter(r => r.level !== rewards[i].level) })
                     }}>
-                        <p>Level {configuration?.gainRolesLevels[i]?.level}</p>➜<p className="roleRenderXP"><span style={{ background: `${decimalToHex(rolesFiltered.find(r => r.id == configuration?.gainRolesLevels[i]?.role.id)?.color)}` }}></span>{rolesFiltered.find(r => r.id == configuration?.gainRolesLevels[i]?.role.id)?.name}</p>
+                        <p>Level {rewards[i]?.level}</p>➜<p className="roleRenderXP"><span style={{ background: `${decimalToHex(rolesFiltered.find(r => r.id == rewards[i]?.role.id)?.color)}` }}></span>{rolesFiltered.find(r => r.id == rewards[i]?.role.id)?.name}</p>
 
                     </div>
                 )
@@ -223,6 +224,19 @@ export const LevelsConfig = ({ guildId, configuration, setConfiguration, channel
         <>
             {["ERROR", "LOADING"].includes(loading) ? <LoadingComponent error={loading == "ERROR"} errorMessage="Trop de Level 👀" /> :
                 <>
+                    <div className="block"><div className="modules">
+                        <Setting emoji="📈" name="levels.enabled" control={<Toggle label={t("dashboard.levels.enabled.title")} checked={!configuration.xpConfig.disabled} onChange={(enabled) => setConfiguration({ ...configuration, xpConfig: { ...configuration.xpConfig, disabled: !enabled } })} />} />
+                        <Setting emoji="💬" name="levels.levelUp" control={
+                            <Form.Select aria-label={t("dashboard.levels.levelUp.title")} value={configuration.xpMessageType ?? "none"} onChange={(event) => setConfiguration({ ...configuration, xpMessageType: event.target.value })}>
+                                {["none", "ACTUAL_CHANNEL", "CUSTOM_CHANNEL", "DM"].map(type => <option key={type} value={type}>{t(`dashboard.levels.levelUp.${type}`)}</option>)}
+                            </Form.Select>}>
+                            {(configuration.xpMessageType ?? "none") !== "none" && <>
+                                {configuration.xpMessageType === "CUSTOM_CHANNEL" && <Picker label={t("dashboard.channel")} items={channels.filter(({ type }) => TEXT.includes(type))} value={configuration.xpMessageChannel} onChange={(id) => setConfiguration({ ...configuration, xpMessageChannel: id ?? "0" })} />}
+                                <Form.Control as="textarea" rows={2} maxLength={1800} aria-label={t("dashboard.levels.levelUp.title")} placeholder={t("dashboard.levels.levelUp.placeholder")} value={configuration.xpMessage ?? ""} onChange={(event) => setConfiguration({ ...configuration, xpMessage: event.target.value || null })} />
+                            </>}
+                        </Setting>
+                    </div></div>
+
                     <div className="block padding-1">
                         <div className="infoActive">
                             <h5>{t("dashboard.levels.category.roleRewards")}</h5>

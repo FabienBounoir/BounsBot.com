@@ -14,7 +14,7 @@
     height: 2px;
     width: 32px;
     border-radius: 1px;
-    background: var(--color-principal);
+    background: var(--dc-active);
 }
 
 .list_item:hover {
@@ -38,7 +38,7 @@
 }
 
 .guildAvatar.loading {
-    border-radius: 50%;
+    border-radius: 12px;
     background-color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.3);
 
     animation: loaderGuild 1s infinite alternate;
@@ -66,6 +66,7 @@
 
 .guildNameListing {
     z-index: 999999;
+    font-weight: bold;
     color: white !important;
 }
 
@@ -86,7 +87,7 @@
 
 
 .list_item.cantChange:hover .guildAvatar img {
-    border-radius: 100% !important;
+    border-radius: 12px !important;
 }
 
 

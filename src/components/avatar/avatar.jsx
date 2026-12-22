@@ -1,5 +1,5 @@
 let random = Math.random()
-const audio = new Audio("./tetris.mp3");
+let audio = null; // 9,7 Mo : chargé seulement quand on le demande
 
 function setAvatar(props) {
     const { classElement, width, height, styleElement, easterEgg } = props;
@@ -11,6 +11,7 @@ function setAvatar(props) {
 
         click++;
         if (click === 10) {
+            audio ??= new Audio("/tetris.mp3");
             if (!audio.paused) {
                 audio.pause();
             }
