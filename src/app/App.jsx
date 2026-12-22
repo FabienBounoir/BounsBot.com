@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import './App.css';
 import { Navigation } from "../components/navbar/navbar";
 
@@ -6,26 +6,31 @@ import { HomePage } from "../components/homepage/homepage";
 import Footer from '../components/footer/footer';
 
 import { Features } from "../components/features/features";
-import { Levels } from "../pages/levels/levels";
-import { Commandes } from "../pages/commandes/commandes";
-import { ErreurPage } from "../pages/ErreurPage/ErreurPage";
-import { PrivacyBot } from "../pages/privacyBot/privacy";
-import { Login } from "../pages/login/login";
-import { Dashboard } from "../pages/dashboard/dashboard";
 
-import Demo from "../pages/demo/demo";
 import { Callback } from "../components/callback/callback";
 import Authenticate from '../components/Authenticate';
-import { Bio } from "../pages/bio/bio";
-import { TermsBot } from "../pages/termsBot/terms";
 import { ApprovedBy } from "../components/approvedBy/approvedBy";
 import { BrandAddBot } from "../components/addBot/addBot";
 import ScrollToTop from "../utils/ScrollToTop"
-import { useEffect } from "react";
-import Status from "../pages/status/status";
+import { lazy, Suspense, useEffect } from "react";
+import ErrorBoundary from "../components/ErrorBoundary";
+import LoadingComponent from "../components/loading/LoadingComponent";
 import i18n from '../i18n';
 import Loader from "../components/loader/loader";
 import SEO from "../components/SEO/seo";
+
+const page = (load, name) => lazy(() => load().then(module => ({ default: module[name] })))
+
+const Levels = page(() => import("../pages/levels/levels"), "Levels")
+const Commandes = page(() => import("../pages/commandes/commandes"), "Commandes")
+const ErreurPage = page(() => import("../pages/ErreurPage/ErreurPage"), "ErreurPage")
+const PrivacyBot = page(() => import("../pages/privacyBot/privacy"), "PrivacyBot")
+const Login = page(() => import("../pages/login/login"), "Login")
+const Dashboard = page(() => import("../pages/dashboard/dashboard"), "Dashboard")
+const Bio = page(() => import("../pages/bio/bio"), "Bio")
+const TermsBot = page(() => import("../pages/termsBot/terms"), "TermsBot")
+const Status = page(() => import("../pages/status/status"), "Status")
+const Demo = page(() => import("../pages/demo/demo"), "default")
 
 export const App = () => {
   useEffect(() => {
@@ -118,6 +123,8 @@ export const App = () => {
     <div className="App">
       <BrowserRouter>
         <Loader />
+        <ErrorBoundary>
+        <Suspense fallback={<LoadingComponent />}>
         <Routes>
           <Route path="/" element={
             <>
@@ -177,17 +184,11 @@ export const App = () => {
             </>
           } />
 
-          <Route path="/dashboard" element={
-            <Authenticate>
-              <Navigation />
-              <SEO title="Bouns'Botㆍdashboard" description="Manage your server with the dashboard of Bouns'bot !" name="Bouns'Bot" />
-              <Dashboard />
-            </Authenticate>
-          } />
+          <Route path="/dashboard" element={<Navigate to="/dashboard/user/description" replace />} />
 
           <Route path="/dashboard/:id/:typeconfig" element={
             <Authenticate>
-              <Navigation background={"#202225"} />
+              <Navigation background={"#121214"} />
               <SEO title="Bouns'Botㆍdashboard" description="Manage your server with the dashboard of Bouns'bot !" name="Bouns'Bot" />
               <Dashboard />
             </Authenticate>
@@ -249,6 +250,8 @@ export const App = () => {
             </>
           } />
         </Routes>
+        </Suspense>
+        </ErrorBoundary>
       </BrowserRouter>
     </div>
   );

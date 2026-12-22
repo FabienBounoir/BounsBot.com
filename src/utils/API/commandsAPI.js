@@ -1,14 +1,3 @@
-const hostname = import.meta.env.VITE_HOSTNAME_BACKEND + "/commands"
+import { request } from "./request"
 
-export const get = () => {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const response = await fetch(`${hostname}`).then(response => response.json())
-
-            resolve(response)
-        }
-        catch (e) {
-            reject(e)
-        }
-    })
-}
+export const get = () => request("/commands")

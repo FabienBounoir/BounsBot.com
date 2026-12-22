@@ -8,6 +8,7 @@ import * as authAPI from "../../utils/API/authAPI";
 import { useStore } from "../../utils/store";
 import { useNavigate } from "react-router-dom";
 
+import { clearSession } from "../../utils/API/request";
 
 export const Navigation = ({ props, sticky, background }) => {
     const { t } = useTranslation();
@@ -21,30 +22,22 @@ export const Navigation = ({ props, sticky, background }) => {
     }, []);
 
     const clickMe = () => {
-        authAPI.logout();
+        authAPI.logout().catch(() => { });
         navigate("/")
 
         dispatch({ logged: false, user: null })
-        localStorage.removeItem('user')
-        localStorage.removeItem('token')
+        clearSession()
     }
 
     const updateLogin = async () => {
         if (window.localStorage.getItem('user')) {
             try {
-                const user = await getUser()
-
-                if (!user) {
-                    dispatch({ logged: false, user: null })
-                    localStorage.removeItem('user')
-                    localStorage.removeItem('token')
-                }
-                else dispatch({ logged: true, user })
+                dispatch({ logged: true, user: await getUser() })
             }
             catch (e) {
+                if (e.status !== 401) return
+                clearSession()
                 dispatch({ logged: false, user: null })
-                localStorage.removeItem('user')
-                localStorage.removeItem('token')
             }
         }
     }
@@ -81,9 +74,9 @@ export const Navigation = ({ props, sticky, background }) => {
                                 <div className="login-template"><div>
                                     <div className="login_button_container">
                                         <div className={"goToDashboard " + (open ? "open" : "")} onClick={() => { setOpen(!open) }}>
-                                            <div className="LogoNav" style={{ backgroundImage: `url("https://cdn.discordapp.com/avatars/${JSON.parse(window?.localStorage?.getItem?.('user') || {})?.id}/${JSON.parse(window?.localStorage?.getItem?.('user'))?.avatar}.png?size=256` }}>
+                                            <div className="LogoNav" style={{ backgroundImage: `url("https://cdn.discordapp.com/avatars/${state.user?.id}/${state.user?.avatar}.png?size=256` }}>
                                             </div>
-                                            <span className="hamgn6-5 dashboard_button">{JSON.parse(window.localStorage.getItem('user')).global_name || JSON.parse(window.localStorage.getItem('user')).username}</span>
+                                            <span className="hamgn6-5 dashboard_button">{state.user?.global_name || state.user?.username}</span>
                                             <svg className={open ? "rotate" : ""} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:ml-1 rtl:mr-1 text-dark-200 transition-all scale-100"><path d="M7 14.5l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 
                                         </div>

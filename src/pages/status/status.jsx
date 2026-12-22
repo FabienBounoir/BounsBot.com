@@ -6,21 +6,26 @@ import { Toaster, toast } from 'sonner'
 import { useTranslation } from "react-i18next";
 
 
+/** La shard répond, elle est connectée à Discord (0 = prête) et à sa base de données */
+const isWorking = (shard) => shard.status === 0 && shard.database !== false
+
 export const Status = () => {
     const { t } = useTranslation();
 
     const [shards, setShards] = useState([])
     const [guildInSearch, setGuildInSearch] = useState(null)
-    const [loading, setLoading] = useState(false)
+    // null : première lecture en cours, false : l'API du site ne répond pas
+    const [reachable, setReachable] = useState(null)
 
     const fetchData = () => {
-        shardsAPI.getStatus().then((data) => { setShards(data) }).catch((err) => {
-            toast.error(t("status.error"), {
-                duration: 5000,
-            })
-        })
-        setLoading(true)
+        shardsAPI.getStatus()
+            .then((data) => { setShards(data); setReachable(true) })
+            .catch(() => setReachable(false))
     }
+
+    const working = shards.filter(isWorking)
+    const state = reachable === null ? "loading" : !reachable ? "unknown" : !working.length ? "down" : working.length < shards.length ? "partial" : "up"
+    const musicDown = working.length > 0 && working.every(shard => shard.music === false)
 
     useEffect(() => {
         fetchData()
@@ -34,7 +39,8 @@ export const Status = () => {
         }
     }, [])
 
-    const shardTooltip = (shard) => {
+    const shardTooltip = (original) => {
+        const shard = { ...original }
 
         const millisecondsPerSecond = 1000;
         const millisecondsPerMinute = 60 * millisecondsPerSecond;
@@ -80,6 +86,7 @@ export const Status = () => {
             <div class="tooltipsElement" style="display: flex; flex-direction: column;place-items:start; justify-content: start; z-index: 9999;">
                 <h5>Shard n°${shard.cluster_id}</h4>
                 <span>${t("status.status")}: ${status.get(shard.status)}</span>
+                ${shard.database === false ? `<span>⚠️ ${t("status.databaseDown")}</span>` : ""}
                 ${shard?.ping ? `<span>${t("status.latency")}: ${shard?.ping}ms</span>` : ""}
                 ${uptimeString ? `<span>${t("status.uptime")}: ${uptimeString}</span>` : ""}
                 ${shard.guilds ? `<span>${t("status.guildCount", { count: shard.guilds })}</span>` : ""}
@@ -117,9 +124,15 @@ export const Status = () => {
         <div transition="page" className="statusContainer" >
             <div className="top">
                 <h1>{t("status.status")}</h1>
-                <div className="statusShard" data-v-7085cbe2="" style={shards.length > 0 ? { display: "initial" } : { display: "none" }}>
-                    {shards?.filter((s) => { return ![-1, 1, 3, 5].includes(s.status) })?.length || 0} / {shards.length} Shards
+                <div className="statusShard" data-v-7085cbe2="" style={reachable && shards.length > 0 ? { display: "initial" } : { display: "none" }}>
+                    {working.length} / {shards.length} Shards
                 </div>
+            </div>
+
+            <div className={`botState ${state}`} role="status">
+                <strong>{t(`status.state.${state}`)}</strong>
+                {state === "down" && <span>{t("status.state.downDetail")}</span>}
+                {musicDown && <span>🎵 {t("status.musicDown")}</span>}
             </div>
 
             <p>{t("status.description")}</p>
@@ -137,7 +150,7 @@ export const Status = () => {
                     let shardsComponent = []
                     let i = 0
                     for (let shard of shards) {
-                        shardsComponent.push(<><div className={("shard" + ([-1, 1, 3, 5].includes(shard.status) ? " error" : "")) + (guildInSearch == shard.cluster_id ? " guild-in-shard" : "")} data-tooltip-id={"ShardStatus-" + shard.cluster_id} data-tooltip-html={shardTooltip(shard)} >{i || shard.cluster_id}</div><Tooltip style={{ background: "rgba(var(--color-red), var(--color-green), var(--color-blue), 1)", color: "green !important" }} className="shardTooltips" opacity={1} id={"ShardStatus-" + shard.cluster_id} ></Tooltip> </>)
+                        shardsComponent.push(<><div className={("shard" + (!isWorking(shard) ? " error" : "")) + (guildInSearch == shard.cluster_id ? " guild-in-shard" : "")} data-tooltip-id={"ShardStatus-" + shard.cluster_id} data-tooltip-html={shardTooltip(shard)} >{i || shard.cluster_id}</div><Tooltip style={{ background: "rgba(var(--color-red), var(--color-green), var(--color-blue), 1)", color: "green !important" }} className="shardTooltips" opacity={1} id={"ShardStatus-" + shard.cluster_id} ></Tooltip> </>)
                         i++
                     }
                     return shardsComponent

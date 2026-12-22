@@ -374,6 +374,20 @@
             "addRole": "Add a role",
             "addChannel": "Add a channel",
             "level": "Level"
+        },
+        "error": {
+            "bot": "Bouns'Bot is not responding right now. Try again in a moment.",
+            "access": "You don't have access to this server's configuration.",
+            "load": "Unable to load the data. Check your connection and try again.",
+            "save": "The configuration could not be saved.",
+            "send": "The message could not be sent. Check that the bot can write in this channel.",
+            "crash": "This page ran into a problem.",
+            "retry": "Retry"
+        },
+        "offline": {
+            "banner": "Bouns'Bot is not responding: the channels and roles shown are the last known ones and sending messages is disabled. Your changes will apply when it comes back.",
+            "saved": "Saved. The change will apply when the bot comes back.",
+            "back": "Bouns'Bot is back!"
         }
     },
     "status": {
@@ -394,7 +408,17 @@
         "waitingForServers": "Waiting for servers",
         "identification": "Identification",
         "resumption": "Resumption",
-        "error": "An error occurred while fetching the statuses. Please try again later."
+        "error": "An error occurred while fetching the statuses. Please try again later.",
+        "state": {
+            "loading": "Checking…",
+            "up": "Bouns'Bot is working",
+            "partial": "Bouns'Bot is working on some servers only",
+            "down": "Bouns'Bot is offline",
+            "downDetail": "Its commands are not responding right now.",
+            "unknown": "The bot's state is unknown: the site cannot reach its API."
+        },
+        "databaseDown": "Database unreachable",
+        "musicDown": "Music is unavailable."
     },
     "moderation": {
         "linkSendWhenMemberBan": "Link sent when a person is banned from your server",

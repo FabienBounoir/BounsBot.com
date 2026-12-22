@@ -374,6 +374,20 @@
             "addRole": "Aggiungi un ruolo",
             "addChannel": "Aggiungi un canale",
             "level": "Livello"
+        },
+        "error": {
+            "bot": "Bouns'Bot non risponde al momento. Riprova tra qualche istante.",
+            "access": "Non hai accesso alla configurazione di questo server.",
+            "load": "Impossibile caricare i dati. Controlla la connessione e riprova.",
+            "save": "Impossibile salvare la configurazione.",
+            "send": "Impossibile inviare il messaggio. Controlla che il bot possa scrivere in questo canale.",
+            "crash": "Questa pagina ha riscontrato un problema.",
+            "retry": "Riprova"
+        },
+        "offline": {
+            "banner": "Bouns'Bot non risponde: i canali e i ruoli mostrati sono gli ultimi noti e l'invio di messaggi è disattivato. Le modifiche saranno applicate al suo ritorno.",
+            "saved": "Salvato. La modifica sarà applicata al ritorno del bot.",
+            "back": "Bouns'Bot è tornato!"
         }
     },
     "status": {
@@ -394,7 +408,17 @@
         "waitingForServers": "In attesa dei server",
         "identification": "Identificazione",
         "resumption": "Ripresa",
-        "error": "Si è verificato un errore durante il recupero degli stati. Riprova più tardi."
+        "error": "Si è verificato un errore durante il recupero degli stati. Riprova più tardi.",
+        "state": {
+            "loading": "Verifica in corso…",
+            "up": "Bouns'Bot funziona",
+            "partial": "Bouns'Bot funziona solo su alcuni server",
+            "down": "Bouns'Bot è offline",
+            "downDetail": "I suoi comandi non rispondono al momento.",
+            "unknown": "Stato del bot sconosciuto: il sito non riesce a contattare la sua API."
+        },
+        "databaseDown": "Database irraggiungibile",
+        "musicDown": "La musica non è disponibile."
     },
     "moderation": {
         "linkSendWhenMemberBan": "Link inviato quando una persona viene bannata dal tuo server",

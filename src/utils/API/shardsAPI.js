@@ -1,29 +1,4 @@
-const hostname = import.meta.env.VITE_HOSTNAME_BACKEND + "/shards"
+import { request } from "./request"
 
-export const searchGuild = (guildId) => {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const response = await fetch(`${hostname}/search/${guildId}`)
-                .then(response => response.json())
-
-            resolve(response)
-        }
-        catch (e) {
-            reject(e)
-        }
-    })
-}
-
-export const getStatus = () => {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const response = await fetch(`${hostname}`)
-                .then(response => response.json())
-
-            resolve(response)
-        }
-        catch (e) {
-            reject(e)
-        }
-    })
-}
+export const getStatus = () => request("/shards")
+export const searchGuild = (guildId) => request(`/shards/search/${guildId}`)
