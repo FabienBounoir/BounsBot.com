@@ -10,6 +10,9 @@ import { useNavigate } from "react-router-dom";
 
 import { clearSession } from "../../utils/API/request";
 
+// la barre est recréée à chaque page : le profil n'est relu que toutes les 5 minutes
+let lastCheck = 0
+
 export const Navigation = ({ props, sticky, background }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
@@ -30,7 +33,8 @@ export const Navigation = ({ props, sticky, background }) => {
     }
 
     const updateLogin = async () => {
-        if (window.localStorage.getItem('user')) {
+        if (window.localStorage.getItem('user') && Date.now() - lastCheck > 5 * 60 * 1000) {
+            lastCheck = Date.now()
             try {
                 dispatch({ logged: true, user: await getUser() })
             }

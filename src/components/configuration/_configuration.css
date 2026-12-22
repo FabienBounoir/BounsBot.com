@@ -278,3 +278,20 @@
     color: white;
     text-align: left;
 }
+
+.config > * {
+    width: 100%;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.configTitle {
+    margin-bottom: 24px;
+    color: white;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: normal !important;
+    text-align: left;
+}
