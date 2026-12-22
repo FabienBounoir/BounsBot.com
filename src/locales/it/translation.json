@@ -213,7 +213,10 @@
             "utility": "Utility",
             "sendMessage": "Invia un messaggio",
             "moderation": "Moderazione",
-            "infractions": "Violazioni"
+            "infractions": "Violazioni",
+            "tickets": "Ticket",
+            "channels": "Canali",
+            "recurrents": "Messaggi ricorrenti"
         },
         "info": {
             "text1": "Ciao, utente di Bouns'bot!",
@@ -373,7 +376,20 @@
             "roleWithoutExcept": "XP solo per questi ruoli",
             "addRole": "Aggiungi un ruolo",
             "addChannel": "Aggiungi un canale",
-            "level": "Livello"
+            "level": "Livello",
+            "enabled": {
+                "title": "Sistema di livelli",
+                "description": "I membri guadagnano XP chattando."
+            },
+            "levelUp": {
+                "title": "Messaggio di aumento di livello",
+                "description": "Dove congratularsi con un membro che sale di livello.",
+                "none": "Non inviare",
+                "ACTUAL_CHANNEL": "Nel canale in cui scrive",
+                "CUSTOM_CHANNEL": "In un canale preciso",
+                "DM": "In messaggio privato",
+                "placeholder": "Bravo {user}, sei al livello {level}!"
+            }
         },
         "error": {
             "bot": "Bouns'Bot non risponde al momento. Riprova tra qualche istante.",
@@ -388,6 +404,89 @@
             "banner": "Bouns'Bot non risponde: i canali e i ruoli mostrati sono gli ultimi noti e l'invio di messaggi è disattivato. Le modifiche saranno applicate al suo ritorno.",
             "saved": "Salvato. La modifica sarà applicata al ritorno del bot.",
             "back": "Bouns'Bot è tornato!"
+        },
+        "none": "Nessuno",
+        "channel": "Canale",
+        "tickets": {
+            "category": {
+                "title": "Categoria dei ticket",
+                "description": "Dove creare i nuovi ticket. Se vuoto: la categoria del pannello."
+            },
+            "roles": {
+                "title": "Ruoli del team",
+                "description": "Questi ruoli vedono e gestiscono i ticket."
+            },
+            "ping": {
+                "title": "Avvisare il team",
+                "description": "Menziona il team all'apertura di un ticket."
+            },
+            "onlineOnly": {
+                "title": "Prima i membri online",
+                "description": "Menziona solo i membri del team online, se ce ne sono."
+            },
+            "requestBeforeOpen": {
+                "title": "Chiedere il motivo",
+                "description": "La persona spiega il problema prima di aprire il ticket."
+            },
+            "transcriptChannel": {
+                "title": "Canale delle trascrizioni",
+                "description": "Dove conservare una copia dei ticket chiusi."
+            },
+            "autoTranscript": {
+                "title": "Trascrizione automatica",
+                "description": "Salva la copia da sola alla chiusura."
+            },
+            "open": {
+                "title": "Ticket aperti",
+                "empty": "Nessun ticket aperto.",
+                "see": "Vedi",
+                "claimed": "Preso in carico",
+                "waiting": "In attesa"
+            },
+            "hint": "Per inviare il pannello di apertura in un canale, usa /ticket setup su Discord."
+        },
+        "channels": {
+            "restriction": {
+                "title": "Canali limitati",
+                "description": "Accetta un solo tipo di messaggio in un canale. I moderatori non sono interessati."
+            },
+            "rules": {
+                "MEDIA": "Immagini e file",
+                "MEDIA_LINK": "Immagini, file e link",
+                "EMOTE": "Emoji",
+                "SLASHCOMMAND": "Comandi",
+                "POLL": "Sondaggi"
+            },
+            "thread": {
+                "title": "Thread automatici",
+                "description": "Apre un thread sotto ogni messaggio di questi canali."
+            },
+            "starboard": {
+                "title": "Canale dello starboard",
+                "description": "I messaggi con abbastanza stelle vengono copiati lì."
+            },
+            "stars": {
+                "title": "Stelle necessarie",
+                "description": "Numero di ⭐ prima che un messaggio venga copiato."
+            },
+            "camera": {
+                "title": "Fotocamera",
+                "description": "Vieta la fotocamera nei canali vocali."
+            },
+            "cameraRoles": {
+                "title": "Ruoli autorizzati",
+                "description": "Questi ruoli possono comunque accendere la fotocamera."
+            }
+        },
+        "recurrents": {
+            "empty": "Ancora nessun messaggio ricorrente.",
+            "active": "Attivo",
+            "delete": "Elimina",
+            "new": "Nuovo messaggio",
+            "content": "Testo del messaggio",
+            "time": "L'ora è quella di Parigi.",
+            "ignoreDuplicates": "Non inviare di nuovo se è già l'ultimo messaggio del canale",
+            "add": "Aggiungi"
         }
     },
     "status": {
