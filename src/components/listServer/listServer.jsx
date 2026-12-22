@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams, Link } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip'
+import { defaultAvatar, fallbackImage } from "../../utils/fallbackImage";
 import "./_listServer.css";
 
 export const ListServer = (props) => {
@@ -28,7 +29,7 @@ export const ListServer = (props) => {
                     </div>
                 </div >
                 <div className="userAvatar">
-                    <img src={`https://cdn.discordapp.com/avatars/${JSON.parse(window.localStorage.getItem('user'))?.id}/${JSON.parse(window.localStorage.getItem('user'))?.avatar}.webp?size=256`} alt="Avatar" onError={(e) => { e.target.outerHTML = `<img src='https://cdn.discordapp.com/embed/avatars/${random}.png'/>` }} />
+                    <img src={`https://cdn.discordapp.com/avatars/${JSON.parse(window.localStorage.getItem('user'))?.id}/${JSON.parse(window.localStorage.getItem('user'))?.avatar}.webp?size=256`} alt="Avatar" onError={fallbackImage(defaultAvatar(random))} />
                 </div>
             </Link>
             <div className="guildSeparator">
@@ -89,14 +90,14 @@ export const ListServer = (props) => {
 
             if (guild.bot) {
                 render.push(
-                    <Link data-tooltip-id={"guild-list"} data-tooltip-html={"<span style='font-weight: bold; color: white;'>" + guild.name + "</span>"} key={guild.id} className={`list_item${activeGuild === guild.id ? " active" : ""}${(props.changeNotSave && activeGuild !== guild.id) ? " cantChange" : ""}`} to={`/dashboard/${guild.id}/dashboard`}>
+                    <Link data-tooltip-id={"guild-list"} data-tooltip-content={guild.name} key={guild.id} className={`list_item${activeGuild === guild.id ? " active" : ""}${(props.changeNotSave && activeGuild !== guild.id) ? " cantChange" : ""}`} to={`/dashboard/${guild.id}/dashboard`}>
                         < div className="list_balise" >
                             <div className="balise active">
                                 <span></span>
                             </div>
                         </div >
                         <div className="guildAvatar">
-                            <img src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.webp`} alt={guild.name} onError={(e) => { e.target.outerHTML = `<img src='https://cdn.discordapp.com/embed/avatars/${random}.png'/>` }} />
+                            <img src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.webp`} alt={guild.name} onError={fallbackImage(defaultAvatar(random))} />
                         </div>
                         <span>
                             <div className="name">
@@ -107,14 +108,14 @@ export const ListServer = (props) => {
             }
             else {
                 render.push(
-                    <div data-tooltip-id={"guild-list"} data-tooltip-html={"<span style='font-weight: bold; color: white;'>" + guild.name + "</span>"} key={guild.id} className={`list_item${(props.changeNotSave && activeGuild !== guild.id) ? " cantChange" : ""}`} onClick={() => { popUpCreate(guild.id) }}>
+                    <div data-tooltip-id={"guild-list"} data-tooltip-content={guild.name} key={guild.id} className={`list_item${(props.changeNotSave && activeGuild !== guild.id) ? " cantChange" : ""}`} onClick={() => { popUpCreate(guild.id) }}>
                         < div className="list_balise" >
                             <div className="balise active">
                                 <span></span>
                             </div>
                         </div >
                         <div className="guildAvatar inviteBot">
-                            <img src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.webp`} alt={guild.name} onError={(e) => { e.target.outerHTML = `<img src='https://cdn.discordapp.com/embed/avatars/${random}.png'/>` }} />
+                            <img src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.webp`} alt={guild.name} onError={fallbackImage(defaultAvatar(random))} />
                         </div>
                         <span>
                             <div className="name">
