@@ -11,7 +11,7 @@ export const PrivacyBot = () => {
 
             <div className="privacy-section">
                 <p className="last-update">
-                    <strong>Last update</strong>: 1 octobre 2022
+                    <strong>Last update</strong>: 22 December 2026
                 </p>
                 <p>
                     This privacy policy applies to the Discord bot <b>Bouns'Bot#8778</b>.
@@ -61,6 +61,16 @@ export const PrivacyBot = () => {
                         <li>The link of your discord avatar</li>
                         <li>The different achievements that the user has obtained</li>
                         <li>Information on whether or not the user agrees to the collection of their data</li>
+                    </ul>
+                </section>
+                <section>
+                    <h5>Your status and activity (presence)</h5>
+                    <p>
+                        Your online status and the game you are playing are <b>read live and never stored</b>:
+                    </p>
+                    <ul>
+                        <li>The game you are playing is only shown in the gaming panel of a server, or used to give you a role, <b>if you joined that panel yourself</b>. We store your account ID and the server ID to remember your choice, until you leave the panel or delete your data with the <b>/data</b> command</li>
+                        <li>The online status of moderators is used to notify those who are available when a ticket is opened</li>
                     </ul>
                 </section>
 

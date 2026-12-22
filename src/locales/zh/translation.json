@@ -374,6 +374,20 @@
             "addRole": "添加角色",
             "addChannel": "添加频道",
             "level": "级别"
+        },
+        "error": {
+            "bot": "Bouns'Bot 暂时没有响应，请稍后再试。",
+            "access": "你无权访问此服务器的配置。",
+            "load": "无法加载数据，请检查网络后重试。",
+            "save": "无法保存配置。",
+            "send": "无法发送消息，请确认机器人可以在此频道发言。",
+            "crash": "此页面出现问题。",
+            "retry": "重试"
+        },
+        "offline": {
+            "banner": "Bouns'Bot 没有响应：显示的是最后已知的频道和身份组，发送消息已停用。你的更改将在它恢复后生效。",
+            "saved": "已保存。更改将在机器人恢复后生效。",
+            "back": "Bouns'Bot 已恢复！"
         }
     },
     "status": {
@@ -394,7 +408,17 @@
         "waitingForServers": "等待服务器",
         "identification": "身份验证",
         "resumption": "恢复",
-        "error": "获取状态时出现错误。请稍后重试。"
+        "error": "获取状态时出现错误。请稍后重试。",
+        "state": {
+            "loading": "正在检查…",
+            "up": "Bouns'Bot 运行正常",
+            "partial": "Bouns'Bot 仅在部分服务器上运行",
+            "down": "Bouns'Bot 已离线",
+            "downDetail": "其命令目前没有响应。",
+            "unknown": "无法得知机器人状态：网站无法连接其 API。"
+        },
+        "databaseDown": "无法连接数据库",
+        "musicDown": "音乐功能不可用。"
     },
     "moderation": {
         "linkSendWhenMemberBan": "成员被禁止时发送的链接",

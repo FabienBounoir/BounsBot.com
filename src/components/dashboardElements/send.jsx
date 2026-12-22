@@ -6,7 +6,7 @@ import { Form } from 'react-bootstrap/'
 import * as guildsAPI from "../../utils/API/guildsAPI";
 import { useTranslation } from "react-i18next";
 
-export const Send = ({ guildId, channels, loading }) => {
+export const Send = ({ guildId, channels, loading, offline }) => {
     const { t } = useTranslation();
     const textareaRef = useRef(null);
     const [loadingChargement, setLoadingChargement] = useState(false);
@@ -20,7 +20,7 @@ export const Send = ({ guildId, channels, loading }) => {
     })
 
     useEffect(() => {
-        setChannelAvailable(channels.filter(channel => channel.type === 0 || channel.type === 2 || channel.type === 5))
+        setChannelAvailable(channels?.filter(channel => [0, 2, 5].includes(channel.type)) || [])
     }, [channels])
 
 
@@ -37,7 +37,7 @@ export const Send = ({ guildId, channels, loading }) => {
     }
 
     let sendmessage = async () => {
-        if (messageConfig.content.length === 0 || messageConfig.channelId === "" || loadingChargement) return;
+        if (!messageConfig.content.trim() || ["", "0"].includes(messageConfig.channelId) || loadingChargement || offline) return;
         setLoadingChargement(true)
 
 
@@ -50,7 +50,7 @@ export const Send = ({ guildId, channels, loading }) => {
             setMessage("✅ Message envoyé avec succès.")
             resizeTextarea()
         } catch (error) {
-            setMessage("❌ une erreur est survenue...")
+            setMessage("❌ " + t(error.status === 503 ? "dashboard.error.bot" : "dashboard.error.send"))
         }
         finally {
             setLoadingChargement(false)
@@ -111,8 +111,8 @@ export const Send = ({ guildId, channels, loading }) => {
                                     </div>
                                 </div>
                             </div>
-                            <div className={"SendMessageInput" + (messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement ? " disable" : "")}>
-                                <textarea ref={textareaRef} rows={1} disabled={messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement} placeholder={t("dashboard.send.sendMsg")} value={messageConfig.content} onChange={(e) => { setMessageConfig({ ...messageConfig, content: e.target.value }); setMessage(e.target.value.trim()); resizeTextarea() }} />
+                            <div className={"SendMessageInput" + (messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement || offline ? " disable" : "")}>
+                                <textarea ref={textareaRef} rows={1} disabled={messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement || offline} placeholder={t("dashboard.send.sendMsg")} value={messageConfig.content} onChange={(e) => { setMessageConfig({ ...messageConfig, content: e.target.value }); setMessage(e.target.value.trim()); resizeTextarea() }} />
 
                                 <svg width="28px" height="28px" viewBox="0 0 28 28" version="1.1" onClick={() => sendmessage()}>
                                     <g id="🔍-Product-Icons" stroke="none" stroke-width="1" fill="none" fillRule="evenodd">

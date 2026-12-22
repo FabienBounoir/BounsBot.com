@@ -1,30 +1,4 @@
-const hostname = import.meta.env.VITE_HOSTNAME_BACKEND + "/levels"
+import { request } from "./request"
 
-export const global = (page = 0) => {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const response = await fetch(`${hostname}/global?${new URLSearchParams({ page })}`)
-
-            if (response.status !== 200) return reject(new Error("Error while fetching data"))
-
-            resolve(response.json())
-        }
-        catch (e) {
-            reject(e)
-        }
-    })
-}
-
-export const guild = (guildId, page = 0) => {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const response = await fetch(`${hostname}/guild/${guildId}?${new URLSearchParams({ page })}`)
-            if (response.status !== 200) return reject(new Error("Error while fetching data"))
-
-            resolve(response.json())
-        }
-        catch (e) {
-            reject(e)
-        }
-    })
-}
+export const global = (page = 0) => request(`/levels/global?${new URLSearchParams({ page })}`)
+export const guild = (guildId, page = 0) => request(`/levels/guild/${encodeURIComponent(guildId)}?${new URLSearchParams({ page })}`)

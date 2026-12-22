@@ -43,14 +43,14 @@ export const LevelsConfig = ({ guildId, configuration, setConfiguration, channel
         let rolesRewards = []
 
         if (configuration?.gainRolesLevels?.length !== 0) {
-            configuration?.gainRolesLevels.sort((a, b) => a.level - b.level)
+            const rewards = [...configuration?.gainRolesLevels ?? []].sort((a, b) => a.level - b.level)
 
-            for (let i = 0; i < configuration?.gainRolesLevels?.length; i++) {
+            for (let i = 0; i < rewards.length; i++) {
                 rolesRewards.push(
                     <div className="roleRewardElement" onClick={() => {
-                        setConfiguration({ ...configuration, gainRolesLevels: configuration.gainRolesLevels.filter(r => r.level !== configuration.gainRolesLevels[i].level) })
+                        setConfiguration({ ...configuration, gainRolesLevels: configuration.gainRolesLevels.filter(r => r.level !== rewards[i].level) })
                     }}>
-                        <p>Level {configuration?.gainRolesLevels[i]?.level}</p>➜<p className="roleRenderXP"><span style={{ background: `${decimalToHex(rolesFiltered.find(r => r.id == configuration?.gainRolesLevels[i]?.role.id)?.color)}` }}></span>{rolesFiltered.find(r => r.id == configuration?.gainRolesLevels[i]?.role.id)?.name}</p>
+                        <p>Level {rewards[i]?.level}</p>➜<p className="roleRenderXP"><span style={{ background: `${decimalToHex(rolesFiltered.find(r => r.id == rewards[i]?.role.id)?.color)}` }}></span>{rolesFiltered.find(r => r.id == rewards[i]?.role.id)?.name}</p>
 
                     </div>
                 )

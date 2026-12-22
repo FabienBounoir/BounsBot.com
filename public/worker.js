@@ -1,56 +1,8 @@
-const version = '2.7.1'
-
-var CACHE_NAME = 'pwa-bounsbot';
-var urlsToCache = [
-  '/',
-  '/commands',
-  '/playlist',
-  '/level',
-  '/demo',
-  '/dashboard',
-  '/completed'
-];
-
-// Install a service worker
-self.addEventListener('install', event => {
-  // Perform install steps
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(function (cache) {
-        console.log('Opened cache', cache);
-        return cache.addAll(urlsToCache);
-      })
-  );
-});
-
-// Cache and return requests
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(function (response) {
-        console.log("response", response)
-        // Cache hit - return response
-        if (response) {
-          return response;
-        }
-        return fetch(event.request);
-      }
-      )
-  );
-});
-
-// Update a service worker
+// L'ancienne version gardait les pages en cache pour toujours : après une mise à jour du site, elles
+// demandaient des fichiers qui n'existent plus. Celle-ci vide ce cache et laisse le navigateur faire.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => {
-  var cacheWhitelist = ['pwa-bounsbot'];
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
+  event.waitUntil(caches.keys()
+    .then(names => Promise.all(names.map(name => caches.delete(name))))
+    .then(() => self.clients.claim()));
 });

@@ -4,7 +4,6 @@
   "private": true,
   "description": "BounsBot is a Discord bot",
   "dependencies": {
-    "axios": "^1.7.9",
     "i18next": "^23.5.1",
     "i18next-browser-languagedetector": "^7.1.0",
     "lodash": "^4.18.1",
@@ -19,7 +18,7 @@
     "react-router-dom": "^7.0.0",
     "react-tooltip": "^5.21.5",
     "socket.io-client": "^4.8.3",
-    "sonner": "^1.0.3",
+    "sonner": "^1.7.4",
     "typeit": "^8.7.0",
     "web-vitals": "^3.5.2"
   },

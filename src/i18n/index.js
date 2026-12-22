@@ -41,7 +41,7 @@ i18n
   .init({
     resources, // resources are important to load translations for the languages.
     lng: navigator.language, // It acts as default language. When the site loads, content is shown in this language.  
-    debug: true,
+    debug: import.meta.env.DEV,
     fallbackLng: "en", // use de if selected language is not available
     interpolation: {
       escapeValue: false

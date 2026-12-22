@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Avatar from "../avatar/avatar";
 import { useParams, Link } from 'react-router-dom';
 import { Dashboard } from "../dashboardElements/dashboard.jsx";
@@ -22,6 +22,9 @@ import { useStore } from "../../utils/store";
 import { useTranslation } from "react-i18next";
 import { Moderation } from "../dashboardElements/moderation";
 import { Infractions } from "../dashboardElements/infractions";
+import ErrorBoundary from "../ErrorBoundary";
+import LoadingComponent from "../loading/LoadingComponent";
+import { clearSession } from "../../utils/API/request";
 
 export const Configuration = (props) => {
     const { t } = useTranslation();
@@ -38,6 +41,9 @@ export const Configuration = (props) => {
     const [roles, setRoles] = useState([])
     const [guildInfo, setGuildInfo] = useState({})
     const [loading, setLoading] = useState("LOADING")
+    const [errorMessage, setErrorMessage] = useState("")
+    const [offline, setOffline] = useState(false)
+    const lastGuild = useRef(null)
     const navigate = useNavigate();
 
     const [open, setOpen] = useState(true)
@@ -57,11 +63,12 @@ export const Configuration = (props) => {
         try {
             await guildsAPI.updateConfiguration(activeGuild, diff)
         } catch (error) {
-            toast.error("Une erreur est survenue lors de la sauvegarde de la configuration. Veuillez réessayer ultérieurement.")
+            toast.error(t(error.status === 503 ? "dashboard.error.bot" : "dashboard.error.save"))
             setLoadingChargement(false)
             return console.log("Save Configuration Error", error)
         }
 
+        if (offline) toast.info(t("dashboard.offline.saved"))
         setConfigGuildSelected(configGuildUpdateSelected)
         setLoadingChargement(false)
         props.setChangeNotSave(false)
@@ -132,57 +139,67 @@ export const Configuration = (props) => {
         }
     }
 
-    const getConfig = async () => {
-        return new Promise(async (resolve, reject) => {
-            try {
-                let res = await guildsAPI.getConfiguration(activeGuild)
-
-                setConfigGuildSelected(res)
-                setConfigGuildUpdateSelected(res)
-                resolve(res)
-            }
-            catch (error) {
-                reject(error)
-            }
-        })
-    }
-
     useEffect(() => {
         const diff = !lodash.isEqual(configGuildSelected, configGuildUpdateSelected)
 
         props.setChangeNotSave(diff)
     }, [configGuildUpdateSelected])
 
-    const getElement = async () => {
-        const { channels, roles, ...info } = await guildsAPI.getElement(activeGuild, 'all')
-
-        setChannels(channels)
-        setRoles(roles)
-        setGuildInfo(info)
-    }
-
     const getData = async () => {
+        lastGuild.current = activeGuild
         setLoading("LOADING")
 
         try {
-            await Promise.all([
-                getElement(),
-                getConfig(),
+            const [info, configuration] = await Promise.all([
+                guildsAPI.getElement(activeGuild, 'all'),
+                guildsAPI.getConfiguration(activeGuild),
             ])
+            // un autre serveur a été ouvert entre-temps
+            if (lastGuild.current !== activeGuild) return
+
+            const { channels, roles, offline, ...guildInfo } = info ?? {}
+            if (!Array.isArray(channels) || !Array.isArray(roles) || !configuration) throw Object.assign(new Error("Empty answer"), { status: 503 })
+
+            setChannels(channels.filter(Boolean))
+            setRoles(roles.filter(Boolean))
+            setGuildInfo(guildInfo)
+            setOffline(!!offline)
+            setConfigGuildSelected(configuration)
+            setConfigGuildUpdateSelected(configuration)
             setLoading("LOADED")
         }
         catch (error) {
-            setLoading("ERROR")
+            if (lastGuild.current !== activeGuild) return
+            console.error("Load guild error", error)
 
+            if (error.status !== 401) {
+                setErrorMessage({ 503: "dashboard.error.bot", 403: "dashboard.error.access" }[error.status] ?? "dashboard.error.load")
+                return setLoading("ERROR")
+            }
+
+            clearSession()
             dispatch({ logged: false, user: null })
-
-            localStorage.removeItem('user')
-            localStorage.removeItem('token')
-
             navigate('/login?status=invalidToken');
         }
     }
 
+
+    // bot en panne : on guette son retour, sans toucher aux réglages en cours de modification
+    useEffect(() => {
+        if (!offline || activeGuild === "user") return
+
+        const timer = setInterval(async () => {
+            const info = await guildsAPI.getElement(activeGuild, 'all').catch(() => null)
+            if (!info || info.offline || lastGuild.current !== activeGuild) return
+
+            setChannels(info.channels)
+            setRoles(info.roles)
+            setOffline(false)
+            toast.success(t("dashboard.offline.back"))
+        }, 30000)
+
+        return () => clearInterval(timer)
+    }, [offline, activeGuild])
 
     useEffect(() => {
         updateMenu()
@@ -219,7 +236,7 @@ export const Configuration = (props) => {
     }, [props.user])
 
     const getHeaderType = () => {
-        if ((guild && guild?.icon !== null) || (user && user?.avatar !== null) || (guildInfo && guildInfo?.banner)) {
+        if (activeGuild === "user" ? user?.avatar : guild?.icon || guildInfo?.banner) {
             return 'withBanner'
         }
 
@@ -265,7 +282,7 @@ export const Configuration = (props) => {
         //check if element url in config is equal to type
         let element = menu.find(element => element.elements.find(element => element.url === type))
         if (!element && activeGuild !== "user") {
-            return <Dashboard guildId={id} configuration={configGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} />
+            return <Dashboard guildId={id} configuration={configGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} channels={channels} loading={loading} />
         }
 
         switch (type) {
@@ -278,7 +295,7 @@ export const Configuration = (props) => {
             case "welcome":
                 return <Welcome guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} rolesGuild={roles} loading={loading} user={props.user} name={guild?.name} iconLink={guild?.icon ? `https://cdn.discordapp.com/icons/${guild?.id}/${guild?.icon}.gif?size=256` : null} />;
             case "guild_message":
-                return <Send guildId={id} channels={channels} loading={loading} />;
+                return <Send guildId={id} channels={channels} loading={loading} offline={offline} />;
             case "levels":
                 return <LevelsConfig guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
             case "rename":
@@ -327,7 +344,10 @@ export const Configuration = (props) => {
             <svg className="arrow" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="15px" height="15px" viewBox="0 0 30.021 30.021"><path d="M29.069,22.276c-0.791,0.932-1.917,1.409-3.052,1.409c-0.913,0-1.834-0.312-2.587-0.949l-8.42-7.152l-8.42,7.151 c-1.683,1.43-4.208,1.225-5.639-0.459c-1.43-1.686-1.224-4.208,0.46-5.64l11.01-9.351c1.493-1.269,3.686-1.269,5.178,0 l11.011,9.351C30.294,18.068,30.499,20.591,29.069,22.276z" fill="var(--color-principal)" /></svg>
         </span> </div >
         <div className="config">
-            {renderConfigComponent()}
+            {offline && activeGuild !== "user" && loading === "LOADED" && <div className="offlineBanner" role="status">⚠️ {t("dashboard.offline.banner")}</div>}
+            {activeGuild !== "user" && loading === "ERROR" ?
+                <LoadingComponent error errorMessage={t(errorMessage)} onRetry={getData} /> :
+                <ErrorBoundary key={`${id}-${type}`}>{renderConfigComponent()}</ErrorBoundary>}
             <div id="card" className={"cardSave" + (props.changeNotSave ? " hidden" : " closeCardSave")} ><div className="saveConfig"><div style={{ display: "flex", alignItems: "center", flexDirection: "row", gap: "0.3em" }}><Avatar classElement="logoChangement" width="30" height="28" /> {t("dashboard.changeDetected")}</div><div className="buttonContainer"><button className="cancelButton" disabled={loadingChargement} type="button" onClick={() => { resetChange() }}>{t("dashboard.cancel")}</button><button className="saveButton" type="button" disabled={loadingChargement} onClick={updateConfig}>{t("dashboard.save")}</button></div></div></div>
         </div>
         <Toaster richColors expand={false} position="top-center" />

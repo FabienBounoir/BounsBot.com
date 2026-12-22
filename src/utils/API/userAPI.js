@@ -1,23 +1,3 @@
-const hostname = import.meta.env.VITE_HOSTNAME_BACKEND + "/user"
+import { request } from "./request"
 
-export const getUserInformations = (ids, guildId) => {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const response = await fetch(`${hostname}/getusers`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    guildId,
-                    Authorization: `${localStorage.getItem("tokenType")} ${localStorage.getItem("token")}`
-                },
-                body: JSON.stringify({ ids, guildId })
-            })
-                .then(response => response.json())
-
-            resolve(response)
-        }
-        catch (e) {
-            reject(e)
-        }
-    })
-}
+export const getUserInformations = (ids, guildId) => request("/user/getusers", { method: "POST", body: { ids, guildId }, guildId })

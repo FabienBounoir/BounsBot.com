@@ -394,6 +394,20 @@
                 "resumption": "Reanudación",
                 "error": "Se produjo un error al recuperar los estados. Por favor, inténtalo de nuevo más tarde."
             }
+        },
+        "error": {
+            "bot": "Bouns'Bot no responde en este momento. Inténtalo de nuevo en unos instantes.",
+            "access": "No tienes acceso a la configuración de este servidor.",
+            "load": "No se pueden cargar los datos. Comprueba tu conexión e inténtalo de nuevo.",
+            "save": "No se pudo guardar la configuración.",
+            "send": "No se pudo enviar el mensaje. Comprueba que el bot pueda escribir en este canal.",
+            "crash": "Esta página ha tenido un problema.",
+            "retry": "Reintentar"
+        },
+        "offline": {
+            "banner": "Bouns'Bot no responde: los canales y roles mostrados son los últimos conocidos y el envío de mensajes está desactivado. Tus cambios se aplicarán cuando vuelva.",
+            "saved": "Guardado. El cambio se aplicará cuando vuelva el bot.",
+            "back": "¡Bouns'Bot ha vuelto!"
         }
     },
     "moderation": {
@@ -435,5 +449,17 @@
         "ban": "Ban",
         "mute": "Mute",
         "warn": "Advertencia"
+    },
+    "status": {
+        "state": {
+            "loading": "Comprobando…",
+            "up": "Bouns'Bot funciona",
+            "partial": "Bouns'Bot solo funciona en algunos servidores",
+            "down": "Bouns'Bot está fuera de línea",
+            "downDetail": "Sus comandos no responden en este momento.",
+            "unknown": "Se desconoce el estado del bot: el sitio no puede contactar con su API."
+        },
+        "databaseDown": "Base de datos inaccesible",
+        "musicDown": "La música no está disponible."
     }
 }

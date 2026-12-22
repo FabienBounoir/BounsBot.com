@@ -374,6 +374,20 @@
             "addRole": "Ajouter un rôle",
             "addChannel": "Ajouter un channel",
             "level": "Niveau"
+        },
+        "error": {
+            "bot": "Bouns'Bot ne répond pas pour le moment. Réessaie dans quelques instants.",
+            "access": "Tu n'as pas accès à la configuration de ce serveur.",
+            "load": "Impossible de charger les données. Vérifie ta connexion et réessaie.",
+            "save": "La configuration n'a pas pu être enregistrée.",
+            "send": "Le message n'a pas pu être envoyé. Vérifie que le bot peut écrire dans ce salon.",
+            "crash": "Cette page a rencontré un problème.",
+            "retry": "Réessayer"
+        },
+        "offline": {
+            "banner": "Bouns'Bot ne répond pas : les salons et rôles affichés sont les derniers connus et l'envoi de messages est désactivé. Tes changements s'appliqueront à son retour.",
+            "saved": "Enregistré. Le changement s'appliquera au retour du bot.",
+            "back": "Bouns'Bot est de retour !"
         }
     },
     "status": {
@@ -394,7 +408,17 @@
         "waitingForServers": "En attente des serveurs",
         "identification": "Identification",
         "resumption": "Reprise",
-        "error": "Une erreur est survenue lors de la récupération des statuts. Veuillez réessayer plus tard."
+        "error": "Une erreur est survenue lors de la récupération des statuts. Veuillez réessayer plus tard.",
+        "state": {
+            "loading": "Vérification en cours…",
+            "up": "Bouns'Bot fonctionne",
+            "partial": "Bouns'Bot fonctionne sur une partie des serveurs",
+            "down": "Bouns'Bot est hors ligne",
+            "downDetail": "Ses commandes ne répondent pas pour le moment.",
+            "unknown": "Impossible de connaître l'état du bot : le site n'arrive pas à joindre son API."
+        },
+        "databaseDown": "Base de données injoignable",
+        "musicDown": "La musique est indisponible."
     },
     "moderation": {
         "linkSendWhenMemberBan": "Lien envoyer lorsqu'une personne est banni de votre serveur",

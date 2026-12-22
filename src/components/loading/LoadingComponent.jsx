@@ -1,11 +1,15 @@
 import React from 'react';
+import { useTranslation } from "react-i18next";
 import "./_loading.css";
 
-function LoadingComponent({ error, url = "/", errorMessage = "Une erreur est survenue" }) {
+function LoadingComponent({ error, url = "/", errorMessage = "Une erreur est survenue", onRetry }) {
+    const { t } = useTranslation();
+
     if (error) return (
         <div className="loadingComponent">
             <div className="alignImageComponent error">
                 <h3>{errorMessage}</h3>
+                {onRetry && <button type="button" className="retryButton" onClick={onRetry}>{t("dashboard.error.retry")}</button>}
                 <svg width="267" height="267" viewBox="0 0 973 973" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_1896_285)">
                         <path d="M318.841 774.275C313.49 774.275 308.544 777.126 305.862 781.757L234.678 904.652C228.886 914.652 236.101 927.17 247.658 927.17H732.492C744.049 927.17 751.264 914.652 745.472 904.652L674.289 781.757C671.606 777.126 666.66 774.275 661.309 774.275H318.841Z" fill="var(--color-principal-hover)" />
