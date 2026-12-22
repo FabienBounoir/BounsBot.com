@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
+import { defaultAvatar, fallbackImage } from "../../utils/fallbackImage";
 
 let levels = [
   { "value": 1, "totalxp": 100 },
@@ -283,7 +284,7 @@ export const Level = ({ level, i }) => {
             {i + 1}
           </div>
           <div className="leaderboardPlayerIcon">
-            <img loading="lazy" src={level.picture} onError={(e) => { e.target.outerHTML = `<img loading="lazy" src='https://cdn.discordapp.com/embed/avatars/${Math.floor(Math.random() * 6)}.png'/>` }} alt="" />
+            <img loading="lazy" src={level.picture} onError={fallbackImage(defaultAvatar())} alt="" />
           </div>
           <div className="leaderboardPlayerUsername">
             {level.username}
