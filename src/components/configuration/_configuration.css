@@ -1,6 +1,9 @@
 .configuration_list {
-    background: #2e3137;
+    background: var(--dc-sunken);
     color: #fff;
+    border: 1px solid var(--dc-border);
+    border-width: 1px 1px 0;
+    border-radius: 12px 0 0 0;
 
     flex-direction: column;
     min-height: 0;
@@ -43,7 +46,7 @@
     flex: 1 1 auto;
     overflow-y: scroll;
 
-    padding: 3em 3em 32px 3em;
+    padding: 2em 2em 32px;
 
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -58,7 +61,7 @@
     background-size: cover;
     border: 0;
     padding: 0;
-    border-bottom: 2px solid #22252a;
+    border-bottom: 1px solid var(--dc-border);
 }
 
 .configuration_list header.withBanner p {
@@ -67,14 +70,14 @@
 }
 
 .configuration_list header p {
-    padding: 0.5em 0.5em 0.5em;
+    padding: 0.8em 1em;
     margin: 0;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
 
-    font-size: 1.2em;
-    font-weight: 700;
+    font-size: 1em;
+    font-weight: 600;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
     text-rendering: optimizeLegibility;
 }
@@ -90,16 +93,13 @@
     margin-inline-start: 12px;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-weight: 900;
-    color: rgb(242, 244, 251);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 10px;
-    line-height: 16px;
+    font-weight: 500;
+    color: var(--dc-muted);
+    font-size: 14px;
+    line-height: 18px;
 
 
     padding: 1em 0 0;
-    font-family: Whitney, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .configList .title:first-child {
@@ -108,15 +108,15 @@
 
 .configList .element {
     padding: 0.5em 0.5em 0.5em 1em;
-    margin: 3px 0;
+    margin: 2px 0;
     flex: 1 1 0%;
     transition: color 0.15s ease-out 0s;
     white-space: nowrap;
     text-overflow: ellipsis;
-    border-radius: 0.3em;
+    border-radius: 8px;
     cursor: pointer;
 
-    line-height: 16px;
+    line-height: 18px;
     font-weight: 500;
 }
 
@@ -127,7 +127,7 @@
 }
 
 .configList .element:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: var(--dc-hover);
 }
 
 .configList .element div svg {
@@ -144,7 +144,7 @@
 
 .configList a {
     text-decoration: none;
-    color: #cccdd0;
+    color: var(--dc-muted);
 }
 
 .configList a:hover {
@@ -154,7 +154,7 @@
 
 .configList .active {
     color: #fff;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--dc-active);
 }
 
 .configList .title div {
@@ -224,7 +224,7 @@
         width: 1em;
         justify-content: center;
         height: 5em;
-        background-color: #2e3137;
+        background-color: var(--dc-raised);
         color: white;
         font-size: 1.5em;
         cursor: pointer;
@@ -267,4 +267,14 @@
         min-width: 0;
         max-width: 0;
     }
+}
+
+.offlineBanner {
+    margin-bottom: 1em;
+    padding: 0.8em 1em;
+    border: 1px solid #f0b232;
+    border-radius: 8px;
+    background-color: rgba(240, 178, 50, 0.12);
+    color: white;
+    text-align: left;
 }
