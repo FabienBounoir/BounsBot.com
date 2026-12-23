@@ -2,44 +2,23 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-import translationsInEng from '../locales/en/translation.json';
-import translationsInFrench from '../locales/fr/translation.json';
-import translationsInEspanol from '../locales/es/translation.json';
-import translationsInItalian from '../locales/it/translation.json';
-import translationsInArabian from '../locales/ar/translation.json';
-import translationsInRussian from '../locales/ru/translation.json';
-import translationsInChinese from '../locales/zh/translation.json';
-
-// the translations
-const resources = {
-  en: {
-    translation: translationsInEng
-  },
-  fr: {
-    translation: translationsInFrench
-  },
-  es: {
-    translation: translationsInEspanol
-  },
-  it: {
-    translation: translationsInItalian
-  },
-  ar: {
-    translation: translationsInArabian
-  },
-  ru: {
-    translation: translationsInRussian
-  },
-  zh: {
-    translation: translationsInChinese
+// une langue n'est téléchargée que si elle sert
+const files = import.meta.glob('../locales/*/translation.json', { import: 'default' })
+const loader = {
+  type: 'backend',
+  read: (language, _, done) => {
+    const load = files[`../locales/${language}/translation.json`]
+    load ? load().then(texts => done(null, texts), done) : done(null, {})
   }
-};
+}
 
-i18n
+/** Terminé quand les textes sont chargés : à attendre avant le premier affichage */
+export const ready = i18n
   .use(LanguageDetector)
+  .use(loader)
   .use(initReactI18next) // passes i18n down to react-i18next
   .init({
-    resources, // resources are important to load translations for the languages.
+    load: 'languageOnly', // fr-FR -> fr
     lng: navigator.language, // It acts as default language. When the site loads, content is shown in this language.  
     debug: import.meta.env.DEV,
     fallbackLng: "en", // use de if selected language is not available

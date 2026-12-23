@@ -79,15 +79,16 @@ export const Infractions = ({ guildId, configuration, updateConfiguration, chann
             setInfractions(infractions.concat(result))
         } catch (error) {
             console.log(error)
+        } finally {
+            setGetInfractionsInProgress(false)
         }
-        setGetInfractionsInProgress(false)
     }
 
     const getUsers = async (ids, guildId) => {
         try {
             const users = await userAPI.getUserInformations(ids, guildId)
             if (users) {
-                setUsersInformation(usersInformation.concat(users))
+                setUsersInformation(known => known.concat(users))
             }
         } catch (error) {
             console.log(error)
@@ -257,7 +258,7 @@ export const Infractions = ({ guildId, configuration, updateConfiguration, chann
                             </thead>
                             <tbody>
                                 {infractions.map((infraction, index) => {
-                                    return <InfractionElement inf={infraction} index={index} users={usersInformation} />
+                                    return <InfractionElement key={infraction._id} inf={infraction} index={index} users={usersInformation} />
                                 })}
 
                                 <Tooltip className="shardTooltips" opacity={0.99} id={"inf-type"}></Tooltip>

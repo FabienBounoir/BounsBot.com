@@ -31,7 +31,7 @@ export const Status = () => {
         fetchData()
 
         let autorefresh = setInterval(() => {
-            fetchData()
+            if (!document.hidden) fetchData()
         }, 20000)
 
         return () => {

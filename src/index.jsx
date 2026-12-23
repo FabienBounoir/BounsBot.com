@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from 'react-dom/client';
 
 import { App } from "./app/App";
+import { ready } from "./i18n";
 import "./index.css";
 import './assets/bootstrap.min.css';
 
@@ -13,4 +14,4 @@ window.addEventListener('vite:preloadError', () => {
 });
 
 const root = createRoot(document.getElementById('root'));
-root.render(<App />);
+ready.catch(console.error).then(() => root.render(<App />));
