@@ -11,7 +11,7 @@ export const PrivacyBot = () => {
 
             <div className="privacy-section">
                 <p className="last-update">
-                    <strong>Last update</strong>: 22 December 2026
+                    <strong>Last update</strong>: 23 December 2026
                 </p>
                 <p>
                     This privacy policy applies to the Discord bot <b>Bouns'Bot#8778</b>.
@@ -61,6 +61,26 @@ export const PrivacyBot = () => {
                         <li>The link of your discord avatar</li>
                         <li>The different achievements that the user has obtained</li>
                         <li>Information on whether or not the user agrees to the collection of their data</li>
+                    </ul>
+                </section>
+                <section>
+                    <h5>The content of your messages</h5>
+                    <p>
+                        Messages are <b>read live</b> to run the features chosen by each server (hacked account protection, restricted channels, counter, text games, message logs). They are <b>never sold, never used to train an AI and never stored in our database</b>. They are only kept temporarily in these cases:
+                    </p>
+                    <ul>
+                        <li>Recent messages stay in the memory of the bot for about <b>24 hours</b> at most, so that a deleted or edited message can be shown in the logs of the server</li>
+                        <li>The last deleted message of each channel is kept for <b>1 hour</b>, for the moderation command that displays it</li>
+                        <li>A message that looks like a scam sent by a hacked account is kept for <b>24 hours</b>, to detect repeated messages and remove them</li>
+                        <li>Message logs and ticket transcripts are sent to a channel chosen by the server administrators, who are responsible for keeping or deleting them</li>
+                    </ul>
+                </section>
+                <section>
+                    <h5>Moderation and optional data</h5>
+                    <ul>
+                        <li>The sanctions given in a server: account ID of the member and of the moderator, type, reason and duration. They belong to the server and are kept so that its moderators can consult them</li>
+                        <li>Tickets: account ID of the participants, reason and status of the ticket</li>
+                        <li>Your birthday (day and month), only if you register it yourself with <b>/birthday</b></li>
                     </ul>
                 </section>
                 <section>
