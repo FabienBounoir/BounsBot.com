@@ -67,20 +67,10 @@ export const ListServer = (props) => {
     }
 
     const popUpCreate = (guildId) => {
-        try {
-            let modal = window.open("https://discord.com/oauth2/authorize?client_id=" + import.meta.env.VITE_CLIENT_ID + "&permissions=1945627743&redirect_uri=" + import.meta.env.VITE_REDIRECT_URI + "&scope=bot%20applications.commands&guild_id=" + guildId, 'popup', 'height=700px,width=480px,toolbar=no,scrollbars=no,resizable=yes')
+        const url = "https://discord.com/oauth2/authorize?client_id=" + import.meta.env.VITE_CLIENT_ID + "&permissions=1945627743&redirect_uri=" + import.meta.env.VITE_REDIRECT_URI + "&scope=bot%20applications.commands&guild_id=" + guildId
 
-            if (!modal) {
-                window.location.href = "https://discord.com/oauth2/authorize?client_id=" + import.meta.env.VITE_CLIENT_ID + "&permissions=1945627743&redirect_uri=" + import.meta.env.VITE_REDIRECT_URI + "&scope=bot%20applications.commands&guild_id=" + guildId
-            }
-        }
-        catch (e) {
-            console.log("Pop up error", e)
-
-            //ouvrir dans un nouvel onglet
-            window.location.href = "https://discord.com/oauth2/authorize?client_id=" + import.meta.env.VITE_CLIENT_ID + "&permissions=1945627743&redirect_uri=" + import.meta.env.VITE_REDIRECT_URI + "callback&scope=bot%20applications.commands&guild_id=" + guildId
-        }
-
+        // fenêtre refusée par le navigateur : dans la page
+        if (!window.open(url, 'popup', 'height=700px,width=480px,toolbar=no,scrollbars=no,resizable=yes')) window.location.href = url
     }
 
     const renderGuilds = () => {

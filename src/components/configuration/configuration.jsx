@@ -17,7 +17,6 @@ import "./_configuration.css";
 import "../dashboardElements/_dashboardElements.css";
 
 import isEqual from 'lodash/isEqual';
-import omitBy from 'lodash/omitBy';
 import { Toaster, toast } from 'sonner'
 import { useStore } from "../../utils/store";
 import { useTranslation } from "react-i18next";
@@ -48,6 +47,7 @@ export const Configuration = (props) => {
     const [errorMessage, setErrorMessage] = useState("")
     const [offline, setOffline] = useState(false)
     const lastGuild = useRef(null)
+    const openedGuild = useRef(null)
     const navigate = useNavigate();
 
     const [open, setOpen] = useState(true)
@@ -62,7 +62,7 @@ export const Configuration = (props) => {
     let updateConfig = async () => {
         setLoadingChargement(true)
 
-        const diff = omitBy(configGuildUpdateSelected, (value, key) => isEqual(value, configGuildSelected[key]))
+        const diff = Object.fromEntries(Object.entries(configGuildUpdateSelected).filter(([key, value]) => !isEqual(value, configGuildSelected[key])))
 
         try {
             await guildsAPI.updateConfiguration(activeGuild, diff)
@@ -72,10 +72,11 @@ export const Configuration = (props) => {
             return console.log("Save Configuration Error", error)
         }
 
+        // un autre serveur a été ouvert pendant l'enregistrement
+        if (openedGuild.current !== activeGuild) return
         if (offline) toast.info(t("dashboard.offline.saved"))
         setConfigGuildSelected(configGuildUpdateSelected)
         setLoadingChargement(false)
-        props.setChangeNotSave(false)
     }
 
     const updateMenu = () => {
@@ -162,7 +163,7 @@ export const Configuration = (props) => {
         const diff = !isEqual(configGuildSelected, configGuildUpdateSelected)
 
         props.setChangeNotSave(diff)
-    }, [configGuildUpdateSelected])
+    }, [configGuildUpdateSelected, configGuildSelected])
 
     const getData = async () => {
         lastGuild.current = activeGuild
@@ -222,6 +223,10 @@ export const Configuration = (props) => {
 
     useEffect(() => {
         updateMenu()
+        // ne jamais proposer d'enregistrer ici les changements faits sur le serveur précédent
+        openedGuild.current = activeGuild
+        setConfigGuildSelected({})
+        setConfigGuildUpdateSelected({})
         if (activeGuild == "user") return
 
         getData()

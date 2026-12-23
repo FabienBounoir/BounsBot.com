@@ -1,5 +1,5 @@
 import "./_ErreurPage.css";
-import lottie from 'lottie-web'
+import lottie from 'lottie-web/build/player/lottie_light'
 import logo from "../../assets/data.json";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,7 @@ export const ErreurPage = () => {
     const { t } = useTranslation();
 
     React.useEffect(() => {
-        lottie.loadAnimation({
+        const animation = lottie.loadAnimation({
             container: document.querySelector("#error"), // the dom element that will contain the animation
             renderer: 'svg',
             loop: true,
@@ -20,6 +20,8 @@ export const ErreurPage = () => {
                 hideOnTransparent: true
             },
         });
+
+        return () => animation.destroy()
     }, []);
 
     return (
