@@ -70,8 +70,8 @@ export const PrivacyBot = () => {
                     </p>
                     <ul>
                         <li>Recent messages stay in the memory of the bot for about <b>24 hours</b> at most, so that a deleted or edited message can be shown in the logs of the server</li>
-                        <li>The last deleted message of each channel is kept for <b>1 hour</b>, for the moderation command that displays it</li>
-                        <li>A message that looks like a scam sent by a hacked account is kept for <b>24 hours</b>, to detect repeated messages and remove them</li>
+                        <li>The last deleted message of each channel is kept for <b>1 hour</b>, only in the memory of the bot, for the moderation command that displays it</li>
+                        <li>When a message looks like a scam sent by a hacked account, its identifier (not its text) is kept for <b>24 hours</b>, to detect repeated messages and remove them</li>
                         <li>Message logs and ticket transcripts are sent to a channel chosen by the server administrators, who are responsible for keeping or deleting them</li>
                     </ul>
                 </section>
