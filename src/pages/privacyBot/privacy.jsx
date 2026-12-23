@@ -91,6 +91,8 @@ export const PrivacyBot = () => {
                     <ul>
                         <li>The game you are playing is only shown in the gaming panel of a server, or used to give you a role, <b>if you joined that panel yourself</b>. We store your account ID and the server ID to remember your choice, until you leave the panel or delete your data with the <b>/data</b> command</li>
                         <li>The online status of moderators is used to notify those who are available when a ticket is opened</li>
+                        <li>In DJ mode, the song shown in the Spotify activity of the member chosen as DJ is played in the voice channel</li>
+                        <li>The user information command shows whether a member is connected on desktop, mobile or web</li>
                     </ul>
                 </section>
 
