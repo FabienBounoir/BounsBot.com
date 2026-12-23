@@ -3,7 +3,24 @@ on:
   release:
     types: [ created ]
 jobs:
+  # le site doit se construire ici avant de toucher au serveur
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --include=dev --no-audit --no-fund
+      - run: npm run build
+        env: # valeurs factices : ce résultat n'est jamais mis en ligne
+          VITE_OAUTH2_LINK: test
+          VITE_CLIENT_ID: test
+          VITE_HOSTNAME_BACKEND: https://test
+          VITE_REDIRECT_URI: https://test
+
   build:
+    needs: check
     runs-on: ubuntu-latest
 
     steps:
