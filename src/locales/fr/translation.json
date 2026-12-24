@@ -443,7 +443,20 @@
                 "claimed": "Pris en charge",
                 "waiting": "En attente"
             },
-            "hint": "Pour envoyer le panneau d'ouverture dans un salon, utilise /ticket setup sur Discord."
+            "hint": "Pour envoyer le panneau d'ouverture dans un salon, utilise /ticket setup sur Discord.",
+            "never": "Jamais",
+            "remindAfter": {
+                "title": "Relancer sans réponse",
+                "description": "Mentionne l'équipe ou la personne, selon qui doit répondre. 3 fois au plus."
+            },
+            "closeEmpty": {
+                "title": "Fermer un ticket vide",
+                "description": "Quand la personne n'a rien écrit depuis l'ouverture."
+            },
+            "closeSilent": {
+                "title": "Fermer sans réponse",
+                "description": "Quand l'équipe a répondu et que la personne ne donne plus de nouvelles."
+            }
         },
         "channels": {
             "restriction": {

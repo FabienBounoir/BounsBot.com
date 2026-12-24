@@ -443,7 +443,20 @@
                 "claimed": "قيد المعالجة",
                 "waiting": "في الانتظار"
             },
-            "hint": "لإرسال لوحة الفتح في قناة، استخدم ‎/ticket setup على Discord."
+            "hint": "لإرسال لوحة الفتح في قناة، استخدم ‎/ticket setup على Discord.",
+            "never": "أبدًا",
+            "remindAfter": {
+                "title": "تذكير عند عدم الرد",
+                "description": "يذكر الفريق أو الشخص حسب من يجب أن يرد. 3 مرات كحد أقصى."
+            },
+            "closeEmpty": {
+                "title": "إغلاق تذكرة فارغة",
+                "description": "عندما لا يكتب الشخص شيئًا منذ الفتح."
+            },
+            "closeSilent": {
+                "title": "إغلاق عند عدم الرد",
+                "description": "عندما يرد الفريق ولا يجيب الشخص بعد ذلك."
+            }
         },
         "channels": {
             "restriction": {
