@@ -96,6 +96,18 @@ export const PrivacyBot = () => {
                         <li>The user information command shows whether a member is connected on desktop, mobile or web</li>
                     </ul>
                 </section>
+                <section>
+                    <h5>The website</h5>
+                    <p>
+                        bounsbot.com has <b>no advertising and no audience tracking</b>. Your browser only keeps what the site needs to work:
+                    </p>
+                    <ul>
+                        <li>If you log in: your session and your Discord profile, until you log out. The email address given by Discord is also stored with your account</li>
+                        <li>On the demo page: the nickname, radio and volume you chose</li>
+                        <li>The list of commands, so that it is displayed faster</li>
+                    </ul>
+                    <p>The font of the site is provided by Google Fonts, which receives your IP address to send it.</p>
+                </section>
 
                 <h2>How the data is used</h2>
                 <p>
