@@ -42,7 +42,7 @@
             },
             "example3": {
                 "title": "Blindtest",
-                "description": "Vous pouvez vous tester sur votre culture musicale avec le blindtest, sois de façon aléatoire, sois en choisissant votre playlist."
+                "description": "Vous pouvez vous tester sur votre culture musicale avec le blindtest, par thème, avec la playlist de votre choix, et même un animateur vocal."
             }
         },
         "ticket": {
