@@ -476,6 +476,14 @@
             "cameraRoles": {
                 "title": "Ruoli autorizzati",
                 "description": "Questi ruoli possono comunque accendere la fotocamera."
+            },
+            "cameraChannels": {
+                "title": "Canali liberi",
+                "description": "Tutti possono usare la fotocamera. Una categoria vale per tutti i suoi canali."
+            },
+            "cameraStream": {
+                "title": "Condivisione schermo",
+                "description": "Vieta anche la condivisione dello schermo, con le stesse eccezioni."
             }
         },
         "recurrents": {

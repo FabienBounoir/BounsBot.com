@@ -476,6 +476,14 @@
             "cameraRoles": {
                 "title": "Rôles autorisés",
                 "description": "Ces rôles peuvent quand même allumer leur caméra."
+            },
+            "cameraChannels": {
+                "title": "Salons libres",
+                "description": "Tout le monde peut y allumer sa caméra. Une catégorie compte pour tous ses salons."
+            },
+            "cameraStream": {
+                "title": "Partage d'écran",
+                "description": "Interdit aussi le partage d'écran, avec les mêmes exceptions."
             }
         },
         "recurrents": {
