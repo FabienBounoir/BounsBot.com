@@ -23,6 +23,7 @@ export const ApprovedBy = (props) => {
 
     let getInfo = async () => {
         let guilds = await guildsApi.best()
+        if (!guilds?.guilds?.length) return setError(true) // bot arrêté : pas de « 0 serveur »
         setBestGuilds(guilds)
     }
 

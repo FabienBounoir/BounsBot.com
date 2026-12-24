@@ -42,7 +42,7 @@
             },
             "example3": {
                 "title": "Blindtest",
-                "description": "Vous pouvez vous tester sur votre culture musicale avec le blindtest, sois de façon aléatoire, sois en choisissant votre playlist."
+                "description": "Vous pouvez vous tester sur votre culture musicale avec le blindtest, par thème, avec la playlist de votre choix, et même un animateur vocal."
             }
         },
         "ticket": {
@@ -216,7 +216,7 @@
             "infractions": "Infractions",
             "tickets": "Tickets",
             "channels": "Salons",
-            "recurrents": "Messages récurrents"
+            "recurrents": "Messages programmés"
         },
         "info": {
             "text1": "Salut toi, utilisateur de Bouns'bot !",
@@ -443,7 +443,20 @@
                 "claimed": "Pris en charge",
                 "waiting": "En attente"
             },
-            "hint": "Pour envoyer le panneau d'ouverture dans un salon, utilise /ticket setup sur Discord."
+            "hint": "Pour envoyer le panneau d'ouverture dans un salon, utilise /ticket setup sur Discord.",
+            "never": "Jamais",
+            "remindAfter": {
+                "title": "Relancer sans réponse",
+                "description": "Mentionne l'équipe ou la personne, selon qui doit répondre. 3 fois au plus."
+            },
+            "closeEmpty": {
+                "title": "Fermer un ticket vide",
+                "description": "Quand la personne n'a rien écrit depuis l'ouverture."
+            },
+            "closeSilent": {
+                "title": "Fermer sans réponse",
+                "description": "Quand l'équipe a répondu et que la personne ne donne plus de nouvelles."
+            }
         },
         "channels": {
             "restriction": {
@@ -476,10 +489,19 @@
             "cameraRoles": {
                 "title": "Rôles autorisés",
                 "description": "Ces rôles peuvent quand même allumer leur caméra."
+            },
+            "cameraChannels": {
+                "title": "Salons libres",
+                "description": "Tout le monde peut y allumer sa caméra. Une catégorie compte pour tous ses salons."
+            },
+            "cameraStream": {
+                "title": "Partage d'écran",
+                "description": "Interdit aussi le partage d'écran, avec les mêmes exceptions."
             }
         },
         "recurrents": {
-            "empty": "Aucun message récurrent pour le moment.",
+            "empty": "Aucun message programmé pour le moment.",
+            "once": "Une seule fois, à une date précise",
             "active": "Actif",
             "delete": "Supprimer",
             "new": "Nouveau message",

@@ -216,7 +216,7 @@
             "infractions": "Infracciones",
             "tickets": "Tickets",
             "channels": "Canales",
-            "recurrents": "Mensajes recurrentes"
+            "recurrents": "Mensajes programados"
         },
         "info": {
             "text1": "¡Hola, usuario de Bouns'bot!",
@@ -450,7 +450,20 @@
                 "claimed": "En curso",
                 "waiting": "En espera"
             },
-            "hint": "Para enviar el panel de apertura a un canal, usa /ticket setup en Discord."
+            "hint": "Para enviar el panel de apertura a un canal, usa /ticket setup en Discord.",
+            "never": "Nunca",
+            "remindAfter": {
+                "title": "Recordar sin respuesta",
+                "description": "Menciona al equipo o a la persona, según quién deba responder. 3 veces como máximo."
+            },
+            "closeEmpty": {
+                "title": "Cerrar un ticket vacío",
+                "description": "Cuando la persona no ha escrito nada desde la apertura."
+            },
+            "closeSilent": {
+                "title": "Cerrar sin respuesta",
+                "description": "Cuando el equipo respondió y la persona ya no contesta."
+            }
         },
         "channels": {
             "restriction": {
@@ -483,10 +496,19 @@
             "cameraRoles": {
                 "title": "Roles autorizados",
                 "description": "Estos roles pueden encender la cámara."
+            },
+            "cameraChannels": {
+                "title": "Canales libres",
+                "description": "Todos pueden usar la cámara allí. Una categoría vale para todos sus canales."
+            },
+            "cameraStream": {
+                "title": "Pantalla compartida",
+                "description": "Prohíbe también compartir pantalla, con las mismas excepciones."
             }
         },
         "recurrents": {
-            "empty": "Todavía no hay mensajes recurrentes.",
+            "empty": "Aún no hay mensajes programados.",
+            "once": "Una sola vez, en una fecha concreta",
             "active": "Activo",
             "delete": "Eliminar",
             "new": "Nuevo mensaje",

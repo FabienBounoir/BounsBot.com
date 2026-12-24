@@ -91,7 +91,22 @@ export const PrivacyBot = () => {
                     <ul>
                         <li>The game you are playing is only shown in the gaming panel of a server, or used to give you a role, <b>if you joined that panel yourself</b>. We store your account ID and the server ID to remember your choice, until you leave the panel or delete your data with the <b>/data</b> command</li>
                         <li>The online status of moderators is used to notify those who are available when a ticket is opened</li>
+                        <li>On a few servers, administrators have set up a role given to members who have a chosen activity (a game or an app, for example)</li>
+                        <li>In DJ mode, the song shown in the Spotify activity of the member chosen as DJ is played in the voice channel</li>
+                        <li>The user information command shows whether a member is connected on desktop, mobile or web</li>
                     </ul>
+                </section>
+                <section>
+                    <h5>The website</h5>
+                    <p>
+                        bounsbot.com has <b>no advertising and no audience tracking</b>. Your browser only keeps what the site needs to work:
+                    </p>
+                    <ul>
+                        <li>If you log in: your session and your Discord profile, until you log out. The email address given by Discord is also stored with your account</li>
+                        <li>On the demo page: the nickname, radio and volume you chose</li>
+                        <li>The list of commands, so that it is displayed faster</li>
+                    </ul>
+                    <p>The font of the site is provided by Google Fonts, which receives your IP address to send it.</p>
                 </section>
 
                 <h2>How the data is used</h2>

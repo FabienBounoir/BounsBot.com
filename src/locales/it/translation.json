@@ -216,7 +216,7 @@
             "infractions": "Violazioni",
             "tickets": "Ticket",
             "channels": "Canali",
-            "recurrents": "Messaggi ricorrenti"
+            "recurrents": "Messaggi programmati"
         },
         "info": {
             "text1": "Ciao, utente di Bouns'bot!",
@@ -443,7 +443,20 @@
                 "claimed": "Preso in carico",
                 "waiting": "In attesa"
             },
-            "hint": "Per inviare il pannello di apertura in un canale, usa /ticket setup su Discord."
+            "hint": "Per inviare il pannello di apertura in un canale, usa /ticket setup su Discord.",
+            "never": "Mai",
+            "remindAfter": {
+                "title": "Sollecita senza risposta",
+                "description": "Menziona il team o la persona, a seconda di chi deve rispondere. Al massimo 3 volte."
+            },
+            "closeEmpty": {
+                "title": "Chiudi un ticket vuoto",
+                "description": "Quando la persona non ha scritto nulla dall'apertura."
+            },
+            "closeSilent": {
+                "title": "Chiudi senza risposta",
+                "description": "Quando il team ha risposto e la persona non scrive più."
+            }
         },
         "channels": {
             "restriction": {
@@ -476,10 +489,19 @@
             "cameraRoles": {
                 "title": "Ruoli autorizzati",
                 "description": "Questi ruoli possono comunque accendere la fotocamera."
+            },
+            "cameraChannels": {
+                "title": "Canali liberi",
+                "description": "Tutti possono usare la fotocamera. Una categoria vale per tutti i suoi canali."
+            },
+            "cameraStream": {
+                "title": "Condivisione schermo",
+                "description": "Vieta anche la condivisione dello schermo, con le stesse eccezioni."
             }
         },
         "recurrents": {
-            "empty": "Ancora nessun messaggio ricorrente.",
+            "empty": "Nessun messaggio programmato per ora.",
+            "once": "Una sola volta, in una data precisa",
             "active": "Attivo",
             "delete": "Elimina",
             "new": "Nuovo messaggio",

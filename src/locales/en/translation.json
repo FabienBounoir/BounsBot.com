@@ -216,7 +216,7 @@
             "infractions": "Infractions",
             "tickets": "Tickets",
             "channels": "Channels",
-            "recurrents": "Recurring messages"
+            "recurrents": "Scheduled messages"
         },
         "info": {
             "text1": "Hello, Bouns'bot user!",
@@ -443,7 +443,20 @@
                 "claimed": "Claimed",
                 "waiting": "Waiting"
             },
-            "hint": "To send the opening panel in a channel, use /ticket setup on Discord."
+            "hint": "To send the opening panel in a channel, use /ticket setup on Discord.",
+            "never": "Never",
+            "remindAfter": {
+                "title": "Remind when no reply",
+                "description": "Mentions the team or the person, whoever must reply. 3 times at most."
+            },
+            "closeEmpty": {
+                "title": "Close an empty ticket",
+                "description": "When the person has not written anything since opening."
+            },
+            "closeSilent": {
+                "title": "Close without a reply",
+                "description": "When the team replied and the person went silent."
+            }
         },
         "channels": {
             "restriction": {
@@ -476,10 +489,19 @@
             "cameraRoles": {
                 "title": "Allowed roles",
                 "description": "These roles can still turn on their camera."
+            },
+            "cameraChannels": {
+                "title": "Free channels",
+                "description": "Everyone can use their camera there. A category counts for all its channels."
+            },
+            "cameraStream": {
+                "title": "Screen sharing",
+                "description": "Also forbids screen sharing, with the same exceptions."
             }
         },
         "recurrents": {
-            "empty": "No recurring messages yet.",
+            "empty": "No scheduled message yet.",
+            "once": "Only once, on a given date",
             "active": "Active",
             "delete": "Delete",
             "new": "New message",
