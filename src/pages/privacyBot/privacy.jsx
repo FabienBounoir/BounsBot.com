@@ -95,6 +95,9 @@ export const PrivacyBot = () => {
                         <li>In DJ mode, the song shown in the Spotify activity of the member chosen as DJ is played in the voice channel</li>
                         <li>The user information command shows whether a member is connected on desktop, mobile or web</li>
                     </ul>
+                    <p>
+                        You can refuse all of this at any time with <code>/data collect enable:False</code>: your status and activity are then ignored by every feature above.
+                    </p>
                 </section>
                 <section>
                     <h5>The website</h5>
@@ -187,7 +190,7 @@ export const PrivacyBot = () => {
                 <section>
                     <h5>Opting out of your data collection</h5>
                     <p>
-                        You can at any time disable the collection of your data by making the command <code>/data collection:false</code> on a discord server, or in private message with the bot, the use of this command disables the collection of your data, this will result in no longer being able to use some features of <b>Bouns'bot</b>.
+                        You can at any time disable the collection of your data by making the command <code>/data collect enable:False</code> on a discord server, or in private message with the bot, the use of this command disables the collection of your data, this will result in no longer being able to use some features of <b>Bouns'bot</b>.
                     </p>
                     <p>
                         You can also deactivate the collection of your data by contacting us by mail or on our discord server, we will deactivate the collection of your data as soon as possible.
