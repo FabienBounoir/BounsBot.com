@@ -443,7 +443,20 @@
                 "claimed": "Preso in carico",
                 "waiting": "In attesa"
             },
-            "hint": "Per inviare il pannello di apertura in un canale, usa /ticket setup su Discord."
+            "hint": "Per inviare il pannello di apertura in un canale, usa /ticket setup su Discord.",
+            "never": "Mai",
+            "remindAfter": {
+                "title": "Sollecita senza risposta",
+                "description": "Menziona il team o la persona, a seconda di chi deve rispondere. Al massimo 3 volte."
+            },
+            "closeEmpty": {
+                "title": "Chiudi un ticket vuoto",
+                "description": "Quando la persona non ha scritto nulla dall'apertura."
+            },
+            "closeSilent": {
+                "title": "Chiudi senza risposta",
+                "description": "Quando il team ha risposto e la persona non scrive più."
+            }
         },
         "channels": {
             "restriction": {

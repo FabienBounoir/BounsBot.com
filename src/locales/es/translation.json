@@ -450,7 +450,20 @@
                 "claimed": "En curso",
                 "waiting": "En espera"
             },
-            "hint": "Para enviar el panel de apertura a un canal, usa /ticket setup en Discord."
+            "hint": "Para enviar el panel de apertura a un canal, usa /ticket setup en Discord.",
+            "never": "Nunca",
+            "remindAfter": {
+                "title": "Recordar sin respuesta",
+                "description": "Menciona al equipo o a la persona, según quién deba responder. 3 veces como máximo."
+            },
+            "closeEmpty": {
+                "title": "Cerrar un ticket vacío",
+                "description": "Cuando la persona no ha escrito nada desde la apertura."
+            },
+            "closeSilent": {
+                "title": "Cerrar sin respuesta",
+                "description": "Cuando el equipo respondió y la persona ya no contesta."
+            }
         },
         "channels": {
             "restriction": {

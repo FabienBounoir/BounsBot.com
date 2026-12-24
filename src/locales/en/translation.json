@@ -443,7 +443,20 @@
                 "claimed": "Claimed",
                 "waiting": "Waiting"
             },
-            "hint": "To send the opening panel in a channel, use /ticket setup on Discord."
+            "hint": "To send the opening panel in a channel, use /ticket setup on Discord.",
+            "never": "Never",
+            "remindAfter": {
+                "title": "Remind when no reply",
+                "description": "Mentions the team or the person, whoever must reply. 3 times at most."
+            },
+            "closeEmpty": {
+                "title": "Close an empty ticket",
+                "description": "When the person has not written anything since opening."
+            },
+            "closeSilent": {
+                "title": "Close without a reply",
+                "description": "When the team replied and the person went silent."
+            }
         },
         "channels": {
             "restriction": {

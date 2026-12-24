@@ -443,7 +443,20 @@
                 "claimed": "处理中",
                 "waiting": "等待中"
             },
-            "hint": "要在频道中发送工单面板，请在 Discord 上使用 /ticket setup。"
+            "hint": "要在频道中发送工单面板，请在 Discord 上使用 /ticket setup。",
+            "never": "从不",
+            "remindAfter": {
+                "title": "无回复时提醒",
+                "description": "提及需要回复的团队或用户，最多 3 次。"
+            },
+            "closeEmpty": {
+                "title": "关闭空工单",
+                "description": "用户自打开后未发送任何消息时。"
+            },
+            "closeSilent": {
+                "title": "无回复时关闭",
+                "description": "团队已回复而用户不再回应时。"
+            }
         },
         "channels": {
             "restriction": {
