@@ -476,6 +476,14 @@
             "cameraRoles": {
                 "title": "Allowed roles",
                 "description": "These roles can still turn on their camera."
+            },
+            "cameraChannels": {
+                "title": "Free channels",
+                "description": "Everyone can use their camera there. A category counts for all its channels."
+            },
+            "cameraStream": {
+                "title": "Screen sharing",
+                "description": "Also forbids screen sharing, with the same exceptions."
             }
         },
         "recurrents": {

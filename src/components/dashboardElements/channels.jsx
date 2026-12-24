@@ -53,6 +53,10 @@ export const Channels = ({ guildId, configuration, setConfiguration, channels, r
             {configuration.camDisabled && <Setting emoji="🎭" name="channels.cameraRoles">
                 <MultiPicker label={t("dashboard.channels.cameraRoles.title")} items={usableRoles(roles, guildId)} values={configuration.camAccessRole} onChange={(camAccessRole) => change({ camAccessRole })} />
             </Setting>}
+            {configuration.camDisabled && <Setting emoji="🔓" name="channels.cameraChannels">
+                <MultiPicker label={t("dashboard.channels.cameraChannels.title")} items={ofType([2, 13, 4])} values={configuration.camChannels ?? []} onChange={(camChannels) => change({ camChannels })} />
+            </Setting>}
+            {configuration.camDisabled && <Setting emoji="🖥️" name="channels.cameraStream" control={<Toggle label={t("dashboard.channels.cameraStream.title")} checked={configuration.camStream ?? false} onChange={(camStream) => change({ camStream })} />} />}
         </div></div>
     </>)
 }

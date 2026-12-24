@@ -483,6 +483,14 @@
             "cameraRoles": {
                 "title": "Roles autorizados",
                 "description": "Estos roles pueden encender la cámara."
+            },
+            "cameraChannels": {
+                "title": "Canales libres",
+                "description": "Todos pueden usar la cámara allí. Una categoría vale para todos sus canales."
+            },
+            "cameraStream": {
+                "title": "Pantalla compartida",
+                "description": "Prohíbe también compartir pantalla, con las mismas excepciones."
             }
         },
         "recurrents": {
