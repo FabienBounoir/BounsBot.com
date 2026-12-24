@@ -216,7 +216,7 @@
             "infractions": "Infracciones",
             "tickets": "Tickets",
             "channels": "Canales",
-            "recurrents": "Mensajes recurrentes"
+            "recurrents": "Mensajes programados"
         },
         "info": {
             "text1": "¡Hola, usuario de Bouns'bot!",
@@ -507,7 +507,8 @@
             }
         },
         "recurrents": {
-            "empty": "Todavía no hay mensajes recurrentes.",
+            "empty": "Aún no hay mensajes programados.",
+            "once": "Una sola vez, en una fecha concreta",
             "active": "Activo",
             "delete": "Eliminar",
             "new": "Nuevo mensaje",
