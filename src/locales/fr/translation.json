@@ -1150,5 +1150,231 @@
             "forget": "Oublier",
             "policy": "Lire la politique de confidentialité"
         }
+    },
+    "demo": {
+        "title": "Démo de Bouns'Bot",
+        "support": "Serveur Discord de Bouns'Bot",
+        "channels": {
+            "commands": "commandes",
+            "chat": "discussion",
+            "ticket": "ticket-0001",
+            "voice": "Salon vocal"
+        },
+        "topics": {
+            "commands": "Essaie le bot, toi seul vois ce salon",
+            "chat": "Parle avec les autres visiteurs",
+            "ticket": "Un salon privé avec l'équipe"
+        },
+        "states": {
+            "connecting": "Connexion…",
+            "offline": "Hors ligne",
+            "full": "Complet"
+        },
+        "hello": {
+            "title": "Bienvenue !",
+            "text": "Tape / pour voir toutes les commandes, ou commence par une de celles-ci. Pour écouter la radio, clique sur le salon vocal."
+        },
+        "chatNote": "Ce salon est public : n'y écris rien de personnel. Les messages disparaissent au bout d'une heure et les liens sont bloqués.",
+        "write": "Écrire dans #{{channel}}",
+        "send": "Envoyer",
+        "suggestions": "Commandes disponibles",
+        "unread": "Nouveaux messages",
+        "typing_one": "{{names}} écrit…",
+        "typing_other": "{{names}} écrivent…",
+        "connected": "Voix connectée",
+        "mute": "Couper le micro",
+        "unmute": "Activer le micro",
+        "leave": "Quitter le vocal",
+        "level": "Niveau {{level}}",
+        "levelUp": "Bravo {{name}}, tu passes niveau {{level}} !",
+        "rank": "Niveau {{level}} · {{xp}} / {{max}} XP",
+        "renamed": "Tu t'appelles maintenant {{name}}.",
+        "cleared": "Messages supprimés.",
+        "unknown": "Cette commande n'est pas dans la démo. Tape / pour voir la liste.",
+        "missing": "Il manque une valeur : {{option}}.",
+        "again": "Rejouer",
+        "win": "Gagné !",
+        "lose": "Perdu !",
+        "draw": "Égalité !",
+        "errors": {
+            "EMPTY": "Écris un message d'abord.",
+            "LINK": "Les liens sont bloqués ici.",
+            "TOO_FAST": "Pas si vite ! Attends quelques secondes.",
+            "NAME": "Ce pseudo n'est pas possible.",
+            "VOICE_FULL": "Le vocal est plein (8 places). Réessaie plus tard.",
+            "OFFLINE": "La discussion est hors ligne. Les commandes marchent toujours.",
+            "MICROPHONE": "Micro inaccessible. Autorise-le dans ton navigateur."
+        },
+        "options": {
+            "name": "pseudo",
+            "seconds": "secondes",
+            "text": "texte",
+            "member": "membre",
+            "station": "station",
+            "percent": "0 à 100"
+        },
+        "commands": {
+            "help": "Toutes les commandes de la démo",
+            "rank": "Ta carte de niveau",
+            "nick": "Changer ton pseudo",
+            "remind": "Recevoir un rappel",
+            "clear": "Supprimer les messages du salon",
+            "chifumi": "Pierre, feuille, ciseaux",
+            "tictactoe": "Morpion contre le bot",
+            "minesweeper": "Le démineur",
+            "pendu": "Trouver le mot, lettre par lettre",
+            "pairs": "Retrouver les paires",
+            "quiz": "Trois questions",
+            "ticket": "Contacter l'équipe en privé",
+            "poll": "Lancer un sondage",
+            "giveaway": "Lancer un concours",
+            "suggestion": "Proposer une idée",
+            "welcome": "La carte de bienvenue",
+            "warn": "Avertir un membre (fictif)",
+            "radio": "Choisir une radio",
+            "nowplaying": "Ce qui passe en ce moment",
+            "pause": "Mettre la radio en pause",
+            "resume": "Relancer la radio",
+            "volume": "Régler le volume"
+        },
+        "help": {
+            "title": "Les commandes de la démo",
+            "text": "Clique sur une commande pour l'essayer.",
+            "games": "Jeux",
+            "server": "Serveur",
+            "music": "Musique",
+            "you": "Toi",
+            "all": "Toutes les commandes du bot"
+        },
+        "welcome": {
+            "title": "Bienvenue {{name}} !",
+            "text": "Tu es le 128ᵉ membre du serveur"
+        },
+        "poll": {
+            "question": "On joue à quoi ce soir ?",
+            "answer0": "Uno",
+            "answer1": "Loup-garou",
+            "answer2": "Blind test",
+            "votes_one": "{{count}} vote",
+            "votes_other": "{{count}} votes"
+        },
+        "giveaway": {
+            "title": "Un mois de Nitro (pour de faux)",
+            "left_one": "Tirage dans {{count}} seconde",
+            "left_other": "Tirage dans {{count}} secondes",
+            "join": "Participer",
+            "joined": "Tu participes",
+            "won": "🏆 {{name}} gagne le concours !",
+            "nobody": "Personne n'a participé."
+        },
+        "suggestion": "Idée de {{name}}",
+        "warn": {
+            "title": "{{member}} a reçu un avertissement",
+            "text": "Raison : trop de majuscules. Donné par {{moderator}}.",
+            "undo": "Annuler l'avertissement",
+            "cancelled": "Avertissement annulé.",
+            "note": "Membre fictif. Sur ton serveur, c'est gardé dans les infractions et les logs."
+        },
+        "ticket": {
+            "title": "Besoin d'aide ?",
+            "text": "Choisis un sujet : un salon privé s'ouvre avec l'équipe.",
+            "help": "❓ Une question",
+            "report": "🚨 Un signalement",
+            "open": "Ticket de {{name}}",
+            "hello": "Explique ton problème ici, l'équipe est prévenue. Regarde : le salon est apparu à gauche.",
+            "answer": "Bien reçu ! Sur un vrai serveur, un modérateur répondrait ici. Tu peux fermer le ticket.",
+            "close": "Fermer le ticket"
+        },
+        "remind": {
+            "title": "Rappel",
+            "text": "c'est l'heure !",
+            "set_one": "⏰ C'est noté, je te préviens dans {{count}} seconde.",
+            "set_other": "⏰ C'est noté, je te préviens dans {{count}} secondes."
+        },
+        "radio": {
+            "join": "Rejoins le salon vocal pour écouter.",
+            "playing": "▶️ En cours de lecture",
+            "paused": "⏸️ En pause",
+            "unknown": "Cette radio n'existe pas. Choisis un numéro de 1 à {{count}}.",
+            "volume": "Le volume va de 0 à 100.",
+            "broken": "{{name}} ne répond pas. Choisis une autre radio avec /radio."
+        },
+        "games": {
+            "chifumi": "Pierre, feuille, ciseaux",
+            "chifumiHelp": "Choisis ta main.",
+            "score": "Toi {{me}} · Bot {{bot}}",
+            "hand0": "Pierre",
+            "hand1": "Feuille",
+            "hand2": "Ciseaux",
+            "tictactoe": "Morpion",
+            "yourTurn": "À toi de jouer, tu as les croix.",
+            "minesweeper": "Démineur",
+            "minesweeperHelp": "{{count}} bombes sont cachées. Un chiffre dit combien il y en a autour.",
+            "hangman": "Pendu",
+            "pairs": "Paires",
+            "pairsHelp": "Retourne deux cartes identiques.",
+            "pairsWon": "Gagné en {{count}} essais !",
+            "quiz": "Quiz",
+            "quizHelp": "Trois questions, une seule bonne réponse à chaque fois.",
+            "start": "Commencer",
+            "next": "Suite",
+            "quizEnd": "Score : {{points}} / {{total}}",
+            "words": [
+                "ORDINATEUR",
+                "MUSIQUE",
+                "SERVEUR",
+                "CLAVIER",
+                "FROMAGE",
+                "MONTAGNE",
+                "PINGOUIN",
+                "CHOCOLAT",
+                "GUITARE",
+                "AVENTURE"
+            ],
+            "questions": [
+                [
+                    "En quelle année Discord est-il sorti ?",
+                    "2015",
+                    "2010",
+                    "2018",
+                    "2021"
+                ],
+                [
+                    "Quelle est la planète la plus proche du Soleil ?",
+                    "Mercure",
+                    "Vénus",
+                    "Mars",
+                    "La Terre"
+                ],
+                [
+                    "Combien y a-t-il de cases sur un échiquier ?",
+                    "64",
+                    "48",
+                    "81",
+                    "100"
+                ],
+                [
+                    "Quel est le plus grand océan ?",
+                    "Le Pacifique",
+                    "L'Atlantique",
+                    "L'Indien",
+                    "L'Arctique"
+                ],
+                [
+                    "Combien de cœurs a une pieuvre ?",
+                    "3",
+                    "1",
+                    "2",
+                    "8"
+                ],
+                [
+                    "Quelle est la capitale de l'Australie ?",
+                    "Canberra",
+                    "Sydney",
+                    "Melbourne",
+                    "Perth"
+                ]
+            ]
+        }
     }
 }

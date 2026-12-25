@@ -1150,5 +1150,231 @@
             "forget": "Forget",
             "policy": "Read the privacy policy"
         }
+    },
+    "demo": {
+        "title": "Bouns'Bot demo",
+        "support": "Bouns'Bot Discord server",
+        "channels": {
+            "commands": "commands",
+            "chat": "chat",
+            "ticket": "ticket-0001",
+            "voice": "Voice channel"
+        },
+        "topics": {
+            "commands": "Try the bot, only you see this channel",
+            "chat": "Talk with other visitors",
+            "ticket": "A private channel with the team"
+        },
+        "states": {
+            "connecting": "Connecting…",
+            "offline": "Offline",
+            "full": "Full"
+        },
+        "hello": {
+            "title": "Welcome!",
+            "text": "Type / to see every command, or start with one of these. To listen to the radio, click the voice channel."
+        },
+        "chatNote": "This channel is public: don't share anything personal. Messages disappear after an hour and links are blocked.",
+        "write": "Message #{{channel}}",
+        "send": "Send",
+        "suggestions": "Available commands",
+        "unread": "New messages",
+        "typing_one": "{{names}} is typing…",
+        "typing_other": "{{names}} are typing…",
+        "connected": "Voice connected",
+        "mute": "Mute",
+        "unmute": "Unmute",
+        "leave": "Leave voice",
+        "level": "Level {{level}}",
+        "levelUp": "Well done {{name}}, you reached level {{level}}!",
+        "rank": "Level {{level}} · {{xp}} / {{max}} XP",
+        "renamed": "You are now called {{name}}.",
+        "cleared": "Messages deleted.",
+        "unknown": "This command isn't in the demo. Type / to see the list.",
+        "missing": "A value is missing: {{option}}.",
+        "again": "Play again",
+        "win": "You win!",
+        "lose": "You lose!",
+        "draw": "It's a draw!",
+        "errors": {
+            "EMPTY": "Write a message first.",
+            "LINK": "Links are blocked here.",
+            "TOO_FAST": "Not so fast! Wait a few seconds.",
+            "NAME": "This name can't be used.",
+            "VOICE_FULL": "Voice is full (8 seats). Try again later.",
+            "OFFLINE": "The chat is offline. Commands still work.",
+            "MICROPHONE": "Microphone unavailable. Allow it in your browser."
+        },
+        "options": {
+            "name": "name",
+            "seconds": "seconds",
+            "text": "text",
+            "member": "member",
+            "station": "station",
+            "percent": "0 to 100"
+        },
+        "commands": {
+            "help": "Every command of the demo",
+            "rank": "Your level card",
+            "nick": "Change your name",
+            "remind": "Get a reminder",
+            "clear": "Delete the channel's messages",
+            "chifumi": "Rock, paper, scissors",
+            "tictactoe": "Tic-tac-toe against the bot",
+            "minesweeper": "Minesweeper",
+            "pendu": "Find the word, letter by letter",
+            "pairs": "Find the pairs",
+            "quiz": "Three questions",
+            "ticket": "Contact the team privately",
+            "poll": "Start a poll",
+            "giveaway": "Start a giveaway",
+            "suggestion": "Suggest an idea",
+            "welcome": "The welcome card",
+            "warn": "Warn a (fictional) member",
+            "radio": "Choose a radio",
+            "nowplaying": "What is playing now",
+            "pause": "Pause the radio",
+            "resume": "Resume the radio",
+            "volume": "Set the volume"
+        },
+        "help": {
+            "title": "Demo commands",
+            "text": "Click a command to try it.",
+            "games": "Games",
+            "server": "Server",
+            "music": "Music",
+            "you": "You",
+            "all": "All the bot's commands"
+        },
+        "welcome": {
+            "title": "Welcome {{name}}!",
+            "text": "You are member #128 of the server"
+        },
+        "poll": {
+            "question": "What shall we play tonight?",
+            "answer0": "Uno",
+            "answer1": "Werewolf",
+            "answer2": "Blind test",
+            "votes_one": "{{count}} vote",
+            "votes_other": "{{count}} votes"
+        },
+        "giveaway": {
+            "title": "One month of Nitro (just pretend)",
+            "left_one": "Draw in {{count}} second",
+            "left_other": "Draw in {{count}} seconds",
+            "join": "Join",
+            "joined": "Joined",
+            "won": "🏆 {{name}} wins the giveaway!",
+            "nobody": "Nobody joined."
+        },
+        "suggestion": "Idea from {{name}}",
+        "warn": {
+            "title": "{{member}} was warned",
+            "text": "Reason: too many capitals. Given by {{moderator}}.",
+            "undo": "Undo the warning",
+            "cancelled": "Warning cancelled.",
+            "note": "Fictional member. On your server, it is kept in infractions and logs."
+        },
+        "ticket": {
+            "title": "Need help?",
+            "text": "Pick a topic: a private channel opens with the team.",
+            "help": "❓ A question",
+            "report": "🚨 A report",
+            "open": "{{name}}'s ticket",
+            "hello": "Explain your issue here, the team has been notified. Look: the channel appeared in the list.",
+            "answer": "Got it! On a real server, a moderator would answer here. You can close the ticket.",
+            "close": "Close the ticket"
+        },
+        "remind": {
+            "title": "Reminder",
+            "text": "it's time!",
+            "set_one": "⏰ Noted, I'll ping you in {{count}} second.",
+            "set_other": "⏰ Noted, I'll ping you in {{count}} seconds."
+        },
+        "radio": {
+            "join": "Join the voice channel to listen.",
+            "playing": "▶️ Now playing",
+            "paused": "⏸️ Paused",
+            "unknown": "This radio doesn't exist. Pick a number from 1 to {{count}}.",
+            "volume": "The volume goes from 0 to 100.",
+            "broken": "{{name}} isn't answering. Pick another one with /radio."
+        },
+        "games": {
+            "chifumi": "Rock, paper, scissors",
+            "chifumiHelp": "Pick your hand.",
+            "score": "You {{me}} · Bot {{bot}}",
+            "hand0": "Rock",
+            "hand1": "Paper",
+            "hand2": "Scissors",
+            "tictactoe": "Tic-tac-toe",
+            "yourTurn": "Your turn, you play crosses.",
+            "minesweeper": "Minesweeper",
+            "minesweeperHelp": "{{count}} bombs are hidden. A number tells how many are around.",
+            "hangman": "Hangman",
+            "pairs": "Pairs",
+            "pairsHelp": "Flip two matching cards.",
+            "pairsWon": "Won in {{count}} tries!",
+            "quiz": "Quiz",
+            "quizHelp": "Three questions, one right answer each time.",
+            "start": "Start",
+            "next": "Next",
+            "quizEnd": "Score: {{points}} / {{total}}",
+            "words": [
+                "COMPUTER",
+                "MUSIC",
+                "SERVER",
+                "KEYBOARD",
+                "CHEESE",
+                "MOUNTAIN",
+                "PENGUIN",
+                "CHOCOLATE",
+                "GUITAR",
+                "ADVENTURE"
+            ],
+            "questions": [
+                [
+                    "What year was Discord released?",
+                    "2015",
+                    "2010",
+                    "2018",
+                    "2021"
+                ],
+                [
+                    "Which planet is closest to the Sun?",
+                    "Mercury",
+                    "Venus",
+                    "Mars",
+                    "Earth"
+                ],
+                [
+                    "How many squares are on a chessboard?",
+                    "64",
+                    "48",
+                    "81",
+                    "100"
+                ],
+                [
+                    "What is the largest ocean?",
+                    "Pacific",
+                    "Atlantic",
+                    "Indian",
+                    "Arctic"
+                ],
+                [
+                    "How many hearts does an octopus have?",
+                    "3",
+                    "1",
+                    "2",
+                    "8"
+                ],
+                [
+                    "What is the capital of Australia?",
+                    "Canberra",
+                    "Sydney",
+                    "Melbourne",
+                    "Perth"
+                ]
+            ]
+        }
     }
 }

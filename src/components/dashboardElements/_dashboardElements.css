@@ -1599,7 +1599,8 @@ input[type="radio"]:checked::before {
 
 @media (max-width: 700px) {
     .guildModule .top .form-select,
-    .guildModule .top .form-control[type="text"] {
+    .guildModule .top .form-control[type="text"],
+    .guildModule .top .rowActions {
         grid-area: 4 / 1 / auto / -1;
         max-width: none;
         margin-top: 12px;
@@ -2033,4 +2034,17 @@ button.listRow:hover {
 
 .rowActions.formActions {
     justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+    .guildModule .top .rangeInput {
+        grid-area: 4 / 1 / auto / -1;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .guildModule .top .rowActions b {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
 }

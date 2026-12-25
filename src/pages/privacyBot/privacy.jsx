@@ -106,7 +106,7 @@ export const PrivacyBot = () => {
                     </p>
                     <ul>
                         <li>If you log in: your session and your Discord profile, until you log out. The email address given by Discord is also stored with your account</li>
-                        <li>On the demo page: the nickname, radio and volume you chose</li>
+                        <li>On the demo page: the nickname you chose. Messages in its public chat are visible to every visitor and kept for about an hour, never saved to our database; voice is relayed live and never recorded</li>
                         <li>The list of commands, so that it is displayed faster</li>
                     </ul>
                     <p>The font of the site is provided by Google Fonts, which receives your IP address to send it.</p>
