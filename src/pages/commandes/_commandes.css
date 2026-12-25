@@ -71,6 +71,17 @@
     list-style: none;
 }
 
+.commands-docs {
+    display: block;
+    width: fit-content;
+    margin-bottom: 1rem;
+    color: var(--color-principal);
+}
+
+.commands-docs:hover {
+    text-decoration: underline !important;
+}
+
 .commands-listing {
     display: flex;
     flex-direction: column;

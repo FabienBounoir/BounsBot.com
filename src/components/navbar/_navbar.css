@@ -100,125 +100,138 @@ a{
     align-items: center;
 }
 
-.login_button_container {
-    display: flex;
-    -webkit-box-align: center;
-    align-items: center;
-    gap: 0.5rem;
-    position: relative;
-}
-
 #buttonToggleNav .collapsed{
     display: none;
 }
 
-.goToDashboard {
-    padding: 0.2rem 0.4rem;
-    border-radius: 0.25rem 0.25rem 0 0;
+.account {
+    position: relative;
+}
+
+.accountButton {
     display: flex;
-    -webkit-box-align: center;
     align-items: center;
-    cursor: pointer;
-    font-size: 20px !important;
-    transition: transform 0.3s ease-in-out, background-color 0.2s ease-in-out;
-    color: rgba(255, 255, 255, 1) !important;
+    gap: 0.6rem;
+    padding: 4px 10px 4px 4px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    transition: background-color .2s;
 }
 
-.goToDashboard.open{
-    background-color: var(--background, var(--back-first-color, #202225));
+.accountButton:hover,
+.accountButton[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
-.login_button_container .goToDashboard span {
-    font-size: 20px;
-    font-weight: 700;
+.accountButton:focus-visible,
+.accountMenu > :focus-visible {
+    outline: 2px solid var(--color-principal);
+    outline-offset: 2px;
 }
 
-.goToDashboard span{
-    margin-left: 0.5rem;
-    font-size: 1rem !important;
-    color: rgba(255, 255, 255, .95);
+.accountButton span {
+    max-width: 160px;
+    overflow: hidden;
+    color: white;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.goToDashboard svg{
-    margin-left: 0.2rem;
-}
-
-
-.login_button_container .logoutButton {
-    cursor: pointer;
-}
-
-.login_button_container .logoutButton:hover {
-    animation: logoutButton 1s ease-in-out infinite;
-}
-
-.LogoNav {
+.accountButton img,
+.accountHeader img {
     border-radius: 50%;
-    background-size: 30px;
-    width: 35px;
-    height: 35px;
-    min-height: 30px;
-    min-width: 30px;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
 
-.accountMenu{
+.accountButton svg {
+    transition: transform .2s;
+}
+
+.accountButton[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.accountMenu {
     position: absolute;
-    transition: opacity 0.3s ease-in-out;
-    top:100%; 
-    background-color: var(--background, var(--back-first-color, #202225));
+    top: calc(100% + 10px);
     right: 0;
-    border-radius: 0 0 0.25rem 0.25rem;
-    padding:  calc(10px + 0.5rem)  1rem 0.5rem 1rem;
+    z-index: 1001;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-    z-index: 1000;
-    opacity: 1;
+    gap: 2px;
+    width: 240px;
+    padding: 8px;
+    text-align: left;
+    background-color: #1f1f23;
+    border: 1px solid rgba(151, 151, 159, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    animation: accountMenu .15s ease-out;
 }
 
-.accountMenu.hidden{
-    /* visibility: hidden; */
-    display: none;
-    opacity: 0;
+@keyframes accountMenu {
+    from { opacity: 0; transform: translateY(-6px); }
 }
 
-.accountMenu span, .accountMenu a{
-    font-size: .875rem !important;
-    line-height: 1.25rem !important;
+.accountHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+}
+
+.accountHeader div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.accountHeader strong,
+.accountHeader small {
+    overflow: hidden;
     color: white;
-    cursor: pointer;
-    transition: transform .2s, color .2s;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.accountMenu span:hover, .accountMenu a:hover{
-    color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.95) !important;
-    transform: translateX(18px);
+.accountHeader small {
+    color: #94959c;
 }
 
-.accountMenu span:last-child:hover::before, .accountMenu a:last-child:hover::before{
-    content: "📤";
-    position: absolute;
-    color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.95) !important;
-    left: -20px;
+.accountMenu hr {
+    margin: 6px 4px;
+    border-color: rgba(151, 151, 159, 0.4);
 }
 
-.accountMenu  span:first-child:hover::before, .accountMenu a:first-child:hover::before{
-    content: "⚙️";
-    position: absolute;
-    color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.95) !important;
-    left: -20px;
+.accountMenu > a,
+.accountMenu > button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    color: #dfe0e2;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
 }
 
-.goToDashboard svg{
-    transition: transform 0.3s ease-in-out;
+.accountMenu > a:hover,
+.accountMenu > button:hover {
+    color: white;
+    background-color: rgba(151, 151, 159, 0.16);
 }
 
-.goToDashboard .rotate{
-    transform: rotate(180deg);
+.accountMenu > .logout {
+    color: #f87171;
+}
+
+.accountMenu > .logout:hover {
+    color: white;
+    background-color: #da373c;
 }
 
 .navbar-toggler{
@@ -275,7 +288,7 @@ a{
     display: none; 
 }
 
-@media screen and (max-width: 900px){
+@media screen and (max-width: 991px){
     .navbar-toggler{
         display: initial;
     }
@@ -284,7 +297,7 @@ a{
         display: none !important;
     }
 
-    .goToDashboard span{
+    .accountButton span{
         display: none;
     }
 

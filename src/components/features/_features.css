@@ -159,6 +159,16 @@
     text-decoration: none;
 }
 
+.features__container__card__docs {
+    width: fit-content;
+    justify-self: center;
+    color: var(--color-principal);
+}
+
+.features__container__card__docs:hover {
+    text-decoration: underline !important;
+}
+
 .features__container__card__image {
     background-image: url("https://mee6.xyz/assets/imagine-lg-6351793c.webp");
     display: block;
@@ -257,6 +267,10 @@
 
     .features__container__card__button {
         justify-content: left;
+    }
+
+    .features__container__card__docs {
+        justify-self: start;
     }
 
     .features__container {

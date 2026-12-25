@@ -3,6 +3,7 @@ import lottie from 'lottie-web/build/player/lottie_light'
 import logo from "../../assets/data.json";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "../../utils/docs";
 
 export const ErreurPage = () => {
     const { t } = useTranslation();
@@ -36,6 +37,7 @@ export const ErreurPage = () => {
                         </svg>
                         <span>{t("404_page.button_text")}</span>
                     </a>
+                    <a className="ErreurPage__docs" href={docsUrl()} target="_blank" rel="noopener noreferrer">{t("docs.lost")}</a>
                 </div>
                 <div className="ErreurPage__container__error">
                     <div id="error"></div>

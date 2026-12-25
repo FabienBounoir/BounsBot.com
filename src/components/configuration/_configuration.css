@@ -291,7 +291,26 @@
 }
 
 .configTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
     margin-bottom: 24px;
+}
+
+.configTitle a {
+    color: var(--dc-muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.configTitle a:hover {
+    color: white;
+}
+
+.configTitle h2 {
+    margin: 0;
     color: white;
     font-family: inherit;
     font-size: 24px;

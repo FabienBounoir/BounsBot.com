@@ -3,8 +3,9 @@ import { Form } from 'react-bootstrap/'
 import Avatar from "../avatar/avatar.jsx";
 import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { useTranslation } from "react-i18next";
+import { Picker, Setting, TEXT, usableRoles } from "./settings";
 
-export const Moderation = ({ guildId, configuration, updateConfiguration, confActual, loading }) => {
+export const Moderation = ({ guildId, configuration, updateConfiguration, channels, roles, loading }) => {
     const { t } = useTranslation();
 
     const [banAppealUrl, setBanAppealUrl] = useState(configuration?.banAppealUrl || "")
@@ -136,8 +137,13 @@ export const Moderation = ({ guildId, configuration, updateConfiguration, confAc
 
     return (<>
         {["ERROR", "LOADING"].includes(loading) ?
-            <LoadingComponent error={loading == "ERROR"} errorMessage="Une erreur est survenue" />
+            <LoadingComponent error={loading == "ERROR"} errorMessage={t("dashboard.error.load")} />
             : <>
+                <div className="block"><div className="modules">
+                    <Setting emoji="📨" name="moderationPage.appealChannel" control={<Picker label={t("dashboard.moderationPage.appealChannel.title")} items={channels.filter(({ type }) => TEXT.includes(type))} value={configuration.appealChannel} onChange={(appealChannel) => updateConfiguration({ ...configuration, appealChannel })} />} />
+                    <Setting emoji="🔇" name="moderationPage.muteRole" control={<Picker label={t("dashboard.moderationPage.muteRole.title")} items={usableRoles(roles, guildId)} value={configuration.muteRole} onChange={(muteRole) => updateConfiguration({ ...configuration, muteRole })} />} />
+                </div></div>
+
                 <div className="block padding-1">
                     <div className="infoActive">
                         <h5>{t("moderation.linkSendWhenMemberBan")}</h5>

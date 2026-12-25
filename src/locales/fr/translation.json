@@ -216,53 +216,16 @@
             "infractions": "Infractions",
             "tickets": "Tickets",
             "channels": "Salons",
-            "recurrents": "Messages programmés"
-        },
-        "info": {
-            "text1": "Salut toi, utilisateur de Bouns'bot !",
-            "text2": "Je suis ravi de vous annoncer que notre Dashboard a été entièrement réinventé pour vous offrir une expérience de gestion de serveur encore plus facile et plus amusante !",
-            "text3": "Plus besoin de vous tracasser pour la gestion de votre serveur, notre Dashboard est conçu pour être aussi simple que possible, afin que vous puissiez gérer votre serveur sans aucun souci.",
-            "text4": "Nous avons travaillé dur pour que cette version soit la meilleure, et nous sommes heureux de vous la présenter, sans bêta !",
-            "text5": "Alors, qu'attendez-vous ? Profitez de la meilleure expérience de gestion de serveur jamais vue !",
-            "text6": "Et si vous avez des commentaires ou des suggestions, n'hésitez pas à nous en faire part sur notre serveur Discord. Nous sommes toujours à l'écoute de nos utilisateurs et sommes impatients de vous entendre !",
-            "text7": "À bientôt sur Bouns'bot !"
+            "recurrents": "Messages programmés",
+            "security": "Sécurité",
+            "community": "Communauté",
+            "account": "Mon compte"
         },
         "global": {
             "category": {
                 "textual": "Textuel",
                 "multimedia": "Multimédia",
                 "activity": "Activité"
-            },
-            "title": {
-                "reaction": "Réactions",
-                "rename": "Renommer",
-                "radio": "Radio",
-                "music": "Musique",
-                "playlist": "Playlist",
-                "game": "Jeux",
-                "fun": "Fun",
-                "phonetic-pun": "jeu de mot phonétique",
-                "bitrate": "Qualité audio",
-                "achievement": "Achievement",
-                "prefix-command": "Commande prefix",
-                "volume": "Volume"
-            },
-            "description": {
-                "reaction": "Laissez le bot réagir avec 👋 / 💤 suivant le message",
-                "rename": "Laissez le bot rename les membres lorsque leurs pseudos ne sont pas identifiables par la modération",
-                "sheesh": "Laissez le bot réagir avec son meilleur \"SHEEEESHHHH\" si un membre dit \"sheesh\"",
-                "radio": "Laissez vos membres écouter une des 41 radios disponibles sur le Bot",
-                "music": "Laissez vos membres écouter leurs meilleures musiques",
-                "playlist": "Laissez vos membres réaliser / modifier / écouter leurs playlists",
-                "game": "Plusieurs jeux sont disponibles pour vous amuser",
-                "fun": "Laissez vos membres s'amuser avec des commandes funs et ludiques",
-                "discordChannel": "Selectionnez le channel ou sera retranscrit le Chat Twitch",
-                "twitchChannel": "Choisissez la chaine Twitch que vous souhaitez retranscrit sur discord",
-                "phonetic-pun": "Laissez Bouns'bot faire ces meilleurs jeux de mots, qui vous feront rire ou pleurer...",
-                "bitrate": "Bouns'Bot ajuste automatiquement le bitrate des salons vocaux en fonction du nombre de boosts.",
-                "achievement": "Laisser Bouns'bot envoyer les achievement en message privé a vos membres.",
-                "prefix-command": "Accepter les commandes avec le prefixe de votre serveur.",
-                "volume": "Choisir le volume par défaut de la partie multimedia."
             }
         },
         "welcome": {
@@ -497,6 +460,39 @@
             "cameraStream": {
                 "title": "Partage d'écran",
                 "description": "Interdit aussi le partage d'écran, avec les mêmes exceptions."
+            },
+            "reactions": {
+                "title": "Réactions automatiques",
+                "description": "Le bot réagit à chaque message de ces salons. 5 emojis au plus."
+            },
+            "emojis": "Emojis, à la suite",
+            "counter": {
+                "title": "Salon du compteur",
+                "description": "Les membres comptent chacun leur tour. S'applique tout de suite."
+            },
+            "counterAcceptDuplication": {
+                "title": "Compter deux fois de suite",
+                "description": "La même personne peut enchaîner deux nombres."
+            },
+            "counterAcceptMessage": {
+                "title": "Accepter les messages",
+                "description": "Un texte peut suivre le nombre, le bot le garde."
+            },
+            "counterRole": {
+                "title": "Rôles des paliers",
+                "description": "Donnés à la personne qui écrit ce nombre, ou un de ses multiples."
+            },
+            "statTitle": "Salons de statistiques",
+            "statHint": "Un salon vocal fermé dont le nom affiche un chiffre à jour. 8 au plus.",
+            "statName": "Nom avec {nb}, ou vide",
+            "statCategory": "Catégorie",
+            "stats": {
+                "MEMBERS": "Membres",
+                "ONLINE": "En ligne",
+                "VOICE": "En vocal",
+                "BOOSTS": "Boosts",
+                "ROLE": "Membres d'un rôle",
+                "GOAL": "Prochain objectif"
             }
         },
         "recurrents": {
@@ -509,6 +505,499 @@
             "time": "L'heure est celle de Paris.",
             "ignoreDuplicates": "Ne pas renvoyer si c'est déjà le dernier message du salon",
             "add": "Ajouter"
+        },
+        "general": {
+            "reaction": {
+                "title": "Réactions",
+                "description": "Laissez le bot réagir avec 👋 / 💤 suivant le message"
+            },
+            "rename": {
+                "title": "Renommer",
+                "description": "Laissez le bot rename les membres lorsque leurs pseudos ne sont pas identifiables par la modération"
+            },
+            "sheesh": {
+                "title": "Sheesh",
+                "description": "Laissez le bot réagir avec son meilleur \"SHEEEESHHHH\" si un membre dit \"sheesh\""
+            },
+            "radio": {
+                "title": "Radio",
+                "description": "Laissez vos membres écouter une des 41 radios disponibles sur le Bot"
+            },
+            "music": {
+                "title": "Musique",
+                "description": "Laissez vos membres écouter leurs meilleures musiques"
+            },
+            "playlist": {
+                "title": "Playlist",
+                "description": "Laissez vos membres réaliser / modifier / écouter leurs playlists"
+            },
+            "game": {
+                "title": "Jeux",
+                "description": "Plusieurs jeux sont disponibles pour vous amuser"
+            },
+            "fun": {
+                "title": "Fun",
+                "description": "Laissez vos membres s'amuser avec des commandes funs et ludiques"
+            },
+            "phonetic-pun": {
+                "title": "jeu de mot phonétique",
+                "description": "Laissez Bouns'bot faire ces meilleurs jeux de mots, qui vous feront rire ou pleurer..."
+            },
+            "bitrate": {
+                "title": "Qualité audio",
+                "description": "Bouns'Bot ajuste automatiquement le bitrate des salons vocaux en fonction du nombre de boosts."
+            },
+            "achievement": {
+                "title": "Achievement",
+                "description": "Laisser Bouns'bot envoyer les achievement en message privé a vos membres."
+            },
+            "prefix-command": {
+                "title": "Commande prefix",
+                "description": "Accepter les commandes avec le prefixe de votre serveur."
+            },
+            "volume": {
+                "title": "Volume",
+                "description": "Choisir le volume par défaut de la partie multimedia."
+            },
+            "twitchTarget": {
+                "title": "Discord",
+                "description": "Selectionnez le channel ou sera retranscrit le Chat Twitch"
+            },
+            "twitchSource": {
+                "title": "Twitch",
+                "description": "Choisissez la chaine Twitch que vous souhaitez retranscrit sur discord"
+            },
+            "prefix": {
+                "title": "Préfixe",
+                "description": "5 caractères au plus."
+            }
+        },
+        "pages": {
+            "dashboard": "Tableau de bord",
+            "description": "Mon profil",
+            "welcome": "Bienvenue",
+            "rename": "Pseudos",
+            "levels": "Niveaux",
+            "logs": "Logs",
+            "guild_message": "Envoyer un message",
+            "moderation": "Modération",
+            "infractions": "Infractions",
+            "tickets": "Tickets",
+            "channels": "Salons",
+            "recurrents": "Messages programmés",
+            "members": "Membres",
+            "journal": "Historique",
+            "verification": "Vérification",
+            "voice": "Vocaux temporaires",
+            "commands": "Commandes en option",
+            "automod": "AutoMod",
+            "community": "Vie du serveur",
+            "activities": "Concours et sondages",
+            "card": "Carte de niveau",
+            "reminders": "Rappels",
+            "birthday": "Anniversaire",
+            "privacy": "Mes données"
+        },
+        "done": "C'est fait !",
+        "add": "Ajouter",
+        "role": "Rôle",
+        "on": "Activé",
+        "off": "Désactivé",
+        "saveFirst": "Enregistre d'abord tes changements.",
+        "modules": {
+            "welcome": "Bienvenue",
+            "verification": "Vérification",
+            "level": "Niveaux",
+            "tickets": "Tickets",
+            "logs": "Logs",
+            "autoSanctions": "Sanctions automatiques",
+            "rename": "Pseudos",
+            "birthdays": "Anniversaires",
+            "suggestions": "Suggestions",
+            "gaming": "Rôles de jeu",
+            "starboard": "Starboard",
+            "counter": "Compteur"
+        },
+        "overview": {
+            "counts": {
+                "members": "Membres",
+                "boosts": "Boosts",
+                "tickets": "Tickets ouverts",
+                "sanctions": "Sanctions (7 jours)",
+                "recurrents": "Messages programmés",
+                "giveaways": "Concours",
+                "polls": "Sondages",
+                "suggestions": "Suggestions"
+            },
+            "unavailable": "Les chiffres du serveur ne sont pas disponibles.",
+            "lockedServer": "Le serveur est verrouillé : personne ne peut écrire.",
+            "lockedChannels": "Salons verrouillés : {{count}}. Utilise /lockdown sur Discord pour les rouvrir.",
+            "unlock": "Rouvrir le serveur",
+            "problems": "À corriger",
+            "noProblem": "Tout est en ordre.",
+            "fix": "Voir",
+            "modules": "Modules"
+        },
+        "problems": {
+            "CHANNEL_GONE": "Le salon choisi n'existe plus",
+            "CANT_WRITE": "Le bot ne peut pas écrire dans #{{name}}",
+            "ROLE_GONE": "Le rôle choisi n'existe plus",
+            "ROLE_TOO_HIGH": "Le rôle {{name}} est au-dessus de celui du bot",
+            "MISSING_PERMISSION": "Il manque une permission au bot : {{name}}"
+        },
+        "permissions": {
+            "ManageRoles": "gérer les rôles",
+            "ViewAuditLog": "voir les logs du serveur",
+            "ManageNicknames": "gérer les pseudos",
+            "ModerateMembers": "exclure temporairement",
+            "BanMembers": "bannir",
+            "KickMembers": "expulser",
+            "ManageMessages": "gérer les messages"
+        },
+        "settingNames": {
+            "welcome_guild_channel": "Salon de bienvenue",
+            "xpMessageChannel": "Salon des montées de niveau",
+            "tickets_transcriptChannel": "Salon des transcriptions",
+            "starChannel": "Starboard",
+            "counterChannel": "Compteur",
+            "boostChannel": "Annonce des boosts",
+            "birthday_channel": "Salon des anniversaires",
+            "suggestions_channel": "Salon des suggestions",
+            "gaming_channel": "Salon des rôles de jeu",
+            "verification_channel": "Salon de vérification",
+            "appealChannel": "Contestations",
+            "welcomeRole_roles": "Rôles d'arrivée",
+            "gainRolesLevels": "Rôles des niveaux",
+            "birthday_role": "Rôle d'anniversaire",
+            "tagRole": "Rôle du tag",
+            "gaming_roles": "Rôles de jeu",
+            "verification_role": "Rôle de vérification",
+            "muteRole": "Rôle des muets",
+            "welcome": "Bienvenue",
+            "welcomeRole": "Rôles d'arrivée",
+            "logs": "Logs",
+            "tickets": "Tickets",
+            "xpConfig": "Niveaux",
+            "autoInfractions": "Sanctions automatiques",
+            "banAppealUrl": "Lien de contestation",
+            "birthday": "Anniversaires",
+            "suggestions": "Suggestions",
+            "gaming": "Rôles de jeu",
+            "verification": "Vérification",
+            "channelOnly": "Salons restreints",
+            "reactionChannel": "Réactions automatiques",
+            "rename": "Pseudos",
+            "radio": "Radio",
+            "musique": "Musique",
+            "playlist": "Playlist",
+            "game": "Jeux",
+            "fun": "Fun",
+            "volumeLevel": "Volume",
+            "prefix": "Préfixe",
+            "oldCommand": "Commandes avec préfixe",
+            "starMinCount": "Étoiles nécessaires",
+            "counterRole": "Rôles du compteur",
+            "counter": "Compteur",
+            "boost": "Annonce des boosts"
+        },
+        "botError": {
+            "GUILD_UNAVAILABLE": "Bouns'Bot ne répond pas pour ce serveur.",
+            "BAD_REQUEST": "Une valeur n'est pas acceptée.",
+            "CHANNEL_NOT_FOUND": "Ce salon n'existe plus.",
+            "ROLE_NOT_FOUND": "Ce rôle n'existe plus.",
+            "ROLE_ABOVE_YOU": "Ce rôle est au-dessus du tien.",
+            "ROLE_TOO_HIGH": "Ce rôle est au-dessus de celui du bot.",
+            "ROLE_POWERFUL": "Ce rôle donne trop de pouvoirs pour être distribué.",
+            "MEMBER_NOT_FOUND": "Cette personne est introuvable.",
+            "MEMBER_ABOVE_YOU": "Cette personne est au-dessus de toi.",
+            "MEMBER_TOO_HIGH": "Le bot ne peut pas agir sur cette personne.",
+            "REASON_NEEDED": "Il faut une raison.",
+            "INFRACTION_NOT_FOUND": "Cette infraction n'existe plus.",
+            "DISCORD_ERROR": "Discord a refusé l'action.",
+            "TOO_MANY": "Le maximum est atteint.",
+            "CANT_SEND": "Le bot ne peut pas écrire dans ce salon.",
+            "NOT_FOUND": "Cet élément n'existe plus.",
+            "ALREADY_FINISHED": "C'est déjà terminé.",
+            "NO_PARTICIPANT": "Personne n'a participé.",
+            "MESSAGE_NOT_FOUND": "Le message a été supprimé.",
+            "DM_CLOSED": "Tes messages privés sont fermés.",
+            "BOT_FORBIDDEN": "Il manque une permission au bot.",
+            "FAILED": "Ça n'a pas marché. Réessaie.",
+            "DATA_OFF": "Tu as désactivé la collecte de tes données. Réactive-la dans « Mes données ».",
+            "BAD_IMAGE": "Cette image ne peut pas être lue.",
+            "TOO_SOON": "Choisis une heure à venir.",
+            "TOO_FAST": "Attends quelques secondes avant de recommencer.",
+            "EXPORT_TOO_BIG": "Le fichier est trop gros pour le site. Utilise /data get sur Discord."
+        },
+        "moderationPage": {
+            "appealChannel": {
+                "title": "Salon des contestations",
+                "description": "Une personne sanctionnée peut écrire à l'équipe avec un bouton. Le lien ci-dessous passe avant."
+            },
+            "muteRole": {
+                "title": "Rôle des muets",
+                "description": "Donné par /mute. Sans choix, le bot en crée un."
+            }
+        },
+        "verification": {
+            "hint": "Les nouveaux cliquent sur un bouton pour recevoir le rôle qui ouvre le serveur.",
+            "message": "Message",
+            "needAnswer": "Ajoute au moins une réponse.",
+            "send": "Envoyer",
+            "resend": "Renvoyer",
+            "role": {
+                "title": "Rôle donné",
+                "description": "Reçu une fois la vérification passée."
+            },
+            "minAge": {
+                "title": "Âge minimum du compte",
+                "description": "En jours. 0 : aucun minimum."
+            },
+            "question": {
+                "title": "Question",
+                "description": "Facultative : posée avant de donner le rôle."
+            },
+            "answers": {
+                "title": "Réponses acceptées",
+                "description": "Séparées par des virgules, sans tenir compte des majuscules."
+            },
+            "title": {
+                "title": "Titre",
+                "description": "Facultatif."
+            },
+            "text": {
+                "title": "Texte",
+                "description": "Facultatif : un texte est prévu."
+            },
+            "publish": {
+                "title": "Publier le message",
+                "description": "Poste le bouton dans le salon choisi, avec les réglages enregistrés."
+            }
+        },
+        "automod": {
+            "hint": "Discord bloque ces messages avant qu'ils soient publiés. Les changements s'appliquent tout de suite.",
+            "alert": "Prévenir dans",
+            "timeout": "Exclure temporairement",
+            "others": "Autres règles du serveur :",
+            "rules": {
+                "INSULTS": {
+                    "title": "Insultes",
+                    "description": "Les insultes les plus courantes."
+                },
+                "HATE": {
+                    "title": "Propos haineux",
+                    "description": "Insultes racistes, homophobes et autres propos haineux."
+                },
+                "SEXUAL": {
+                    "title": "Contenu sexuel",
+                    "description": "Mots et liens pour adultes."
+                },
+                "SCAMS": {
+                    "title": "Arnaques",
+                    "description": "Faux cadeaux Nitro et liens piégés."
+                },
+                "INVITES": {
+                    "title": "Invitations Discord",
+                    "description": "Liens vers d'autres serveurs."
+                },
+                "LINKS": {
+                    "title": "Tous les liens",
+                    "description": "Aucun lien accepté."
+                },
+                "PERSONAL": {
+                    "title": "Données personnelles",
+                    "description": "Numéros de téléphone et adresses e-mail."
+                },
+                "PRESET": {
+                    "title": "Listes de Discord",
+                    "description": "Les listes de mots tenues par Discord."
+                },
+                "SPAM": {
+                    "title": "Spam",
+                    "description": "Messages reconnus comme du spam par Discord."
+                },
+                "MENTIONS": {
+                    "title": "Mentions en masse",
+                    "description": "Trop de mentions dans un seul message."
+                }
+            }
+        },
+        "commands": {
+            "hint": "Ces commandes sont éteintes par défaut. Allume celles que tu veux sur ton serveur.",
+            "context": "Clic droit sur un message ou un membre, puis Applications"
+        },
+        "voice": {
+            "hint": "Un membre rejoint le salon de création, le bot lui ouvre son propre vocal et le supprime quand il est vide. Les changements s'appliquent tout de suite.",
+            "create": "Créer un salon de création",
+            "hubs": {
+                "title": "Salons de création",
+                "description": "Les rejoindre ouvre un vocal."
+            },
+            "name": {
+                "title": "Nom des vocaux",
+                "description": "{pseudo} est remplacé par le nom du membre."
+            },
+            "limit": {
+                "title": "Places",
+                "description": "0 : sans limite."
+            },
+            "bitrate": {
+                "title": "Qualité audio",
+                "description": "Limitée par le niveau de boost du serveur."
+            },
+            "panel": {
+                "title": "Panneau de réglages",
+                "description": "Un message dans le vocal pour le renommer, le fermer ou inviter."
+            }
+        },
+        "community": {
+            "anyGame": "N'importe quel jeu",
+            "game": "Nom du jeu (vide : tous)",
+            "rewards": "Boosts et tag",
+            "birthdayChannel": {
+                "title": "Salon",
+                "description": "Où souhaiter les anniversaires. Les membres donnent leur date avec /birthday."
+            },
+            "birthdayRole": {
+                "title": "Rôle du jour",
+                "description": "Porté le jour de l'anniversaire."
+            },
+            "birthdayMessage": {
+                "title": "Message",
+                "description": "Vide : le message du bot."
+            },
+            "suggestionChannel": {
+                "title": "Salon",
+                "description": "Où publier les idées des membres."
+            },
+            "suggestionThread": {
+                "title": "Fil de discussion",
+                "description": "Ouvre un fil sous chaque idée."
+            },
+            "gamingChannel": {
+                "title": "Salon du panneau",
+                "description": "Les membres y acceptent de recevoir un rôle quand ils jouent. S'applique tout de suite."
+            },
+            "gamingRoles": {
+                "title": "Rôles",
+                "description": "Un rôle par jeu, porté pendant la partie."
+            },
+            "boostChannel": {
+                "title": "Annonce des boosts",
+                "description": "Remercie chaque boost dans ce salon. S'applique tout de suite."
+            },
+            "tagRole": {
+                "title": "Rôle du tag",
+                "description": "Donné à ceux qui portent le tag du serveur. S'applique tout de suite."
+            }
+        },
+        "journal": {
+            "hint": "Ce qui a été changé depuis le site. Gardé 90 jours.",
+            "empty": "Rien pour le moment.",
+            "actions": {
+                "config": "A changé des réglages",
+                "sanctionMember": "A sanctionné un membre",
+                "changeXp": "A changé l'XP d'un membre",
+                "deleteInfraction": "A supprimé une infraction",
+                "setAutomod": "A changé l'AutoMod",
+                "setCommand": "A changé une commande en option",
+                "setHub": "A changé les vocaux temporaires",
+                "addStat": "A ajouté un salon de statistiques",
+                "removeStat": "A supprimé un salon de statistiques",
+                "setPanel": "A déplacé un panneau",
+                "refreshVerification": "A mis à jour la vérification",
+                "setTagRole": "A changé le rôle du tag",
+                "actGiveaway": "A géré un concours",
+                "actPoll": "A géré un sondage",
+                "decideSuggestion": "A répondu à une suggestion",
+                "unlock": "A rouvert le serveur",
+                "backup": "A demandé une sauvegarde"
+            }
+        },
+        "members": {
+            "search": "Nom ou identifiant d'un membre",
+            "results": "Résultats",
+            "top": "Les plus actifs",
+            "none": "Personne trouvé.",
+            "back": "Tous les membres",
+            "sanction": "Sanctionner",
+            "types": {
+                "warn": "Avertir",
+                "timeout": "Exclure",
+                "kick": "Expulser",
+                "ban": "Bannir"
+            },
+            "cantSanction": "Tu ne peux pas sanctionner cette personne, ou le bot n'en a pas le droit.",
+            "reason": "Raison",
+            "duration": "Durée",
+            "clean": "Messages effacés",
+            "created": "Compte créé le",
+            "joined": "Arrivé ici le",
+            "left": "N'est pas sur le serveur",
+            "timeoutUntil": "Exclu jusqu'au",
+            "notes": "Notes de l'équipe : {{count}} (à lire sur Discord)",
+            "level": "Niveau {{level}}",
+            "messages": "{{count}} messages",
+            "amount": "Quantité d'XP",
+            "addXp": "Ajouter",
+            "removeXp": "Retirer",
+            "noInfraction": "Aucune infraction."
+        },
+        "activities": {
+            "answer": "Réponse (facultative)",
+            "STUDY": "À l'étude",
+            "ACCEPTED": "Accepter",
+            "DONE": "Réalisée",
+            "REFUSED": "Refuser",
+            "noSuggestion": "Aucune suggestion en attente.",
+            "noGiveaway": "Aucun concours. Crée-en un avec /giveaway.",
+            "noPoll": "Aucun sondage. Crée-en un avec /poll.",
+            "end": "Terminer",
+            "reroll": "Retirer au sort",
+            "close": "Fermer",
+            "reopen": "Rouvrir",
+            "participants": "Participants : {{count}}",
+            "voters": "Votants : {{count}}"
+        },
+        "accountCard": {
+            "banner": {
+                "title": "Image de fond",
+                "description": "PNG, JPG ou WebP, recadrée au centre. Appliquée tout de suite."
+            },
+            "colors": {
+                "title": "Couleurs",
+                "description": "Jusqu'à 3 couleurs, pour un dégradé."
+            },
+            "opacity": {
+                "title": "Voile sombre",
+                "description": "Rend le texte plus lisible sur l'image."
+            },
+            "always": {
+                "title": "Garder ma carte partout",
+                "description": "Même sur les serveurs qui ont leur propre carte."
+            }
+        },
+        "accountPrivacy": {
+            "collection": {
+                "title": "Collecte de mes données",
+                "description": "XP, scores, succès et statut. Sans elle, tu ne gagnes plus de niveaux."
+            },
+            "export": {
+                "title": "Télécharger mes données",
+                "description": "Tout ce que le bot sait de toi, dans un fichier."
+            },
+            "erase": {
+                "title": "Effacer mes données",
+                "description": "Niveaux, scores, succès, playlists, rappels et anniversaire. Définitif."
+            },
+            "twitch": {
+                "title": "Compte Twitch",
+                "description": "Se relie avec /twitch sur Discord."
+            },
+            "gaming": {
+                "title": "Panneaux « Qui joue »",
+                "description": "Les serveurs où ton jeu en cours s'affiche."
+            }
         }
     },
     "status": {
@@ -575,10 +1064,91 @@
         "time:": "Temps",
         "status": "Statut",
         "moderator": "Modérateur",
-        "totals": "Totals",
-        "actives": "actives",
+        "totals": "Total",
+        "actives": "Actives",
         "ban": "Ban",
         "mute": "Mute",
-        "warn": "Warn"
+        "warn": "Warn",
+        "states": {
+            "ACTIVE": "Active",
+            "EXPIRED": "Terminée",
+            "REVOKED": "Annulée"
+        },
+        "userId": "Identifiant d'un membre",
+        "remove": "Supprimer",
+        "confirm": "Oui, supprimer",
+        "more": "Voir plus",
+        "less": "Voir moins",
+        "noResult": "Aucune infraction avec ces filtres."
+    },
+    "docs": {
+        "title": "Documentation",
+        "read": "Lire la documentation",
+        "category": "Documentation : {{name}}",
+        "all": "Voir toute la documentation",
+        "lost": "Ou cherche ton chemin dans la documentation",
+        "status_help": "Tout est en ligne mais une commande ne marche pas ? Voir l'aide"
+    },
+    "account": {
+        "menu": {
+            "open": "Ouvrir le menu"
+        },
+        "profile": {
+            "since": "avec Bouns'Bot depuis {{date}}",
+            "dataOff": "La collecte de tes données est désactivée : tu ne gagnes plus de niveaux.",
+            "xp": "XP au total",
+            "messages": "Messages",
+            "commands": "Commandes",
+            "servers": "Mes serveurs",
+            "manage": "Configurer",
+            "invite": "Ajouter le bot",
+            "levels": "Mes niveaux",
+            "games": "Mes scores",
+            "points": "{{count}} pts",
+            "achievements": "Succès",
+            "unlocked": "Débloqué",
+            "locked": "À débloquer"
+        },
+        "card": {
+            "unavailable": "Ta carte n'est pas disponible. La collecte de tes données est peut-être désactivée.",
+            "preview": "Aperçu de ta carte de niveau",
+            "choose": "Choisir une image",
+            "reset": "Retirer l'image",
+            "addColor": "Ajouter une couleur",
+            "removeColor": "Retirer une couleur",
+            "noPreview": "L'aperçu ne peut pas être dessiné pour le moment.",
+            "drawing": "Dessin de ta carte…"
+        },
+        "reminders": {
+            "hint": "Le bot t'envoie le rappel en message privé : garde tes messages privés ouverts.",
+            "new": "Nouveau rappel",
+            "message": "De quoi te rappeler ?",
+            "when": "Date et heure",
+            "list": "Mes rappels",
+            "empty": "Aucun rappel prévu."
+        },
+        "birthday": {
+            "hint": "Le bot le souhaite sur les serveurs que tu choisis. L'année n'est jamais demandée.",
+            "date": "Ma date",
+            "day": "Jour",
+            "month": "Mois",
+            "servers": "Où le fêter",
+            "noServer": "Aucun de tes serveurs ne fête les anniversaires pour le moment.",
+            "remove": "Supprimer ma date"
+        },
+        "privacy": {
+            "download": "Télécharger",
+            "eraseButton": "Effacer",
+            "stop": "Arrêter la collecte ? Tu ne gagneras plus d'XP, et ton statut ne sera plus lu.",
+            "stopYes": "Arrêter",
+            "erase": "Tout effacer ? C'est définitif : rien ne pourra être récupéré.",
+            "eraseYes": "Tout effacer",
+            "links": "Liens",
+            "unlink": "Délier",
+            "leave": "Me retirer",
+            "voices": "Mes réglages de vocaux temporaires",
+            "forget": "Oublier",
+            "policy": "Lire la politique de confidentialité"
+        }
     }
 }
