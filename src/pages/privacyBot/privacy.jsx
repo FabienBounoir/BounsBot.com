@@ -11,7 +11,7 @@ export const PrivacyBot = () => {
 
             <div className="privacy-section">
                 <p className="last-update">
-                    <strong>Last update</strong>: 23 December 2026
+                    <strong>Last update</strong>: 25 December 2026
                 </p>
                 <p>
                     This privacy policy applies to the Discord bot <b>Bouns'Bot#8778</b>.
@@ -132,6 +132,16 @@ export const PrivacyBot = () => {
                 <h2>How data is shared</h2>
                 <p>
                     <b>NO data stored</b> is shared with third parties, they are exclusive to the use of <b>Bouns'bot</b>. The data are stored on a private server, and are accessible only by the developers of <b>Bouns'bot</b>.
+                </p>
+                <p>
+                    Some commands send a text to Google, <b>only when someone uses them</b>:
+                </p>
+                <ul>
+                    <li><b>Read aloud</b> on a message, and the voice announcer of the werewolf and blind test games: the text to read is sent to Google to create the voice</li>
+                    <li><b>Translate</b>: the text to translate is sent to Google</li>
+                </ul>
+                <p>
+                    Only the text is sent, without the account ID of its author. We do not keep it.
                 </p>
 
                 <h2>How to contact us</h2>
