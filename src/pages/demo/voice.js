@@ -1,6 +1,7 @@
 /** Son de la page démo : micro, voix des autres et petits sons d'arrivée */
 const RATE = 16000
-const DELAY = 0.08, MAX_DELAY = 0.5 // avance prise pour absorber les à-coups du réseau, en secondes
+// avance prise pour absorber les à-coups du réseau, en secondes ; sans WebSocket, les paquets arrivent par groupes
+const DELAY = 0.08, SLOW_DELAY = 0.3, MAX_DELAY = 0.8
 const QUIET = 0.008, TAIL = 400 // sous ce niveau depuis 400 ms : silence, rien n'est envoyé
 
 /** Loi µ : chaque octet reçu redevient un échantillon entre -1 et 1 */
@@ -55,7 +56,7 @@ export class Voice {
     }
 
     /** Joue un paquet à la suite du précédent de la même personne */
-    play(id, data) {
+    play(id, data, direct) {
         if (!this.context) return
         const bytes = new Uint8Array(data), buffer = this.context.createBuffer(1, bytes.length, RATE), samples = buffer.getChannelData(0)
         bytes.forEach((byte, i) => { samples[i] = DECODED[byte] })
@@ -63,7 +64,7 @@ export class Voice {
         const now = this.context.currentTime, next = this.next.get(id) ?? 0
         // trop de retard accumulé : on saute ce paquet pour revenir au direct
         if (next > now + MAX_DELAY) return
-        const at = next > now ? next : now + DELAY, source = this.context.createBufferSource()
+        const at = next > now ? next : now + (direct ? DELAY : SLOW_DELAY), source = this.context.createBufferSource()
         source.buffer = buffer
         source.connect(this.context.destination)
         source.start(at)

@@ -107,7 +107,7 @@ const Demo = () => {
         connection.on("typing", ({ id, name }) => setTyping(typing => ({ ...typing, [id]: { name, until: Date.now() + 4000 } })))
         connection.on("audio", (id, packet) => {
             heard.current.set(id, Date.now())
-            voice.current.play(id, packet)
+            voice.current.play(id, packet, connection.io.engine.transport.name === "websocket")
         })
         const clock = setInterval(() => {
             const talking = [...heard.current].filter(([, at]) => Date.now() - at < 300).map(([id]) => id)
@@ -227,8 +227,9 @@ const Demo = () => {
             try {
                 await voice.current.startMicrophone((packet) => {
                     heard.current.set("me", Date.now())
-                    // sans connexion, les paquets ne doivent pas s'empiler
-                    if (socket.current.connected) socket.current.volatile.emit("audio", packet)
+                    // connexion coupée ou trop lente : on saute des paquets au lieu de prendre du retard
+                    const { connected, io } = socket.current
+                    if (connected && io.engine.writeBuffer.length < 12) socket.current.emit("audio", packet)
                 })
             }
             catch (error) {
