@@ -1,17 +1,9 @@
-import { useState, useEffect, useRef } from "react"
+import { lazy, Suspense, useState, useEffect, useRef } from "react"
 import Avatar from "../avatar/avatar";
-import { useParams, Link } from 'react-router-dom';
-import { Dashboard } from "../dashboardElements/dashboard.jsx";
-import { Logs } from "../dashboardElements/logs.jsx";
-import { Welcome } from "../dashboardElements/welcome.jsx";
-import { Send } from "../dashboardElements/send.jsx";
-import { Musique } from "../dashboardElements/musique.jsx";
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { InfoDashboard } from "../dashboardElements/infoDashboard.jsx";
-import { LevelsConfig } from "../dashboardElements/levels.jsx";
-import { Rename } from "../dashboardElements/rename";
 import * as guildsAPI from "../../utils/API/guildsAPI";
-
-import { useNavigate } from 'react-router-dom';
+import { docsUrl } from "../../utils/docs";
 
 import "./_configuration.css";
 import "../dashboardElements/_dashboardElements.css";
@@ -20,14 +12,45 @@ import isEqual from 'lodash/isEqual';
 import { Toaster, toast } from 'sonner'
 import { useStore } from "../../utils/store";
 import { useTranslation } from "react-i18next";
-import { Moderation } from "../dashboardElements/moderation";
-import { Infractions } from "../dashboardElements/infractions";
-import { Tickets } from "../dashboardElements/tickets";
-import { Channels } from "../dashboardElements/channels";
-import { Recurrents } from "../dashboardElements/recurrents";
 import ErrorBoundary from "../ErrorBoundary";
 import LoadingComponent from "../loading/LoadingComponent";
 import { clearSession } from "../../utils/API/request";
+
+const page = (load, name) => lazy(() => load().then(module => ({ default: module[name] })))
+
+/** Pages d'un serveur, chargées à l'ouverture. `docs` : page de la documentation, `isNew` : signalée dans le menu */
+const MENU = [
+    ["global", {
+        dashboard: { component: page(() => import("../dashboardElements/dashboard"), "Dashboard"), docs: "dashboard" },
+        members: { component: page(() => import("../dashboardElements/members"), "Members"), docs: "infos-membres", isNew: true },
+        journal: { component: page(() => import("../dashboardElements/journal"), "Journal"), docs: "dashboard", isNew: true },
+    }],
+    ["manageGuild", {
+        welcome: { component: page(() => import("../dashboardElements/welcome"), "Welcome"), docs: "bienvenue" },
+        verification: { component: page(() => import("../dashboardElements/verification"), "Verification"), docs: "verification", isNew: true },
+        rename: { component: page(() => import("../dashboardElements/rename"), "Rename"), docs: "pseudos" },
+        channels: { component: page(() => import("../dashboardElements/channels"), "Channels"), docs: "salons" },
+        voice: { component: page(() => import("../dashboardElements/voice"), "Voice"), docs: "vocaux-temporaires", isNew: true },
+        commands: { component: page(() => import("../dashboardElements/commands"), "Commands"), docs: "commandes-optionnelles", isNew: true },
+    }],
+    ["security", {
+        moderation: { component: page(() => import("../dashboardElements/moderation"), "Moderation"), docs: "sanctions" },
+        automod: { component: page(() => import("../dashboardElements/automod"), "AutoMod"), docs: "automod", isNew: true },
+        infractions: { component: page(() => import("../dashboardElements/infractions"), "Infractions"), docs: "sanctions" },
+        logs: { component: page(() => import("../dashboardElements/logs"), "Logs"), docs: "logs" },
+        tickets: { component: page(() => import("../dashboardElements/tickets"), "Tickets"), docs: "tickets" },
+    }],
+    ["community", {
+        levels: { component: page(() => import("../dashboardElements/levels"), "LevelsConfig"), docs: "niveaux" },
+        community: { component: page(() => import("../dashboardElements/community"), "Community"), docs: "anniversaires", isNew: true },
+        activities: { component: page(() => import("../dashboardElements/activities"), "Activities"), docs: "concours", isNew: true },
+    }],
+    ["utility", {
+        recurrents: { component: page(() => import("../dashboardElements/recurrents"), "Recurrents"), docs: "messages-programmes" },
+        guild_message: { component: page(() => import("../dashboardElements/send"), "Send"), docs: "dashboard" },
+    }],
+]
+const PAGES = Object.assign({}, ...MENU.map(([, pages]) => pages))
 
 export const Configuration = (props) => {
     const { t } = useTranslation();
@@ -37,7 +60,6 @@ export const Configuration = (props) => {
     const [activeGuild, setActiveGuild] = useState(id || "user")
     const [user, setUser] = useState({})
     const [type, setType] = useState(typeconfig.toLowerCase() || "description")
-    const [menu, setMenu] = useState([])
     const [configGuildSelected, setConfigGuildSelected] = useState({})
     const [configGuildUpdateSelected, setConfigGuildUpdateSelected] = useState({})
     const [channels, setChannels] = useState([])
@@ -79,84 +101,19 @@ export const Configuration = (props) => {
         setLoadingChargement(false)
     }
 
-    const updateMenu = () => {
-        if (activeGuild !== "user") {
-            setMenu([
-                {
-                    "name": "dashboard.menu.global",
-                    "elements": [
-                        {
-                            "name": "dashboard.menu.dashboard",
-                            "url": "dashboard"
-                        }
-                    ]
-                },
-                {
-                    "name": "dashboard.menu.manageGuild",
-                    "elements": [
-                        {
-                            "name": "dashboard.menu.welcome",
-                            "url": "welcome"
-                        },
-                        {
-                            "name": "dashboard.menu.rename",
-                            "url": "rename"
-                        },
-                        {
-                            "name": "dashboard.menu.level",
-                            "url": "levels"
-                        },
-                        {
-                            "name": "dashboard.menu.tickets",
-                            "url": "tickets",
-                            "new": true
-                        },
-                        {
-                            "name": "dashboard.menu.channels",
-                            "url": "channels",
-                            "new": true
-                        },
-                        {
-                            "name": "dashboard.menu.logs",
-                            "url": "logs"
-                        },
-                        {
-                            "name": "dashboard.menu.moderation",
-                            "url": "moderation"
-                        },
-                        {
-                            "name": "dashboard.menu.infractions",
-                            "url": "infractions"
-                        }
-                    ]
-                },
-                {
-                    "name": "dashboard.menu.utility",
-                    "elements": [
-                        {
-                            "name": "dashboard.menu.recurrents",
-                            "url": "recurrents",
-                            "new": true
-                        },
-                        {
-                            "name": "dashboard.menu.sendMessage",
-                            "url": "guild_message"
-                        }
-                    ]
-                }
-            ])
-        }
-        else {
-            setMenu([
-                {
-                    "name": "dashboard.menu.dashboard",
-                    "elements": [{
-                        "name": "dashboard.menu.information",
-                        "url": "description",
-                    }]
-                }
-            ])
-        }
+    /** Réglage déjà enregistré par le bot : les changements en attente ne sont pas perdus */
+    const applySaved = (update) => {
+        if (openedGuild.current !== activeGuild) return
+        setConfigGuildSelected(previous => ({ ...previous, ...update(previous) }))
+        setConfigGuildUpdateSelected(previous => ({ ...previous, ...update(previous) }))
+    }
+
+    /** Un salon vient d'être créé depuis le site */
+    const reloadGuild = async () => {
+        const info = await guildsAPI.getElement(activeGuild, 'all').catch(() => null)
+        if (!info || info.offline || openedGuild.current !== activeGuild) return
+        setChannels(info.channels.filter(Boolean))
+        setRoles(info.roles.filter(Boolean))
     }
 
     useEffect(() => {
@@ -222,7 +179,6 @@ export const Configuration = (props) => {
     }, [offline, activeGuild])
 
     useEffect(() => {
-        updateMenu()
         // ne jamais proposer d'enregistrer ici les changements faits sur le serveur précédent
         openedGuild.current = activeGuild
         setConfigGuildSelected({})
@@ -259,6 +215,9 @@ export const Configuration = (props) => {
         return () => { }
     }, [props.user])
 
+    /** page inconnue : le tableau de bord */
+    const current = activeGuild === "user" ? "description" : PAGES[type] ? type : "dashboard"
+
     const getHeaderType = () => {
         if (activeGuild === "user" ? user?.avatar : guild?.icon || guildInfo?.banner) {
             return 'withBanner'
@@ -281,64 +240,31 @@ export const Configuration = (props) => {
     }
 
     const renderListingConfig = () => {
-        let list = []
-        for (let i = 0; i < menu.length; i++) {
-            list.push(<li key={i} className="title">
+        const link = (url, isNew) => (
+            <Link key={url} onClick={() => triggerListServer(false)} to={`/dashboard/${activeGuild}/${url}`}><li className={"element " + (current === url ? "active" : "")}>
                 <div>
-                    <p>{t(menu[i].name)}</p>
+                    <p>{t(`dashboard.pages.${url}`)}</p>
+                    {isNew && <p className="newModule">NEW</p>}
                 </div>
-            </li>);
+            </li></Link>
+        )
+        const title = (name) => <li key={`title-${name}`} className="title"><div><p>{t(`dashboard.menu.${name}`)}</p></div></li>
+        if (activeGuild === "user") return [title("dashboard"), link("description")]
 
-            for (let j = 0; j < menu[i].elements.length; j++) {
-                list.push(<Link key={i + "-" + j} onClick={() => triggerListServer(false)} to={`/dashboard/${activeGuild}/` + menu[i].elements[j].url}><li className={"element " + (type === menu[i].elements[j].url ? "active" : "")}>
-                    <div>
-                        <p>{t(menu[i].elements[j].name)}</p>
-                        {menu[i].elements[j].new && <p className="newModule">NEW</p>}
-                    </div>
-                </li></Link>)
-            }
-        }
-
-        return list;
+        return MENU.flatMap(([name, pages]) => [title(name), ...Object.entries(pages).map(([url, { isNew }]) => link(url, isNew))])
     }
 
     const renderConfigComponent = () => {
-        //check if element url in config is equal to type
-        let element = menu.find(element => element.elements.find(element => element.url === type))
-        if (!element && activeGuild !== "user") {
-            return <Dashboard guildId={id} configuration={configGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} channels={channels} loading={loading} />
-        }
+        if (activeGuild === "user") return <InfoDashboard />
+        const Page = PAGES[current].component
 
-        switch (type) {
-            case "description":
-                return <InfoDashboard />;
-            case "dashboard":
-                return <Dashboard guildId={id} configuration={configGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} channels={channels} loading={loading} />;
-            case "logs":
-                return <Logs guildId={id} configuration={configGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} channels={channels} loading={loading} />;
-            case "welcome":
-                return <Welcome guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} rolesGuild={roles} loading={loading} user={props.user} name={guild?.name} iconLink={guild?.icon ? `https://cdn.discordapp.com/icons/${guild?.id}/${guild?.icon}.gif?size=256` : null} />;
-            case "guild_message":
-                return <Send guildId={id} channels={channels} loading={loading} offline={offline} />;
-            case "levels":
-                return <LevelsConfig guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
-            case "tickets":
-                return <Tickets guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
-            case "channels":
-                return <Channels guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} channels={channels} roles={roles} loading={loading} />;
-            case "recurrents":
-                return <Recurrents guildId={id} channels={channels} loading={loading} />;
-            case "rename":
-                return <Rename guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} loading={loading} />;
-            case "musique":
-                return <Musique guildId={id} />;
-            case "moderation":
-                return <Moderation guildId={id} configuration={configGuildUpdateSelected} loading={loading} updateConfiguration={setConfigGuildUpdateSelected} />;
-            case "infractions":
-                return <Infractions guildId={id} loading={loading} updateConfiguration={setConfigGuildUpdateSelected} />;
-            default:
-                return <h1 style={{ color: "red" }} >{type}</h1>;
-        }
+        return (
+            <Suspense fallback={<LoadingComponent />}>
+                <Page guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} applySaved={applySaved} reloadGuild={reloadGuild}
+                    dirty={props.changeNotSave} channels={channels} roles={roles} rolesGuild={roles} loading={loading} offline={offline}
+                    user={props.user} name={guild?.name} iconLink={guild?.icon ? `https://cdn.discordapp.com/icons/${guild?.id}/${guild?.icon}.gif?size=256` : null} />
+            </Suspense>
+        )
     }
 
     const triggerListServer = (etat) => {
@@ -374,14 +300,14 @@ export const Configuration = (props) => {
             <svg className="arrow" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="15px" height="15px" viewBox="0 0 30.021 30.021"><path d="M29.069,22.276c-0.791,0.932-1.917,1.409-3.052,1.409c-0.913,0-1.834-0.312-2.587-0.949l-8.42-7.152l-8.42,7.151 c-1.683,1.43-4.208,1.225-5.639-0.459c-1.43-1.686-1.224-4.208,0.46-5.64l11.01-9.351c1.493-1.269,3.686-1.269,5.178,0 l11.011,9.351C30.294,18.068,30.499,20.591,29.069,22.276z" fill="var(--color-principal)" /></svg>
         </span> </div >
         <div className="config">
-            {(() => {
-                const page = menu.flatMap(({ elements }) => elements).find(({ url }) => url === type)
-                return page && <h2 className="configTitle">{t(page.name)}</h2>
-            })()}
+            {activeGuild !== "user" && <div className="configTitle">
+                <h2>{t(`dashboard.pages.${current}`)}</h2>
+                <a href={docsUrl(PAGES[current].docs)} target="_blank" rel="noopener noreferrer">📖 {t("docs.title")}</a>
+            </div>}
             {offline && activeGuild !== "user" && loading === "LOADED" && <div className="offlineBanner" role="status">⚠️ {t("dashboard.offline.banner")}</div>}
             {activeGuild !== "user" && loading === "ERROR" ?
                 <LoadingComponent error errorMessage={t(errorMessage)} onRetry={getData} /> :
-                <ErrorBoundary key={`${id}-${type}`}>{renderConfigComponent()}</ErrorBoundary>}
+                <ErrorBoundary key={`${id}-${current}`}>{renderConfigComponent()}</ErrorBoundary>}
             <div id="card" className={"cardSave" + (props.changeNotSave ? " hidden" : " closeCardSave")} ><div className="saveConfig"><div style={{ display: "flex", alignItems: "center", flexDirection: "row", gap: "0.3em" }}><Avatar classElement="logoChangement" width="30" height="28" /> {t("dashboard.changeDetected")}</div><div className="buttonContainer"><button className="cancelButton" disabled={loadingChargement} type="button" onClick={() => { resetChange() }}>{t("dashboard.cancel")}</button><button className="saveButton" type="button" disabled={loadingChargement} onClick={updateConfig}>{t("dashboard.save")}</button></div></div></div>
         </div>
         <Toaster richColors expand={false} position="top-center" />

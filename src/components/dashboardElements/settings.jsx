@@ -48,5 +48,20 @@ export const MultiPicker = ({ items, values = [], onChange, label }) => (
     </div>
 )
 
+/** Champ de texte court : enregistré en quittant le champ ou avec Entrée, pour les réglages faits tout de suite par le bot */
+export const LazyText = ({ value, onSave, label, ...props }) => (
+    <Form.Control key={value} aria-label={label} defaultValue={value} {...props} onKeyDown={(event) => event.key === "Enter" && event.target.blur()}
+        onBlur={(event) => event.target.value.trim() !== String(value) && onSave(event.target.value.trim())} />
+)
+
+/** Une ligne de liste : ce que c'est à gauche, les boutons à droite */
+export const Row = ({ emoji, title, children, actions }) => (
+    <div className="guildModule">
+        <div className="top"><span className="emoji" aria-hidden="true">{emoji}</span>{actions && <div className="rowActions">{actions}</div>}</div>
+        <h5>{title}</h5>
+        {children && <div>{children}</div>}
+    </div>
+)
+
 /** Rôles que l'on peut donner : ni @everyone, ni le rôle d'un bot */
 export const usableRoles = (roles, guildId) => roles.filter(({ id, tags }) => id !== guildId && !tags?.botId)
