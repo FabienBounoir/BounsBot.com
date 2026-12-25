@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import LoadingComponent from "../loading/LoadingComponent.jsx";
 import * as guildsAPI from "../../utils/API/guildsAPI";
 import { Picker, TEXT, Toggle } from "./settings";
+import { VariableField } from "./variables";
 
 const DAYS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
 const EMPTY = { channelId: null, content: "", days: [], time: "18:00", once: false, date: "", ignoreDuplicates: false }
@@ -76,7 +77,7 @@ export const Recurrents = ({ guildId, channels, loading }) => {
 
         <div className="block padding-1 recurrentForm">
             <h5>{t("dashboard.recurrents.new")}</h5>
-            <Form.Control as="textarea" rows={3} maxLength={2000} aria-label={t("dashboard.recurrents.content")} placeholder={t("dashboard.recurrents.content")} value={draft.content} onChange={(event) => setDraft({ ...draft, content: event.target.value })} />
+            <VariableField variables="message" as="textarea" rows={3} maxLength={2000} aria-label={t("dashboard.recurrents.content")} placeholder={t("dashboard.recurrents.content")} value={draft.content} onChange={(event) => setDraft({ ...draft, content: event.target.value })} />
             <Form.Check type="switch" id="once" label={t("dashboard.recurrents.once")} checked={draft.once} onChange={(event) => setDraft({ ...draft, once: event.target.checked })} />
             {!draft.once && <div className="days">
                 {DAYS.map(day => (

@@ -235,13 +235,6 @@
                 "giveRole": "Donner un rôle aux nouveaux membres",
                 "renameOnJoin": "Renommer les membres lorsqu'ils rejoignent le serveur"
             },
-            "variable": {
-                "guildName": "Nom du serveur",
-                "userId": "ID de l'utilisateur",
-                "userMention": "Mention de l'utilisateur",
-                "memberCount": "Nombre de membres",
-                "bot": "Mention du bot"
-            },
             "guild": {
                 "channel": "Salon pour les Messages de Bienvenue",
                 "message": "Message de bienvenue",
@@ -835,7 +828,7 @@
             },
             "name": {
                 "title": "Nom des vocaux",
-                "description": "{pseudo} est remplacé par le nom du membre."
+                "description": "Donné à chaque nouveau vocal, tant que la personne ne l'a pas renommé."
             },
             "limit": {
                 "title": "Places",
@@ -998,6 +991,31 @@
                 "title": "Panneaux « Qui joue »",
                 "description": "Les serveurs où ton jeu en cours s'affiche."
             }
+        },
+        "variables": {
+            "title": "Variables",
+            "hint": "Tape { ou clique :",
+            "preview": "Aperçu :",
+            "user": "Nom du membre",
+            "userMention": "Mention du membre",
+            "server": "Nom du serveur",
+            "membercount": "Nombre de membres",
+            "accountAge": "Âge du compte Discord",
+            "serverOwner": "Nom du propriétaire",
+            "bot": "Mention du bot",
+            "date": "Date du jour",
+            "day": "Jour de la semaine",
+            "emoji": "Emoji au hasard",
+            "random": "Un mot de ta liste, au hasard",
+            "level": "Niveau atteint",
+            "xp": "XP sur le serveur",
+            "messages": "Messages comptés pour l'XP",
+            "channel": "Salon où il écrit",
+            "number": "Numéro du vocal : 1, 2, 3…",
+            "role": "Rôle le plus haut",
+            "boosts": "Nombre de boosts",
+            "nb": "Le nombre",
+            "goal": "Prochain nombre rond"
         }
     },
     "status": {

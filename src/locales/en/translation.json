@@ -235,13 +235,6 @@
                 "giveRole": "Give a role to new members",
                 "renameOnJoin": "Rename members when they join the server"
             },
-            "variable": {
-                "guildName": "Server Name",
-                "userId": "User ID",
-                "userMention": "User Mention",
-                "memberCount": "Member Count",
-                "bot": "Bot Mention"
-            },
             "guild": {
                 "channel": "Welcome Messages Channel",
                 "message": "Welcome Message",
@@ -835,7 +828,7 @@
             },
             "name": {
                 "title": "Channel name",
-                "description": "{pseudo} is replaced by the member's name."
+                "description": "Given to every new voice channel, until its owner renames it."
             },
             "limit": {
                 "title": "User limit",
@@ -998,6 +991,31 @@
                 "title": "“Who's playing” panels",
                 "description": "The servers where your current game is shown."
             }
+        },
+        "variables": {
+            "title": "Variables",
+            "hint": "Type { or click:",
+            "preview": "Preview:",
+            "user": "Member's name",
+            "userMention": "Mention of the member",
+            "server": "Server name",
+            "membercount": "Member count",
+            "accountAge": "Age of the Discord account",
+            "serverOwner": "Owner's name",
+            "bot": "Mention of the bot",
+            "date": "Today's date",
+            "day": "Day of the week",
+            "emoji": "Random emoji",
+            "random": "One word of your list, at random",
+            "level": "Level reached",
+            "xp": "XP on the server",
+            "messages": "Messages counted for XP",
+            "channel": "Channel they write in",
+            "number": "Voice channel's number: 1, 2, 3…",
+            "role": "Highest role",
+            "boosts": "Number of boosts",
+            "nb": "The number",
+            "goal": "Next round number"
         }
     },
     "status": {

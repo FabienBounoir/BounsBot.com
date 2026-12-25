@@ -232,13 +232,6 @@
                 "giveRole": "为新成员分配角色",
                 "renameOnJoin": "成员加入时重命名"
             },
-            "variable": {
-                "guildName": "服务器名称",
-                "userId": "用户ID",
-                "userMention": "用户提及",
-                "memberCount": "成员数量",
-                "bot": "机器人提及"
-            },
             "guild": {
                 "channel": "欢迎消息通道",
                 "message": "欢迎消息",
