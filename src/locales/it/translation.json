@@ -218,15 +218,6 @@
             "channels": "Canali",
             "recurrents": "Messaggi programmati"
         },
-        "info": {
-            "text1": "Ciao, utente di Bouns'bot!",
-            "text2": "Sono lieto di annunciarti che il nostro Dashboard è stato completamente reinventato per offrirti un'esperienza di gestione del server ancora più facile e divertente!",
-            "text3": "Non preoccuparti più della gestione del tuo server, il nostro Dashboard è progettato per essere il più semplice possibile, in modo che tu possa gestire il tuo server senza preoccupazioni.",
-            "text4": "Abbiamo lavorato sodo per rendere questa versione la migliore, e siamo felici di presentartela, senza beta!",
-            "text5": "Allora, cosa aspetti? Approfitta della migliore esperienza di gestione del server mai vista!",
-            "text6": "E se hai commenti o suggerimenti, non esitare a farcelo sapere sul nostro server Discord. Siamo sempre attenti ai nostri utenti e non vediamo l'ora di sentirti!",
-            "text7": "A presto su Bouns'bot!"
-        },
         "global": {
             "category": {
                 "textual": "Testuale",
@@ -543,7 +534,6 @@
         },
         "pages": {
             "dashboard": "Dashboard",
-            "description": "Informazioni",
             "welcome": "Benvenuto",
             "rename": "Pseudonimo",
             "levels": "Livelli",

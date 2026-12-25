@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { useParams, Link } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip'
 import { defaultAvatar, fallbackImage } from "../../utils/fallbackImage";
+import { inviteBot } from "../../utils/invite";
 import "./_listServer.css";
 
 export const ListServer = (props) => {
@@ -66,13 +67,6 @@ export const ListServer = (props) => {
         return renderLoading
     }
 
-    const popUpCreate = (guildId) => {
-        const url = "https://discord.com/oauth2/authorize?client_id=" + import.meta.env.VITE_CLIENT_ID + "&permissions=1945627743&redirect_uri=" + import.meta.env.VITE_REDIRECT_URI + "&scope=bot%20applications.commands&guild_id=" + guildId
-
-        // fenêtre refusée par le navigateur : dans la page
-        if (!window.open(url, 'popup', 'height=700px,width=480px,toolbar=no,scrollbars=no,resizable=yes')) window.location.href = url
-    }
-
     const renderGuilds = () => {
         let render = []
         for (let guild of guilds) {
@@ -98,7 +92,7 @@ export const ListServer = (props) => {
             }
             else {
                 render.push(
-                    <div data-tooltip-id={"guild-list"} data-tooltip-content={guild.name} key={guild.id} className={`list_item${(props.changeNotSave && activeGuild !== guild.id) ? " cantChange" : ""}`} onClick={() => { popUpCreate(guild.id) }}>
+                    <div data-tooltip-id={"guild-list"} data-tooltip-content={guild.name} key={guild.id} className={`list_item${(props.changeNotSave && activeGuild !== guild.id) ? " cantChange" : ""}`} onClick={() => { inviteBot(guild.id) }}>
                         < div className="list_balise" >
                             <div className="balise active">
                                 <span></span>

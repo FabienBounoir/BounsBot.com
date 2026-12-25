@@ -13,5 +13,5 @@ export const toggleRecurrent = (guildId, id, isActive) => request(`/guilds/recur
 export const deleteRecurrent = (guildId, id) => request(`/guilds/recurrents/${id}`, { method: "DELETE", guildId })
 
 export const journal = (guildId) => request("/guilds/journal", { guildId })
-/** Lit ou fait quelque chose dans le serveur par le bot, voir src/utils/dashboard.js chez lui */
-export const bot = (guildId, action, data = {}) => request(`/guilds/bot/${action}`, { method: "POST", body: data, guildId }).then(({ result }) => result)
+/** Lit ou fait quelque chose par le bot, voir src/utils/dashboard.js chez lui ; "user" : dans son propre compte, voir src/utils/account.js */
+export const bot = (guildId, action, data = {}) => (guildId === "user" ? request(`/account/${action}`, { method: "POST", body: data }) : request(`/guilds/bot/${action}`, { method: "POST", body: data, guildId })).then(({ result }) => result)

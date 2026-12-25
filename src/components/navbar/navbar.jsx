@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 
 import { clearSession } from "../../utils/API/request";
 import { docsUrl } from "../../utils/docs";
+import { AccountMenu } from "./accountMenu";
 
 // la barre est recréée à chaque page : le profil n'est relu que toutes les 5 minutes
 let lastCheck = 0
@@ -72,69 +73,27 @@ export const Navigation = ({ props, sticky, background }) => {
                 </div>
 
                 <div className="compte">
-                    {(() => {
-                        let EtatConnexion = [
-                        ];
-                        if (state && state?.logged) {
-                            EtatConnexion.push(
-                                <div className="login-template"><div>
-                                    <div className="login_button_container">
-                                        <div className={"goToDashboard " + (open ? "open" : "")} onClick={() => { setOpen(!open) }}>
-                                            <div className="LogoNav" style={{ backgroundImage: `url("https://cdn.discordapp.com/avatars/${state.user?.id}/${state.user?.avatar}.png?size=256` }}>
-                                            </div>
-                                            <span className="hamgn6-5 dashboard_button">{state.user?.global_name || state.user?.username}</span>
-                                            <svg className={open ? "rotate" : ""} width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:ml-1 rtl:mr-1 text-dark-200 transition-all scale-100"><path d="M7 14.5l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    {state?.logged ? <AccountMenu user={state.user} open={open} setOpen={setOpen} onLogout={clickMe} /> : <>
+                        <a className="button-login-discord" href={import.meta.env.VITE_OAUTH2_LINK} onClick={eventClick}>{t("title.login")}</a>
+                        <button type="button" className=" navbar-toggler collapsed" aria-label={t("account.menu.open")} aria-expanded={open} onClick={() => { setOpen(!open) }}>
+                            <span className="navbar-toggler-icon"></span>
+                        </button>
+                    </>}
 
-                                        </div>
+                    <div id="buttonToggleNav">
+                        <div className={"navigationMenu " + (open ? "hidden" : "")}>
+                            <Link className="link" to="/commands" onClick={eventClick}>{t("title.commands")}</Link>
+                            <Link className="link" to="/level" onClick={eventClick}>{t("title.levels")}</Link>
+                            <Link className="link" to="/status" onClick={eventClick}>{t("title.status")}</Link>
+                            <a className="link" href={docsUrl()} target="_blank" rel="noopener noreferrer" onClick={eventClick}>{t("docs.title")}</a>
 
-                                        <div className={"accountMenu " + (open ? "" : "hidden")}>
-                                            <Link onClick={() => { eventClick() }} to="/dashboard/user/description" style={{ textDecoration: "none" }}><span>{t("title.dashboard")}</span></Link>
-                                            <span onClick={() => { clickMe() }}>{t("title.disconnect")}</span>
-                                        </div>
-                                    </div>
-                                </div></div>)
-                        }
-                        else {
-                            EtatConnexion.push(<>
-                                <a className="button-login-discord" href={import.meta.env.VITE_OAUTH2_LINK} onClick={() => { eventClick() }}>{t("title.login")}</a>
-                                <button className=" navbar-toggler collapsed" onClick={() => { setOpen(!open) }}>
-                                    <span className="navbar-toggler-icon"></span>
-                                </button>
-                            </>)
-                        }
-
-                        EtatConnexion.push(<div id="buttonToggleNav">
-                            <div className={"navigationMenu " + (open ? "hidden" : "")}>
-                                <Link className="link" to="/commands" onClick={() => { eventClick() }}>{t("title.commands")}</Link>
-                                <Link className="link" to="/level" onClick={() => { eventClick() }}>{t("title.levels")}</Link>
-                                <Link className="link" to="/status" onClick={() => { eventClick() }}>{t("title.status")}</Link>
-                                <a className="link" href={docsUrl()} target="_blank" rel="noopener noreferrer" onClick={() => { eventClick() }}>{t("docs.title")}</a>
-
-                                {(() => {
-                                    let EtatConnexion = [];
-                                    if (state && state?.logged) {
-                                        EtatConnexion.push(
-                                            <div className="divider"></div>
-                                        )
-                                        EtatConnexion.push(<>
-                                            <Link className="link" to="/dashboard/user/description" onClick={() => { eventClick() }}>{t("title.dashboard")}</Link>
-                                            <span className="link disconnect" onClick={() => { clickMe() }}>{t("title.disconnect")}</span>
-                                        </>
-                                        )
-                                    }
-                                    else {
-                                        EtatConnexion.push(<a className="button-login-discord" href={import.meta.env.VITE_OAUTH2_LINK} onClick={() => { eventClick() }}>{t("title.login")}</a>)
-                                    }
-
-
-                                    return EtatConnexion;
-                                })()}
-
-                            </div>
-                        </div>)
-
-                        return EtatConnexion;
-                    })()}
+                            {state?.logged ? <>
+                                <div className="divider"></div>
+                                <Link className="link" to="/dashboard/user/description" onClick={eventClick}>{t("title.dashboard")}</Link>
+                                <span className="link disconnect" onClick={clickMe}>{t("title.disconnect")}</span>
+                            </> : <a className="button-login-discord" href={import.meta.env.VITE_OAUTH2_LINK} onClick={eventClick}>{t("title.login")}</a>}
+                        </div>
+                    </div>
                 </div>
 
             </div>

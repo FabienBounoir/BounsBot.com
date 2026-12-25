@@ -1,7 +1,6 @@
 import { lazy, Suspense, useState, useEffect, useRef } from "react"
 import Avatar from "../avatar/avatar";
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { InfoDashboard } from "../dashboardElements/infoDashboard.jsx";
 import * as guildsAPI from "../../utils/API/guildsAPI";
 import { docsUrl } from "../../utils/docs";
 
@@ -50,6 +49,14 @@ const MENU = [
         guild_message: { component: page(() => import("../dashboardElements/send"), "Send"), docs: "dashboard" },
     }],
 ]
+/** Pages de la personne connectée */
+const USER_MENU = {
+    description: { component: page(() => import("../dashboardElements/profile"), "Profile"), docs: "" },
+    card: { component: page(() => import("../dashboardElements/rankCard"), "RankCard"), docs: "niveaux", isNew: true },
+    reminders: { component: page(() => import("../dashboardElements/reminders"), "Reminders"), docs: "rappels", isNew: true },
+    birthday: { component: page(() => import("../dashboardElements/birthday"), "Birthday"), docs: "anniversaires", isNew: true },
+    privacy: { component: page(() => import("../dashboardElements/privacy"), "Privacy"), docs: "donnees", isNew: true },
+}
 const PAGES = Object.assign({}, ...MENU.map(([, pages]) => pages))
 
 export const Configuration = (props) => {
@@ -216,7 +223,8 @@ export const Configuration = (props) => {
     }, [props.user])
 
     /** page inconnue : le tableau de bord */
-    const current = activeGuild === "user" ? "description" : PAGES[type] ? type : "dashboard"
+    const pages = activeGuild === "user" ? USER_MENU : PAGES
+    const current = pages[type] ? type : Object.keys(pages)[0]
 
     const getHeaderType = () => {
         if (activeGuild === "user" ? user?.avatar : guild?.icon || guildInfo?.banner) {
@@ -249,20 +257,19 @@ export const Configuration = (props) => {
             </li></Link>
         )
         const title = (name) => <li key={`title-${name}`} className="title"><div><p>{t(`dashboard.menu.${name}`)}</p></div></li>
-        if (activeGuild === "user") return [title("dashboard"), link("description")]
+        if (activeGuild === "user") return [title("account"), ...Object.entries(USER_MENU).map(([url, { isNew }]) => link(url, isNew))]
 
         return MENU.flatMap(([name, pages]) => [title(name), ...Object.entries(pages).map(([url, { isNew }]) => link(url, isNew))])
     }
 
     const renderConfigComponent = () => {
-        if (activeGuild === "user") return <InfoDashboard />
-        const Page = PAGES[current].component
+        const Page = pages[current].component
 
         return (
             <Suspense fallback={<LoadingComponent />}>
                 <Page guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} applySaved={applySaved} reloadGuild={reloadGuild}
                     dirty={props.changeNotSave} channels={channels} roles={roles} rolesGuild={roles} loading={loading} offline={offline}
-                    user={props.user} name={guild?.name} iconLink={guild?.icon ? `https://cdn.discordapp.com/icons/${guild?.id}/${guild?.icon}.gif?size=256` : null} />
+                    user={props.user} guilds={props.guilds} name={guild?.name} iconLink={guild?.icon ? `https://cdn.discordapp.com/icons/${guild?.id}/${guild?.icon}.gif?size=256` : null} />
             </Suspense>
         )
     }
@@ -300,10 +307,10 @@ export const Configuration = (props) => {
             <svg className="arrow" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="15px" height="15px" viewBox="0 0 30.021 30.021"><path d="M29.069,22.276c-0.791,0.932-1.917,1.409-3.052,1.409c-0.913,0-1.834-0.312-2.587-0.949l-8.42-7.152l-8.42,7.151 c-1.683,1.43-4.208,1.225-5.639-0.459c-1.43-1.686-1.224-4.208,0.46-5.64l11.01-9.351c1.493-1.269,3.686-1.269,5.178,0 l11.011,9.351C30.294,18.068,30.499,20.591,29.069,22.276z" fill="var(--color-principal)" /></svg>
         </span> </div >
         <div className="config">
-            {activeGuild !== "user" && <div className="configTitle">
+            <div className="configTitle">
                 <h2>{t(`dashboard.pages.${current}`)}</h2>
-                <a href={docsUrl(PAGES[current].docs)} target="_blank" rel="noopener noreferrer">📖 {t("docs.title")}</a>
-            </div>}
+                <a href={docsUrl(pages[current].docs)} target="_blank" rel="noopener noreferrer">📖 {t("docs.title")}</a>
+            </div>
             {offline && activeGuild !== "user" && loading === "LOADED" && <div className="offlineBanner" role="status">⚠️ {t("dashboard.offline.banner")}</div>}
             {activeGuild !== "user" && loading === "ERROR" ?
                 <LoadingComponent error errorMessage={t(errorMessage)} onRetry={getData} /> :

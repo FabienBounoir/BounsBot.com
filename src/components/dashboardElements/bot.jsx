@@ -33,22 +33,30 @@ export const useBot = (guildId) => {
     return { busy, run }
 }
 
+/** Langue du site, écrite comme Discord */
+export const useLocale = () => {
+    const { i18n } = useTranslation();
+    const language = i18n.language.split("-")[0]
+    return { en: "en-US", es: "es-ES", zh: "zh-CN" }[language] ?? language
+}
+
 /** Ce que le bot sait du serveur. `state` : LOADING, LOADED ou ERROR */
 export const useBotData = (guildId, action) => {
+    const locale = useLocale()
     const [data, setData] = useState(null)
     const [state, setState] = useState("LOADING")
 
     const reload = useCallback(async () => {
         setState("LOADING")
         try {
-            setData(await guildsAPI.bot(guildId, action))
+            setData(await guildsAPI.bot(guildId, action, { locale }))
             setState("LOADED")
         }
         catch (error) {
             console.error("Bot read error", action, error)
             setState("ERROR")
         }
-    }, [guildId, action])
+    }, [guildId, action, locale])
 
     useEffect(() => { reload() }, [reload])
     return { data, setData, state, reload }
