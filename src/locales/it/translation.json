@@ -232,37 +232,6 @@
                 "textual": "Testuale",
                 "multimedia": "Multimediale",
                 "activity": "Attività"
-            },
-            "title": {
-                "reaction": "Reazioni",
-                "rename": "Rinomina",
-                "radio": "Radio",
-                "music": "Musica",
-                "playlist": "Playlist",
-                "game": "Giochi",
-                "fun": "Divertimento",
-                "phonetic-pun": "Giochi di giochi fonetici",
-                "bitrate": "Qualità audio",
-                "achievement": "Achievement",
-                "prefix-command": "Comando di prefisso",
-                "volume": "Volume"
-            },
-            "description": {
-                "reaction": "Lascia che il bot reagisca con 👋 / 💤 in base al messaggio",
-                "rename": "Lascia che il bot rinomini i membri quando i loro pseudonimi non sono identificabili dalla moderazione",
-                "sheesh": "Lascia che il bot reagisca con il suo miglior \"SHEEEESHHHH\" se un membro dice \"sheesh\"",
-                "radio": "Lascia che i tuoi membri ascoltino una delle 41 radio disponibili su Bot",
-                "music": "Lascia che i tuoi membri ascoltino la loro migliore musica",
-                "playlist": "Lascia che i tuoi membri creino / modificano / ascoltino le loro playlist",
-                "game": "Ci sono diversi giochi disponibili per divertirsi",
-                "fun": "Lascia che i tuoi membri si divertano con comandi divertenti e giocosi",
-                "discordChannel": "Seleziona il canale dove verrà trascritta la chat di Twitch",
-                "twitchChannel": "Scegli il canale Twitch che desideri trascrivere su Discord",
-                "phonetic-pun": "Lasciate che Bouns'bot offra i suoi migliori giochi di giochi fonetici che vi faranno ridere o piangere...",
-                "bitrate": "Bouns'Bot regola automaticamente il bitrate dei canali vocali in base al numero di boost.",
-                "achievement": "Lascia che Bouns'bot invii gli achievement come messaggi privati ai tuoi membri.",
-                "prefix-command": "Accetta i comandi con il prefisso del tuo server.",
-                "volume": "Scegli il volume predefinito per la sezione multimediale."
             }
         },
         "welcome": {
@@ -509,6 +478,82 @@
             "time": "L'ora è quella di Parigi.",
             "ignoreDuplicates": "Non inviare di nuovo se è già l'ultimo messaggio del canale",
             "add": "Aggiungi"
+        },
+        "general": {
+            "reaction": {
+                "title": "Reazioni",
+                "description": "Lascia che il bot reagisca con 👋 / 💤 in base al messaggio"
+            },
+            "rename": {
+                "title": "Rinomina",
+                "description": "Lascia che il bot rinomini i membri quando i loro pseudonimi non sono identificabili dalla moderazione"
+            },
+            "sheesh": {
+                "title": "Sheesh",
+                "description": "Lascia che il bot reagisca con il suo miglior \"SHEEEESHHHH\" se un membro dice \"sheesh\""
+            },
+            "radio": {
+                "title": "Radio",
+                "description": "Lascia che i tuoi membri ascoltino una delle 41 radio disponibili su Bot"
+            },
+            "music": {
+                "title": "Musica",
+                "description": "Lascia che i tuoi membri ascoltino la loro migliore musica"
+            },
+            "playlist": {
+                "title": "Playlist",
+                "description": "Lascia che i tuoi membri creino / modificano / ascoltino le loro playlist"
+            },
+            "game": {
+                "title": "Giochi",
+                "description": "Ci sono diversi giochi disponibili per divertirsi"
+            },
+            "fun": {
+                "title": "Divertimento",
+                "description": "Lascia che i tuoi membri si divertano con comandi divertenti e giocosi"
+            },
+            "phonetic-pun": {
+                "title": "Giochi di giochi fonetici",
+                "description": "Lasciate che Bouns'bot offra i suoi migliori giochi di giochi fonetici che vi faranno ridere o piangere..."
+            },
+            "bitrate": {
+                "title": "Qualità audio",
+                "description": "Bouns'Bot regola automaticamente il bitrate dei canali vocali in base al numero di boost."
+            },
+            "achievement": {
+                "title": "Achievement",
+                "description": "Lascia che Bouns'bot invii gli achievement come messaggi privati ai tuoi membri."
+            },
+            "prefix-command": {
+                "title": "Comando di prefisso",
+                "description": "Accetta i comandi con il prefisso del tuo server."
+            },
+            "volume": {
+                "title": "Volume",
+                "description": "Scegli il volume predefinito per la sezione multimediale."
+            },
+            "twitchTarget": {
+                "title": "Discord",
+                "description": "Seleziona il canale dove verrà trascritta la chat di Twitch"
+            },
+            "twitchSource": {
+                "title": "Twitch",
+                "description": "Scegli il canale Twitch che desideri trascrivere su Discord"
+            }
+        },
+        "pages": {
+            "dashboard": "Dashboard",
+            "description": "Informazioni",
+            "welcome": "Benvenuto",
+            "rename": "Pseudonimo",
+            "levels": "Livelli",
+            "logs": "Log",
+            "guild_message": "Invia un messaggio",
+            "moderation": "Moderazione",
+            "infractions": "Violazioni",
+            "tickets": "Ticket",
+            "channels": "Canali",
+            "recurrents": "Messaggi programmati"
         }
     },
     "status": {

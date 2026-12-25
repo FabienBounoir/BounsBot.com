@@ -216,7 +216,9 @@
             "infractions": "Infractions",
             "tickets": "Tickets",
             "channels": "Channels",
-            "recurrents": "Scheduled messages"
+            "recurrents": "Scheduled messages",
+            "security": "Security",
+            "community": "Community"
         },
         "info": {
             "text1": "Hello, Bouns'bot user!",
@@ -232,37 +234,6 @@
                 "textual": "Textual",
                 "multimedia": "Multimedia",
                 "activity": "Activity"
-            },
-            "title": {
-                "reaction": "Reactions",
-                "rename": "Rename",
-                "radio": "Radio",
-                "music": "Music",
-                "playlist": "Playlist",
-                "game": "Games",
-                "fun": "Fun",
-                "phonetic-pun": "Phonetic Pun Game",
-                "bitrate": "Audio Quality",
-                "achievement": "Achievement",
-                "prefix-command": "Prefix Command",
-                "volume": "Volume"
-            },
-            "description": {
-                "reaction": "Let the bot react with 👋 / 💤 based on the message",
-                "rename": "Let the bot rename members when their usernames are not identifiable by moderation",
-                "sheesh": "Let the bot react with its best \"SHEEEESHHHH\" if a member says \"sheesh\"",
-                "radio": "Let your members listen to one of the 41 radios available on the Bot",
-                "music": "Let your members listen to their best music",
-                "playlist": "Let your members create / edit / listen to their playlists",
-                "game": "Several games are available for you to have fun",
-                "fun": "Let your members have fun with fun and playful commands",
-                "discordChannel": "Select the channel where Twitch Chat will be transcribed",
-                "twitchChannel": "Choose the Twitch channel you want to transcribe on Discord",
-                "phonetic-pun": "Let Bouns'bot deliver its best phonetic puns that will make you laugh or cry...",
-                "bitrate": "Bouns'Bot automatically adjusts the bitrate of voice channels based on the number of boosts.",
-                "achievement": "Let Bouns'bot send achievements as private messages to your members.",
-                "prefix-command": "Accept commands with your server's prefix.",
-                "volume": "Choose the default volume for the multimedia section."
             }
         },
         "welcome": {
@@ -497,6 +468,39 @@
             "cameraStream": {
                 "title": "Screen sharing",
                 "description": "Also forbids screen sharing, with the same exceptions."
+            },
+            "reactions": {
+                "title": "Automatic reactions",
+                "description": "The bot reacts to every message in these channels. 5 emojis at most."
+            },
+            "emojis": "Emojis, one after another",
+            "counter": {
+                "title": "Counting channel",
+                "description": "Members count one after another. Applies immediately."
+            },
+            "counterAcceptDuplication": {
+                "title": "Count twice in a row",
+                "description": "The same person can post two numbers in a row."
+            },
+            "counterAcceptMessage": {
+                "title": "Allow messages",
+                "description": "Text can follow the number, the bot keeps it."
+            },
+            "counterRole": {
+                "title": "Milestone roles",
+                "description": "Given to the person who posts this number or one of its multiples."
+            },
+            "statTitle": "Stat channels",
+            "statHint": "A locked voice channel whose name shows a live figure. 8 at most.",
+            "statName": "Name with {nb}, or empty",
+            "statCategory": "Category",
+            "stats": {
+                "MEMBERS": "Members",
+                "ONLINE": "Online",
+                "VOICE": "In voice",
+                "BOOSTS": "Boosts",
+                "ROLE": "Members with a role",
+                "GOAL": "Next goal"
             }
         },
         "recurrents": {
@@ -509,6 +513,450 @@
             "time": "The time is Paris time.",
             "ignoreDuplicates": "Don't resend if it is already the last message in the channel",
             "add": "Add"
+        },
+        "general": {
+            "reaction": {
+                "title": "Reactions",
+                "description": "Let the bot react with 👋 / 💤 based on the message"
+            },
+            "rename": {
+                "title": "Rename",
+                "description": "Let the bot rename members when their usernames are not identifiable by moderation"
+            },
+            "sheesh": {
+                "title": "Sheesh",
+                "description": "Let the bot react with its best \"SHEEEESHHHH\" if a member says \"sheesh\""
+            },
+            "radio": {
+                "title": "Radio",
+                "description": "Let your members listen to one of the 41 radios available on the Bot"
+            },
+            "music": {
+                "title": "Music",
+                "description": "Let your members listen to their best music"
+            },
+            "playlist": {
+                "title": "Playlist",
+                "description": "Let your members create / edit / listen to their playlists"
+            },
+            "game": {
+                "title": "Games",
+                "description": "Several games are available for you to have fun"
+            },
+            "fun": {
+                "title": "Fun",
+                "description": "Let your members have fun with fun and playful commands"
+            },
+            "phonetic-pun": {
+                "title": "Phonetic Pun Game",
+                "description": "Let Bouns'bot deliver its best phonetic puns that will make you laugh or cry..."
+            },
+            "bitrate": {
+                "title": "Audio Quality",
+                "description": "Bouns'Bot automatically adjusts the bitrate of voice channels based on the number of boosts."
+            },
+            "achievement": {
+                "title": "Achievement",
+                "description": "Let Bouns'bot send achievements as private messages to your members."
+            },
+            "prefix-command": {
+                "title": "Prefix Command",
+                "description": "Accept commands with your server's prefix."
+            },
+            "volume": {
+                "title": "Volume",
+                "description": "Choose the default volume for the multimedia section."
+            },
+            "twitchTarget": {
+                "title": "Discord",
+                "description": "Select the channel where Twitch Chat will be transcribed"
+            },
+            "twitchSource": {
+                "title": "Twitch",
+                "description": "Choose the Twitch channel you want to transcribe on Discord"
+            },
+            "prefix": {
+                "title": "Prefix",
+                "description": "5 characters at most."
+            }
+        },
+        "pages": {
+            "dashboard": "Dashboard",
+            "description": "Information",
+            "welcome": "Welcome",
+            "rename": "Nicknames",
+            "levels": "Levels",
+            "logs": "Logs",
+            "guild_message": "Send a message",
+            "moderation": "Moderation",
+            "infractions": "Infractions",
+            "tickets": "Tickets",
+            "channels": "Channels",
+            "recurrents": "Scheduled messages",
+            "members": "Members",
+            "journal": "History",
+            "verification": "Verification",
+            "voice": "Temporary voice",
+            "commands": "Optional commands",
+            "automod": "AutoMod",
+            "community": "Server life",
+            "activities": "Giveaways and polls"
+        },
+        "done": "Done!",
+        "add": "Add",
+        "role": "Role",
+        "on": "On",
+        "off": "Off",
+        "saveFirst": "Save your changes first.",
+        "modules": {
+            "welcome": "Welcome",
+            "verification": "Verification",
+            "level": "Levels",
+            "tickets": "Tickets",
+            "logs": "Logs",
+            "autoSanctions": "Automatic sanctions",
+            "rename": "Nicknames",
+            "birthdays": "Birthdays",
+            "suggestions": "Suggestions",
+            "gaming": "Game roles",
+            "starboard": "Starboard",
+            "counter": "Counting"
+        },
+        "overview": {
+            "counts": {
+                "members": "Members",
+                "boosts": "Boosts",
+                "tickets": "Open tickets",
+                "sanctions": "Sanctions (7 days)",
+                "recurrents": "Scheduled messages",
+                "giveaways": "Giveaways",
+                "polls": "Polls",
+                "suggestions": "Suggestions"
+            },
+            "unavailable": "The server figures are unavailable.",
+            "lockedServer": "The server is locked: nobody can write.",
+            "lockedChannels": "Locked channels: {{count}}. Use /lockdown on Discord to reopen them.",
+            "unlock": "Reopen the server",
+            "problems": "To fix",
+            "noProblem": "Everything is fine.",
+            "fix": "View",
+            "modules": "Modules"
+        },
+        "problems": {
+            "CHANNEL_GONE": "The chosen channel no longer exists",
+            "CANT_WRITE": "The bot can't write in #{{name}}",
+            "ROLE_GONE": "The chosen role no longer exists",
+            "ROLE_TOO_HIGH": "The {{name}} role is above the bot's role",
+            "MISSING_PERMISSION": "The bot is missing a permission: {{name}}"
+        },
+        "permissions": {
+            "ManageRoles": "manage roles",
+            "ViewAuditLog": "view audit log",
+            "ManageNicknames": "manage nicknames",
+            "ModerateMembers": "time out members",
+            "BanMembers": "ban members",
+            "KickMembers": "kick members",
+            "ManageMessages": "manage messages"
+        },
+        "settingNames": {
+            "welcome_guild_channel": "Welcome channel",
+            "xpMessageChannel": "Level-up channel",
+            "tickets_transcriptChannel": "Transcript channel",
+            "starChannel": "Starboard",
+            "counterChannel": "Counting",
+            "boostChannel": "Boost announcements",
+            "birthday_channel": "Birthday channel",
+            "suggestions_channel": "Suggestion channel",
+            "gaming_channel": "Game roles channel",
+            "verification_channel": "Verification channel",
+            "appealChannel": "Appeals",
+            "welcomeRole_roles": "Join roles",
+            "gainRolesLevels": "Level roles",
+            "birthday_role": "Birthday role",
+            "tagRole": "Tag role",
+            "gaming_roles": "Game roles",
+            "verification_role": "Verification role",
+            "muteRole": "Mute role",
+            "welcome": "Welcome",
+            "welcomeRole": "Join roles",
+            "logs": "Logs",
+            "tickets": "Tickets",
+            "xpConfig": "Levels",
+            "autoInfractions": "Automatic sanctions",
+            "banAppealUrl": "Appeal link",
+            "birthday": "Birthdays",
+            "suggestions": "Suggestions",
+            "gaming": "Game roles",
+            "verification": "Verification",
+            "channelOnly": "Restricted channels",
+            "reactionChannel": "Automatic reactions",
+            "rename": "Nicknames",
+            "radio": "Radio",
+            "musique": "Music",
+            "playlist": "Playlist",
+            "game": "Games",
+            "fun": "Fun",
+            "volumeLevel": "Volume",
+            "prefix": "Prefix",
+            "oldCommand": "Prefix commands",
+            "starMinCount": "Stars needed",
+            "counterRole": "Counting roles",
+            "counter": "Counting",
+            "boost": "Boost announcements"
+        },
+        "botError": {
+            "GUILD_UNAVAILABLE": "Bouns'Bot is not answering for this server.",
+            "BAD_REQUEST": "A value was not accepted.",
+            "CHANNEL_NOT_FOUND": "This channel no longer exists.",
+            "ROLE_NOT_FOUND": "This role no longer exists.",
+            "ROLE_ABOVE_YOU": "This role is above yours.",
+            "ROLE_TOO_HIGH": "This role is above the bot's.",
+            "ROLE_POWERFUL": "This role is too powerful to be handed out.",
+            "MEMBER_NOT_FOUND": "This person can't be found.",
+            "MEMBER_ABOVE_YOU": "This person ranks above you.",
+            "MEMBER_TOO_HIGH": "The bot can't act on this person.",
+            "REASON_NEEDED": "A reason is needed.",
+            "INFRACTION_NOT_FOUND": "This infraction no longer exists.",
+            "DISCORD_ERROR": "Discord refused the action.",
+            "TOO_MANY": "The maximum has been reached.",
+            "CANT_SEND": "The bot can't write in this channel.",
+            "NOT_FOUND": "This item no longer exists.",
+            "ALREADY_FINISHED": "This is already over.",
+            "NO_PARTICIPANT": "Nobody took part.",
+            "MESSAGE_NOT_FOUND": "The message was deleted.",
+            "DM_CLOSED": "Your direct messages are closed.",
+            "BOT_FORBIDDEN": "The bot is missing a permission.",
+            "FAILED": "That didn't work. Try again."
+        },
+        "moderationPage": {
+            "appealChannel": {
+                "title": "Appeal channel",
+                "description": "A sanctioned member can write to the team with a button. The link below takes priority."
+            },
+            "muteRole": {
+                "title": "Mute role",
+                "description": "Given by /mute. If empty, the bot creates one."
+            }
+        },
+        "verification": {
+            "hint": "Newcomers press a button to get the role that opens the server.",
+            "message": "Message",
+            "needAnswer": "Add at least one answer.",
+            "send": "Send",
+            "resend": "Send again",
+            "role": {
+                "title": "Role given",
+                "description": "Received once verified."
+            },
+            "minAge": {
+                "title": "Minimum account age",
+                "description": "In days. 0: no minimum."
+            },
+            "question": {
+                "title": "Question",
+                "description": "Optional: asked before giving the role."
+            },
+            "answers": {
+                "title": "Accepted answers",
+                "description": "Separated by commas, not case sensitive."
+            },
+            "title": {
+                "title": "Title",
+                "description": "Optional."
+            },
+            "text": {
+                "title": "Text",
+                "description": "Optional: a default text is provided."
+            },
+            "publish": {
+                "title": "Publish the message",
+                "description": "Posts the button in the chosen channel, using the saved settings."
+            }
+        },
+        "automod": {
+            "hint": "Discord blocks these messages before they are posted. Changes apply immediately.",
+            "alert": "Alert in",
+            "timeout": "Time out",
+            "others": "Other server rules:",
+            "rules": {
+                "INSULTS": {
+                    "title": "Insults",
+                    "description": "The most common insults."
+                },
+                "HATE": {
+                    "title": "Hate speech",
+                    "description": "Racist, homophobic and other hateful words."
+                },
+                "SEXUAL": {
+                    "title": "Sexual content",
+                    "description": "Adult words and links."
+                },
+                "SCAMS": {
+                    "title": "Scams",
+                    "description": "Fake Nitro gifts and trap links."
+                },
+                "INVITES": {
+                    "title": "Discord invites",
+                    "description": "Links to other servers."
+                },
+                "LINKS": {
+                    "title": "All links",
+                    "description": "No links allowed."
+                },
+                "PERSONAL": {
+                    "title": "Personal data",
+                    "description": "Phone numbers and email addresses."
+                },
+                "PRESET": {
+                    "title": "Discord lists",
+                    "description": "Word lists maintained by Discord."
+                },
+                "SPAM": {
+                    "title": "Spam",
+                    "description": "Messages Discord recognises as spam."
+                },
+                "MENTIONS": {
+                    "title": "Mass mentions",
+                    "description": "Too many mentions in one message."
+                }
+            }
+        },
+        "commands": {
+            "hint": "These commands are off by default. Turn on the ones you want.",
+            "context": "Right-click a message or a member, then Apps"
+        },
+        "voice": {
+            "hint": "A member joins the creation channel, the bot opens a voice channel for them and deletes it when empty. Changes apply immediately.",
+            "create": "Create a creation channel",
+            "hubs": {
+                "title": "Creation channels",
+                "description": "Joining them opens a voice channel."
+            },
+            "name": {
+                "title": "Channel name",
+                "description": "{pseudo} is replaced by the member's name."
+            },
+            "limit": {
+                "title": "User limit",
+                "description": "0: no limit."
+            },
+            "bitrate": {
+                "title": "Audio quality",
+                "description": "Limited by the server's boost level."
+            },
+            "panel": {
+                "title": "Settings panel",
+                "description": "A message in the channel to rename it, lock it or invite people."
+            }
+        },
+        "community": {
+            "anyGame": "Any game",
+            "game": "Game name (empty: any)",
+            "rewards": "Boosts and tag",
+            "birthdayChannel": {
+                "title": "Channel",
+                "description": "Where to wish birthdays. Members give their date with /birthday."
+            },
+            "birthdayRole": {
+                "title": "Role of the day",
+                "description": "Worn on the birthday."
+            },
+            "birthdayMessage": {
+                "title": "Message",
+                "description": "Empty: the bot's message."
+            },
+            "suggestionChannel": {
+                "title": "Channel",
+                "description": "Where to post members' ideas."
+            },
+            "suggestionThread": {
+                "title": "Discussion thread",
+                "description": "Opens a thread under each idea."
+            },
+            "gamingChannel": {
+                "title": "Panel channel",
+                "description": "Members agree there to get a role when they play. Applies immediately."
+            },
+            "gamingRoles": {
+                "title": "Roles",
+                "description": "One role per game, worn while playing."
+            },
+            "boostChannel": {
+                "title": "Boost announcements",
+                "description": "Thanks every boost in this channel. Applies immediately."
+            },
+            "tagRole": {
+                "title": "Tag role",
+                "description": "Given to those wearing the server tag. Applies immediately."
+            }
+        },
+        "journal": {
+            "hint": "What was changed from the website. Kept for 90 days.",
+            "empty": "Nothing yet.",
+            "actions": {
+                "config": "Changed settings",
+                "sanctionMember": "Sanctioned a member",
+                "changeXp": "Changed a member's XP",
+                "deleteInfraction": "Deleted an infraction",
+                "setAutomod": "Changed AutoMod",
+                "setCommand": "Changed an optional command",
+                "setHub": "Changed temporary voice",
+                "addStat": "Added a stat channel",
+                "removeStat": "Deleted a stat channel",
+                "setPanel": "Moved a panel",
+                "refreshVerification": "Updated verification",
+                "setTagRole": "Changed the tag role",
+                "actGiveaway": "Managed a giveaway",
+                "actPoll": "Managed a poll",
+                "decideSuggestion": "Answered a suggestion",
+                "unlock": "Reopened the server",
+                "backup": "Requested a backup"
+            }
+        },
+        "members": {
+            "search": "Member name or ID",
+            "results": "Results",
+            "top": "Most active",
+            "none": "Nobody found.",
+            "back": "All members",
+            "sanction": "Sanction",
+            "types": {
+                "warn": "Warn",
+                "timeout": "Time out",
+                "kick": "Kick",
+                "ban": "Ban"
+            },
+            "cantSanction": "You can't sanction this person, or the bot isn't allowed to.",
+            "reason": "Reason",
+            "duration": "Duration",
+            "clean": "Messages deleted",
+            "created": "Account created on",
+            "joined": "Joined on",
+            "left": "Not on the server",
+            "timeoutUntil": "Timed out until",
+            "notes": "Team notes: {{count}} (read them on Discord)",
+            "level": "Level {{level}}",
+            "messages": "{{count}} messages",
+            "amount": "XP amount",
+            "addXp": "Add",
+            "removeXp": "Remove",
+            "noInfraction": "No infractions."
+        },
+        "activities": {
+            "answer": "Answer (optional)",
+            "STUDY": "Under review",
+            "ACCEPTED": "Accept",
+            "DONE": "Done",
+            "REFUSED": "Refuse",
+            "noSuggestion": "No pending suggestions.",
+            "noGiveaway": "No giveaways. Create one with /giveaway.",
+            "noPoll": "No polls. Create one with /poll.",
+            "end": "End",
+            "reroll": "Reroll",
+            "close": "Close",
+            "reopen": "Reopen",
+            "participants": "Participants: {{count}}",
+            "voters": "Voters: {{count}}"
         }
     },
     "status": {
@@ -575,11 +1023,22 @@
         "time": "Time",
         "status": "Status",
         "moderator": "Moderator",
-        "totals": "Totals",
-        "actives": "actives",
+        "totals": "Total",
+        "actives": "Active",
         "ban": "Ban",
         "mute": "Mute",
-        "warn": "Warn"
+        "warn": "Warn",
+        "states": {
+            "ACTIVE": "Active",
+            "EXPIRED": "Expired",
+            "REVOKED": "Revoked"
+        },
+        "userId": "Member ID",
+        "remove": "Delete",
+        "confirm": "Yes, delete",
+        "more": "Show more",
+        "less": "Show less",
+        "noResult": "No infractions match these filters."
     },
     "docs": {
         "title": "Documentation",
