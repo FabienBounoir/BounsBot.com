@@ -218,16 +218,8 @@
             "channels": "Salons",
             "recurrents": "Messages programmés",
             "security": "Sécurité",
-            "community": "Communauté"
-        },
-        "info": {
-            "text1": "Salut toi, utilisateur de Bouns'bot !",
-            "text2": "Je suis ravi de vous annoncer que notre Dashboard a été entièrement réinventé pour vous offrir une expérience de gestion de serveur encore plus facile et plus amusante !",
-            "text3": "Plus besoin de vous tracasser pour la gestion de votre serveur, notre Dashboard est conçu pour être aussi simple que possible, afin que vous puissiez gérer votre serveur sans aucun souci.",
-            "text4": "Nous avons travaillé dur pour que cette version soit la meilleure, et nous sommes heureux de vous la présenter, sans bêta !",
-            "text5": "Alors, qu'attendez-vous ? Profitez de la meilleure expérience de gestion de serveur jamais vue !",
-            "text6": "Et si vous avez des commentaires ou des suggestions, n'hésitez pas à nous en faire part sur notre serveur Discord. Nous sommes toujours à l'écoute de nos utilisateurs et sommes impatients de vous entendre !",
-            "text7": "À bientôt sur Bouns'bot !"
+            "community": "Communauté",
+            "account": "Mon compte"
         },
         "global": {
             "category": {
@@ -582,7 +574,7 @@
         },
         "pages": {
             "dashboard": "Tableau de bord",
-            "description": "Informations",
+            "description": "Mon profil",
             "welcome": "Bienvenue",
             "rename": "Pseudos",
             "levels": "Niveaux",
@@ -600,7 +592,11 @@
             "commands": "Commandes en option",
             "automod": "AutoMod",
             "community": "Vie du serveur",
-            "activities": "Concours et sondages"
+            "activities": "Concours et sondages",
+            "card": "Carte de niveau",
+            "reminders": "Rappels",
+            "birthday": "Anniversaire",
+            "privacy": "Mes données"
         },
         "done": "C'est fait !",
         "add": "Ajouter",
@@ -726,7 +722,12 @@
             "MESSAGE_NOT_FOUND": "Le message a été supprimé.",
             "DM_CLOSED": "Tes messages privés sont fermés.",
             "BOT_FORBIDDEN": "Il manque une permission au bot.",
-            "FAILED": "Ça n'a pas marché. Réessaie."
+            "FAILED": "Ça n'a pas marché. Réessaie.",
+            "DATA_OFF": "Tu as désactivé la collecte de tes données. Réactive-la dans « Mes données ».",
+            "BAD_IMAGE": "Cette image ne peut pas être lue.",
+            "TOO_SOON": "Choisis une heure à venir.",
+            "TOO_FAST": "Attends quelques secondes avant de recommencer.",
+            "EXPORT_TOO_BIG": "Le fichier est trop gros pour le site. Utilise /data get sur Discord."
         },
         "moderationPage": {
             "appealChannel": {
@@ -957,6 +958,46 @@
             "reopen": "Rouvrir",
             "participants": "Participants : {{count}}",
             "voters": "Votants : {{count}}"
+        },
+        "accountCard": {
+            "banner": {
+                "title": "Image de fond",
+                "description": "PNG, JPG ou WebP, recadrée au centre. Appliquée tout de suite."
+            },
+            "colors": {
+                "title": "Couleurs",
+                "description": "Jusqu'à 3 couleurs, pour un dégradé."
+            },
+            "opacity": {
+                "title": "Voile sombre",
+                "description": "Rend le texte plus lisible sur l'image."
+            },
+            "always": {
+                "title": "Garder ma carte partout",
+                "description": "Même sur les serveurs qui ont leur propre carte."
+            }
+        },
+        "accountPrivacy": {
+            "collection": {
+                "title": "Collecte de mes données",
+                "description": "XP, scores, succès et statut. Sans elle, tu ne gagnes plus de niveaux."
+            },
+            "export": {
+                "title": "Télécharger mes données",
+                "description": "Tout ce que le bot sait de toi, dans un fichier."
+            },
+            "erase": {
+                "title": "Effacer mes données",
+                "description": "Niveaux, scores, succès, playlists, rappels et anniversaire. Définitif."
+            },
+            "twitch": {
+                "title": "Compte Twitch",
+                "description": "Se relie avec /twitch sur Discord."
+            },
+            "gaming": {
+                "title": "Panneaux « Qui joue »",
+                "description": "Les serveurs où ton jeu en cours s'affiche."
+            }
         }
     },
     "status": {
@@ -1047,5 +1088,67 @@
         "all": "Voir toute la documentation",
         "lost": "Ou cherche ton chemin dans la documentation",
         "status_help": "Tout est en ligne mais une commande ne marche pas ? Voir l'aide"
+    },
+    "account": {
+        "menu": {
+            "open": "Ouvrir le menu"
+        },
+        "profile": {
+            "since": "avec Bouns'Bot depuis {{date}}",
+            "dataOff": "La collecte de tes données est désactivée : tu ne gagnes plus de niveaux.",
+            "xp": "XP au total",
+            "messages": "Messages",
+            "commands": "Commandes",
+            "servers": "Mes serveurs",
+            "manage": "Configurer",
+            "invite": "Ajouter le bot",
+            "levels": "Mes niveaux",
+            "games": "Mes scores",
+            "points": "{{count}} pts",
+            "achievements": "Succès",
+            "unlocked": "Débloqué",
+            "locked": "À débloquer"
+        },
+        "card": {
+            "unavailable": "Ta carte n'est pas disponible. La collecte de tes données est peut-être désactivée.",
+            "preview": "Aperçu de ta carte de niveau",
+            "choose": "Choisir une image",
+            "reset": "Retirer l'image",
+            "addColor": "Ajouter une couleur",
+            "removeColor": "Retirer une couleur",
+            "noPreview": "L'aperçu ne peut pas être dessiné pour le moment.",
+            "drawing": "Dessin de ta carte…"
+        },
+        "reminders": {
+            "hint": "Le bot t'envoie le rappel en message privé : garde tes messages privés ouverts.",
+            "new": "Nouveau rappel",
+            "message": "De quoi te rappeler ?",
+            "when": "Date et heure",
+            "list": "Mes rappels",
+            "empty": "Aucun rappel prévu."
+        },
+        "birthday": {
+            "hint": "Le bot le souhaite sur les serveurs que tu choisis. L'année n'est jamais demandée.",
+            "date": "Ma date",
+            "day": "Jour",
+            "month": "Mois",
+            "servers": "Où le fêter",
+            "noServer": "Aucun de tes serveurs ne fête les anniversaires pour le moment.",
+            "remove": "Supprimer ma date"
+        },
+        "privacy": {
+            "download": "Télécharger",
+            "eraseButton": "Effacer",
+            "stop": "Arrêter la collecte ? Tu ne gagneras plus d'XP, et ton statut ne sera plus lu.",
+            "stopYes": "Arrêter",
+            "erase": "Tout effacer ? C'est définitif : rien ne pourra être récupéré.",
+            "eraseYes": "Tout effacer",
+            "links": "Liens",
+            "unlink": "Délier",
+            "leave": "Me retirer",
+            "voices": "Mes réglages de vocaux temporaires",
+            "forget": "Oublier",
+            "policy": "Lire la politique de confidentialité"
+        }
     }
 }

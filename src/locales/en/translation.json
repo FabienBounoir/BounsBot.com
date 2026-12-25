@@ -218,16 +218,8 @@
             "channels": "Channels",
             "recurrents": "Scheduled messages",
             "security": "Security",
-            "community": "Community"
-        },
-        "info": {
-            "text1": "Hello, Bouns'bot user!",
-            "text2": "I'm excited to announce that our Dashboard has been completely reinvented to provide you with an even easier and more enjoyable server management experience!",
-            "text3": "No need to worry about managing your server anymore. Our Dashboard is designed to be as straightforward as possible, allowing you to manage your server effortlessly.",
-            "text4": "We've worked hard to make this version the best, and we're thrilled to present it to you without any beta!",
-            "text5": "So, what are you waiting for? Enjoy the best server management experience ever!",
-            "text6": "And if you have any feedback or suggestions, feel free to share them with us on our Discord server. We always listen to our users and look forward to hearing from you!",
-            "text7": "See you soon on Bouns'bot!"
+            "community": "Community",
+            "account": "My account"
         },
         "global": {
             "category": {
@@ -582,7 +574,7 @@
         },
         "pages": {
             "dashboard": "Dashboard",
-            "description": "Information",
+            "description": "My profile",
             "welcome": "Welcome",
             "rename": "Nicknames",
             "levels": "Levels",
@@ -600,7 +592,11 @@
             "commands": "Optional commands",
             "automod": "AutoMod",
             "community": "Server life",
-            "activities": "Giveaways and polls"
+            "activities": "Giveaways and polls",
+            "card": "Level card",
+            "reminders": "Reminders",
+            "birthday": "Birthday",
+            "privacy": "My data"
         },
         "done": "Done!",
         "add": "Add",
@@ -726,7 +722,12 @@
             "MESSAGE_NOT_FOUND": "The message was deleted.",
             "DM_CLOSED": "Your direct messages are closed.",
             "BOT_FORBIDDEN": "The bot is missing a permission.",
-            "FAILED": "That didn't work. Try again."
+            "FAILED": "That didn't work. Try again.",
+            "DATA_OFF": "You turned off data collection. Turn it back on in “My data”.",
+            "BAD_IMAGE": "This image can't be read.",
+            "TOO_SOON": "Pick a time in the future.",
+            "TOO_FAST": "Wait a few seconds before trying again.",
+            "EXPORT_TOO_BIG": "The file is too big for the website. Use /data get on Discord."
         },
         "moderationPage": {
             "appealChannel": {
@@ -957,6 +958,46 @@
             "reopen": "Reopen",
             "participants": "Participants: {{count}}",
             "voters": "Voters: {{count}}"
+        },
+        "accountCard": {
+            "banner": {
+                "title": "Background image",
+                "description": "PNG, JPG or WebP, cropped to the centre. Applied immediately."
+            },
+            "colors": {
+                "title": "Colours",
+                "description": "Up to 3 colours, for a gradient."
+            },
+            "opacity": {
+                "title": "Dark overlay",
+                "description": "Makes the text easier to read over the image."
+            },
+            "always": {
+                "title": "Keep my card everywhere",
+                "description": "Even on servers that have their own card."
+            }
+        },
+        "accountPrivacy": {
+            "collection": {
+                "title": "Collection of my data",
+                "description": "XP, scores, achievements and status. Without it you no longer gain levels."
+            },
+            "export": {
+                "title": "Download my data",
+                "description": "Everything the bot knows about you, in one file."
+            },
+            "erase": {
+                "title": "Erase my data",
+                "description": "Levels, scores, achievements, playlists, reminders and birthday. Permanent."
+            },
+            "twitch": {
+                "title": "Twitch account",
+                "description": "Linked with /twitch on Discord."
+            },
+            "gaming": {
+                "title": "“Who's playing” panels",
+                "description": "The servers where your current game is shown."
+            }
         }
     },
     "status": {
@@ -1047,5 +1088,67 @@
         "all": "See all the documentation (in French)",
         "lost": "Or find your way in the documentation (in French)",
         "status_help": "Everything is online but a command does not work? See the help page (in French)"
+    },
+    "account": {
+        "menu": {
+            "open": "Open menu"
+        },
+        "profile": {
+            "since": "with Bouns'Bot since {{date}}",
+            "dataOff": "Data collection is off: you no longer gain levels.",
+            "xp": "Total XP",
+            "messages": "Messages",
+            "commands": "Commands",
+            "servers": "My servers",
+            "manage": "Configure",
+            "invite": "Add the bot",
+            "levels": "My levels",
+            "games": "My scores",
+            "points": "{{count}} pts",
+            "achievements": "Achievements",
+            "unlocked": "Unlocked",
+            "locked": "Locked"
+        },
+        "card": {
+            "unavailable": "Your card is unavailable. Data collection may be turned off.",
+            "preview": "Preview of your level card",
+            "choose": "Choose an image",
+            "reset": "Remove the image",
+            "addColor": "Add a colour",
+            "removeColor": "Remove a colour",
+            "noPreview": "The preview can't be drawn right now.",
+            "drawing": "Drawing your card…"
+        },
+        "reminders": {
+            "hint": "The bot sends the reminder by direct message: keep your direct messages open.",
+            "new": "New reminder",
+            "message": "What should we remind you of?",
+            "when": "Date and time",
+            "list": "My reminders",
+            "empty": "No reminders planned."
+        },
+        "birthday": {
+            "hint": "The bot wishes it on the servers you choose. The year is never asked.",
+            "date": "My date",
+            "day": "Day",
+            "month": "Month",
+            "servers": "Where to celebrate",
+            "noServer": "None of your servers celebrates birthdays yet.",
+            "remove": "Delete my date"
+        },
+        "privacy": {
+            "download": "Download",
+            "eraseButton": "Erase",
+            "stop": "Stop the collection? You will no longer gain XP, and your status will no longer be read.",
+            "stopYes": "Stop",
+            "erase": "Erase everything? This is permanent: nothing can be recovered.",
+            "eraseYes": "Erase everything",
+            "links": "Links",
+            "unlink": "Unlink",
+            "leave": "Remove me",
+            "voices": "My temporary voice settings",
+            "forget": "Forget",
+            "policy": "Read the privacy policy"
+        }
     }
 }

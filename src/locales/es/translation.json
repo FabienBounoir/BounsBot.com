@@ -218,15 +218,6 @@
             "channels": "Canales",
             "recurrents": "Mensajes programados"
         },
-        "info": {
-            "text1": "¡Hola, usuario de Bouns'bot!",
-            "text2": "¡Me complace anunciar que nuestro Panel ha sido completamente reinventado para brindarte una experiencia de gestión de servidor aún más fácil y placentera!",
-            "text3": "No tienes que preocuparte por gestionar tu servidor. Nuestro Panel está diseñado para ser lo más sencillo posible, permitiéndote gestionar tu servidor sin esfuerzo.",
-            "text4": "Hemos trabajado duro para hacer de esta versión la mejor, ¡y estamos emocionados de presentártela sin ninguna beta!",
-            "text5": "Entonces, ¿a qué esperas? ¡Disfruta de la mejor experiencia de gestión de servidor de todos los tiempos!",
-            "text6": "Y si tienes algún comentario o sugerencia, no dudes en compartirlo con nosotros en nuestro servidor de Discord. Siempre escuchamos a nuestros usuarios y esperamos saber de ti!",
-            "text7": "¡Nos vemos pronto en Bouns'bot!"
-        },
         "global": {
             "category": {
                 "textual": "Textual",
@@ -565,7 +556,6 @@
         },
         "pages": {
             "dashboard": "Panel",
-            "description": "Información",
             "welcome": "Bienvenida",
             "rename": "Apodo",
             "levels": "Niveles",
