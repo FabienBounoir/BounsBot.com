@@ -232,13 +232,6 @@
                 "giveRole": "Dar un rol a los nuevos miembros",
                 "renameOnJoin": "Cambiar el nombre de los miembros cuando se unan al servidor"
             },
-            "variable": {
-                "guildName": "Nombre del servidor",
-                "userId": "ID de usuario",
-                "userMention": "Mención de usuario",
-                "memberCount": "Recuento de miembros",
-                "bot": "Mención de bot"
-            },
             "guild": {
                 "channel": "Canal de mensajes de bienvenida",
                 "message": "Mensaje de bienvenida",

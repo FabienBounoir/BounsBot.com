@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { useBot } from "./bot";
 import { Picker, Setting, TEXT, usableRoles } from "./settings";
+import { VariableField } from "./variables";
 
 export const Verification = ({ guildId, configuration, setConfiguration, applySaved, dirty, channels, roles, loading }) => {
     const { t } = useTranslation();
@@ -16,7 +17,7 @@ export const Verification = ({ guildId, configuration, setConfiguration, applySa
     const channel = target ?? settings.channel
     const publish = async (id) => await run("setPanel", { panel: "verification", channel: id })
         && applySaved(config => ({ verification: { ...config.verification, ...(id && { channel: id }), message: id ? "sent" : null } }))
-    const text = (key, props) => <Form.Control aria-label={t(`dashboard.verification.${key}.title`)} value={settings[key] ?? ""} onChange={(event) => change({ [key]: event.target.value || null })} {...props} />
+    const text = (key, { as: Field = Form.Control, ...props }) => <Field aria-label={t(`dashboard.verification.${key}.title`)} value={settings[key] ?? ""} onChange={(event) => change({ [key]: event.target.value || null })} {...props} />
 
     return (<>
         <p className="hint">{t("dashboard.verification.hint")}</p>
@@ -34,8 +35,8 @@ export const Verification = ({ guildId, configuration, setConfiguration, applySa
         </div></div>
 
         <div className="block"><h3>{t("dashboard.verification.message")}</h3><div className="modules">
-            <Setting emoji="🔤" name="verification.title">{text("title", { maxLength: 200 })}</Setting>
-            <Setting emoji="💬" name="verification.text">{text("text", { as: "textarea", rows: 4, maxLength: 2000 })}</Setting>
+            <Setting emoji="🔤" name="verification.title">{text("title", { as: VariableField, variables: "verification", maxLength: 200 })}</Setting>
+            <Setting emoji="💬" name="verification.text">{<VariableField variables="verification" as="textarea" rows={4} maxLength={2000} aria-label={t("dashboard.verification.text.title")} value={settings.text ?? ""} onChange={(event) => change({ text: event.target.value || null })} />}</Setting>
             <Setting emoji={settings.message ? "🟢" : "⚫"} name="verification.publish">
                 <div className="addLine">
                     <Picker label={t("dashboard.channel")} placeholder={t("dashboard.channel")} items={texts} value={channel} onChange={setTarget} />

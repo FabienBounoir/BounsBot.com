@@ -2048,3 +2048,111 @@ button.listRow:hover {
         overflow-wrap: anywhere;
     }
 }
+
+/* champ à variables : la liste s'ouvre sous le champ, les étiquettes restent visibles */
+.variableField {
+    width: 100%;
+    max-width: 640px;
+    text-align: left;
+}
+
+.variableInput {
+    position: relative;
+}
+
+.variableList {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background-color: var(--dc-raised);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.variableList li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    color: var(--dc-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.variableList li[aria-selected="true"] {
+    background-color: var(--dc-active);
+}
+
+.variableList em {
+    margin-left: auto;
+    color: var(--dc-muted);
+    font-style: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.variableList code,
+.variableChips button {
+    color: white;
+    font-family: monospace;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.variableChips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.dashboard .variableList span,
+.dashboard .variableChips span,
+.dashboard .variablePreview span {
+    color: var(--dc-muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.dashboard .variableList span {
+    color: var(--dc-text);
+}
+
+.variableChips button {
+    padding: 3px 8px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.4);
+}
+
+.variableChips button:not(:disabled):hover {
+    background-color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.7);
+}
+
+.variableChips button:disabled {
+    opacity: 0.5;
+}
+
+.variablePreview {
+    margin: 8px 0 0;
+    color: var(--dc-text);
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.addLine > .variableField {
+    flex-basis: 100%;
+    max-width: none;
+}

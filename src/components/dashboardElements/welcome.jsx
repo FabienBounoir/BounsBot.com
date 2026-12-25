@@ -5,6 +5,7 @@ import Avatar from "../../components/avatar/avatar";
 
 import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { useTranslation } from "react-i18next";
+import { VariableField } from "./variables";
 
 
 export const Welcome = ({ guildId, configuration, setConfiguration, channels, rolesGuild, loading, iconLink, name, user }) => {
@@ -746,7 +747,7 @@ export const Welcome = ({ guildId, configuration, setConfiguration, channels, ro
                                                 : <span className="iconEmbed color"></span>}
                                             {name}
                                         </div>
-                                        <textarea id="messageWelcome" disabled={!configuration?.welcome?.DM?.active} style={{ Background: "#313442", maxHeight: '300px', minHeight: "100px", resize: configuration?.welcome?.DM?.active ? "vertical" : "none" }} className="embedDescripton" rows="6" placeholder="Message to send" value={configuration?.welcome?.DM.embeds[embedNumber]?.description} onChange={event => { updateEmbedDm(embedNumber, { description: event.target.value }) }} />
+                                        <VariableField variables="welcome" as="textarea" bsPrefix="embedDescripton" maxLength={4096} id="messageWelcome" disabled={!configuration?.welcome?.DM?.active} style={{ Background: "#313442", maxHeight: '300px', minHeight: "100px", resize: configuration?.welcome?.DM?.active ? "vertical" : "none" }} rows="6" placeholder={t("dashboard.welcome.guild.messageplaceholder")} value={configuration?.welcome?.DM.embeds[embedNumber]?.description} onChange={event => { updateEmbedDm(embedNumber, { description: event.target.value }) }} />
                                     </div>
                                     <div>
                                         {iconLink ?
@@ -754,15 +755,6 @@ export const Welcome = ({ guildId, configuration, setConfiguration, channels, ro
                                             : <span className="thumbnailEmbed color"></span>}
                                     </div>
                                 </div>
-                            </div>
-                            <div className="info">
-                                <ul>
-                                    <li><span className="tag">{`{server}`}</span>{t("dashboard.welcome.variable.guildName")}</li>
-                                    <li><span className="tag">{`{id}`}</span>{t("dashboard.welcome.variable.userId")}</li>
-                                    <li><span className="tag">{`{user}`}</span>{t("dashboard.welcome.variable.userMention")}</li>
-                                    <li><span className="tag">{`{membercount}`}</span>{t("dashboard.welcome.variable.memberCount")}</li>
-                                    <li><span className="tag">{`{bot}`}</span>{t("dashboard.welcome.variable.bot")}</li>
-                                </ul>
                             </div>
                         </div></>}
                 </div>
@@ -787,13 +779,14 @@ export const Welcome = ({ guildId, configuration, setConfiguration, channels, ro
 
                         <p className="categorie_config" >{t("dashboard.welcome.guild.message")}</p>
 
-                        <Form.Control
-                            style={{ "max-width": "530px" }}
+                        <VariableField
+                            variables="welcome"
                             as="textarea"
+                            maxLength={1900}
                             rows={3}
                             placeholder={t("dashboard.welcome.guild.messageplaceholder")}
                             disabled={!configuration?.welcome?.guild?.active}
-                            value={configuration?.welcome?.guild?.content}
+                            value={configuration?.welcome?.guild?.content ?? ""}
                             onChange={(event) => { updateContent(event) }}
                         />
 
@@ -854,8 +847,9 @@ export const Welcome = ({ guildId, configuration, setConfiguration, channels, ro
                     </div>
 
                     {(configuration?.welcome?.guild?.defaultPseudo || configuration?.welcome?.guild?.defaultPseudo == "") && <div className="separator"></div>}
-                    {(configuration?.welcome?.guild?.defaultPseudo || configuration?.welcome?.guild?.defaultPseudo == "") && <Form.Control
-                        style={{ "max-width": "530px" }}
+                    {(configuration?.welcome?.guild?.defaultPseudo || configuration?.welcome?.guild?.defaultPseudo == "") && <VariableField
+                        variables="nickname"
+                        maxLength={32}
                         placeholder={t("dashboard.welcome.guild.enterNickname")}
                         value={configuration?.welcome?.guild?.defaultPseudo || ""}
                         onChange={(event) => { updateDefaultPseudo(event.target.value) }}

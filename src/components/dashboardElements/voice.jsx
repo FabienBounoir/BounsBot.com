@@ -26,7 +26,7 @@ export const Voice = ({ guildId, channels, reloadGuild }) => {
                 <MultiPicker label={t("dashboard.voice.hubs.title")} items={channels.filter(({ type }) => [2, 13].includes(type))} values={data.hubs} onChange={(hubs) => change({ hubs })} />
                 <button type="button" className="saveButton" disabled={busy} onClick={async () => await change({ create: true }) && reloadGuild()}>{t("dashboard.voice.create")}</button>
             </Setting>
-            <Setting emoji="✏️" name="voice.name"><LazyText label={t("dashboard.voice.name.title")} maxLength={100} value={data.name} disabled={busy} onSave={(name) => name && change({ name })} /></Setting>
+            <Setting emoji="✏️" name="voice.name"><LazyText variables="voice" label={t("dashboard.voice.name.title")} maxLength={100} value={data.name} disabled={busy} onSave={(name) => name && change({ name })} /></Setting>
             <Setting emoji="👥" name="voice.limit" control={<LazyText className="short" type="number" min="0" max="99" label={t("dashboard.voice.limit.title")} value={data.limit} disabled={busy} onSave={(limit) => change({ limit: Math.min(99, Math.max(0, Math.trunc(limit) || 0)) })} />} />
             <Setting emoji="🎚️" name="voice.bitrate" control={<Form.Select aria-label={t("dashboard.voice.bitrate.title")} disabled={busy} value={data.bitrate} onChange={(event) => change({ bitrate: Number(event.target.value) })}>
                 {[...new Set([...RATES.filter(rate => rate <= data.maxBitrate), data.bitrate])].sort((a, b) => a - b).map(rate => <option key={rate} value={rate}>{rate} kb/s</option>)}
