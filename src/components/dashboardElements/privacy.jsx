@@ -33,15 +33,15 @@ export const Privacy = () => {
     return (<>
         <div className="block"><div className="modules">
             <Setting emoji="📊" name="accountPrivacy.collection" control={<Toggle label={t("dashboard.accountPrivacy.collection.title")} checked={data.collection} disabled={busy} onChange={(on) => on ? act("setPrivacy", { collection: true }) : setAsking("stop")} />} />
-            <Setting emoji="📦" name="accountPrivacy.export" control={<button type="button" className="cancelButton" disabled={busy} onClick={download}>{t("account.privacy.download")}</button>} />
-            <Setting emoji="🗑️" name="accountPrivacy.erase" control={<button type="button" className="saveButton dangerButton" disabled={busy} onClick={() => setAsking("erase")}>{t("account.privacy.eraseButton")}</button>} />
+            <Setting emoji="📦" name="accountPrivacy.export" control={<div className="rowActions"><button type="button" className="cancelButton" disabled={busy} onClick={download}>{t("account.privacy.download")}</button></div>} />
+            <Setting emoji="🗑️" name="accountPrivacy.erase" control={<div className="rowActions"><button type="button" className="saveButton dangerButton" disabled={busy} onClick={() => setAsking("erase")}>{t("account.privacy.eraseButton")}</button></div>} />
         </div></div>
         {asking === "stop" && confirm("stop", "setPrivacy", { collection: false })}
         {asking === "erase" && confirm("erase", "eraseData")}
 
         <div className="block"><h3>{t("account.privacy.links")}</h3><div className="modules">
             <Setting emoji="📺" name="accountPrivacy.twitch" control={data.twitch ? <div className="rowActions"><b>{data.twitch}</b><button type="button" className="cancelButton" disabled={busy} onClick={() => act("unlinkTwitch")}>{t("account.privacy.unlink")}</button></div> : <span>{t("dashboard.none")}</span>} />
-            <Setting emoji="🎮" name="accountPrivacy.gaming" control={data.gaming.length ? <button type="button" className="cancelButton" disabled={busy} onClick={() => act("leaveGaming")}>{t("account.privacy.leave")}</button> : <span>{t("dashboard.none")}</span>}>
+            <Setting emoji="🎮" name="accountPrivacy.gaming" control={data.gaming.length ? <div className="rowActions"><button type="button" className="cancelButton" disabled={busy} onClick={() => act("leaveGaming")}>{t("account.privacy.leave")}</button></div> : <span>{t("dashboard.none")}</span>}>
                 {data.gaming.length > 0 && <p className="hint">{data.gaming.join(", ")}</p>}
             </Setting>
         </div></div>

@@ -179,7 +179,7 @@ export const App = () => {
           <Route path="/demo" element={
             <>
               <Navigation />
-              <SEO title="Bouns'Botㆍdemo" description="Cool demo of Bouns'bot, You can even chat with your friends directly here!" name="Bouns'Bot" />
+              <SEO title="Bouns'Botㆍdemo" description="Try Bouns'Bot in your browser: games, giveaways, tickets, radio, and a live text and voice chat." name="Bouns'Bot" />
               <Demo />
             </>
           } />
