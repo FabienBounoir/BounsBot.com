@@ -3,6 +3,7 @@ import { Form } from 'react-bootstrap/'
 import { useTranslation } from "react-i18next";
 import { useBot } from "./bot";
 import { Picker, Row, Setting, usableRoles } from "./settings";
+import { VariableField } from "./variables";
 
 const STATS = { MEMBERS: "👥", ONLINE: "🟢", VOICE: "🔊", BOOSTS: "🚀", ROLE: "🏷️", GOAL: "🎯" }
 const MAX_STATS = 8, MAX_REACTIONS = 5
@@ -65,7 +66,7 @@ export const StatChannels = ({ guildId, stats = [], channels, roles, applySaved 
                         {Object.entries(STATS).map(([type, emoji]) => <option key={type} value={type}>{emoji} {t(`dashboard.channels.stats.${type}`)}</option>)}
                     </Form.Select>
                     {draft.type === "ROLE" && <Picker label={t("dashboard.role")} placeholder={t("dashboard.role")} items={usableRoles(roles, guildId)} value={draft.role} onChange={(role) => setDraft({ ...draft, role })} />}
-                    <Form.Control maxLength={80} aria-label={t("dashboard.channels.statName")} placeholder={t("dashboard.channels.statName")} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
+                    <VariableField variables="stat" maxLength={80} aria-label={t("dashboard.channels.statName")} placeholder={t("dashboard.channels.statName")} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
                     <Picker label={t("dashboard.channels.statCategory")} placeholder={t("dashboard.channels.statCategory")} items={channels.filter(({ type }) => type === 4)} value={draft.parent} onChange={(parent) => setDraft({ ...draft, parent })} />
                     <button type="button" className="saveButton" disabled={busy || (draft.type === "ROLE" && !draft.role) || (!!draft.name.trim() && !draft.name.includes("{nb}"))} onClick={add}>{t("dashboard.add")}</button>
                 </div></div>}

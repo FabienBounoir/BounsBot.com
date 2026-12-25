@@ -1,5 +1,6 @@
 import { Form } from 'react-bootstrap/'
 import { useTranslation } from "react-i18next";
+import { VariableField } from "./variables";
 
 export const TEXT = [0, 5]
 export const CATEGORY = [4]
@@ -49,10 +50,11 @@ export const MultiPicker = ({ items, values = [], onChange, label }) => (
 )
 
 /** Champ de texte court : enregistré en quittant le champ ou avec Entrée, pour les réglages faits tout de suite par le bot */
-export const LazyText = ({ value, onSave, label, ...props }) => (
-    <Form.Control key={value} aria-label={label} defaultValue={value} {...props} onKeyDown={(event) => event.key === "Enter" && event.target.blur()}
+export const LazyText = ({ value, onSave, label, ...props }) => {
+    const Field = props.variables ? VariableField : Form.Control
+    return <Field key={value} aria-label={label} defaultValue={value} {...props} onKeyDown={(event) => event.key === "Enter" && event.target.blur()}
         onBlur={(event) => event.target.value.trim() !== String(value) && onSave(event.target.value.trim())} />
-)
+}
 
 /** Une ligne de liste : ce que c'est à gauche, les boutons à droite */
 export const Row = ({ emoji, title, children, actions }) => (

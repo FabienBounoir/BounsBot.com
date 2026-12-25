@@ -6,6 +6,7 @@ import { Form } from 'react-bootstrap/'
 import { useTranslation } from "react-i18next";
 
 import { Picker, Setting, TEXT, Toggle } from "./settings";
+import { VariableField } from "./variables";
 export const LevelsConfig = ({ guildId, configuration, setConfiguration, channels, roles, loading }) => {
     const { t } = useTranslation();
     const [newElement, setNewElement] = useState({ level: "", role: { id: "" } })
@@ -232,7 +233,7 @@ export const LevelsConfig = ({ guildId, configuration, setConfiguration, channel
                             </Form.Select>}>
                             {(configuration.xpMessageType ?? "none") !== "none" && <>
                                 {configuration.xpMessageType === "CUSTOM_CHANNEL" && <Picker label={t("dashboard.channel")} items={channels.filter(({ type }) => TEXT.includes(type))} value={configuration.xpMessageChannel} onChange={(id) => setConfiguration({ ...configuration, xpMessageChannel: id ?? "0" })} />}
-                                <Form.Control as="textarea" rows={2} maxLength={1800} aria-label={t("dashboard.levels.levelUp.title")} placeholder={t("dashboard.levels.levelUp.placeholder")} value={configuration.xpMessage ?? ""} onChange={(event) => setConfiguration({ ...configuration, xpMessage: event.target.value || null })} />
+                                <VariableField variables="level" as="textarea" rows={2} maxLength={1800} aria-label={t("dashboard.levels.levelUp.title")} placeholder={t("dashboard.levels.levelUp.placeholder")} value={configuration.xpMessage ?? ""} onChange={(event) => setConfiguration({ ...configuration, xpMessage: event.target.value || null })} />
                             </>}
                         </Setting>
                     </div></div>

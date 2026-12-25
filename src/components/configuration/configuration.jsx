@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import ErrorBoundary from "../ErrorBoundary";
 import LoadingComponent from "../loading/LoadingComponent";
 import { clearSession } from "../../utils/API/request";
+import { VariableExamples } from "../dashboardElements/variables";
 
 const page = (load, name) => lazy(() => load().then(module => ({ default: module[name] })))
 
@@ -266,11 +267,11 @@ export const Configuration = (props) => {
         const Page = pages[current].component
 
         return (
-            <Suspense fallback={<LoadingComponent />}>
+            <Suspense fallback={<LoadingComponent />}><VariableExamples.Provider value={{ user: props.user?.global_name || props.user?.username, server: guild?.name, membercount: guildInfo?.memberCount }}>
                 <Page guildId={id} configuration={configGuildUpdateSelected} setConfiguration={setConfigGuildUpdateSelected} updateConfiguration={setConfigGuildUpdateSelected} applySaved={applySaved} reloadGuild={reloadGuild}
                     dirty={props.changeNotSave} channels={channels} roles={roles} rolesGuild={roles} loading={loading} offline={offline}
                     user={props.user} guilds={props.guilds} name={guild?.name} iconLink={guild?.icon ? `https://cdn.discordapp.com/icons/${guild?.id}/${guild?.icon}.gif?size=256` : null} />
-            </Suspense>
+            </VariableExamples.Provider></Suspense>
         )
     }
 

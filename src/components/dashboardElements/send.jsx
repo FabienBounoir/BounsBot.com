@@ -5,6 +5,7 @@ import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { Form } from 'react-bootstrap/'
 import * as guildsAPI from "../../utils/API/guildsAPI";
 import { useTranslation } from "react-i18next";
+import { VariableField } from "./variables";
 
 export const Send = ({ guildId, channels, loading, offline }) => {
     const { t } = useTranslation();
@@ -112,7 +113,7 @@ export const Send = ({ guildId, channels, loading, offline }) => {
                                 </div>
                             </div>
                             <div className={"SendMessageInput" + (messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement || offline ? " disable" : "")}>
-                                <textarea ref={textareaRef} rows={1} disabled={messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement || offline} placeholder={t("dashboard.send.sendMsg")} value={messageConfig.content} onChange={(e) => { setMessageConfig({ ...messageConfig, content: e.target.value }); setMessage(e.target.value.trim()); resizeTextarea() }} />
+                                <VariableField variables="message" as="textarea" bsPrefix="sendMessageText" inputRef={textareaRef} rows={1} maxLength={2000} disabled={messageConfig.channelId === "" || messageConfig.channelId === "0" || loadingChargement || offline} placeholder={t("dashboard.send.sendMsg")} value={messageConfig.content} onChange={(e) => { setMessageConfig({ ...messageConfig, content: e.target.value }); setMessage(e.target.value.trim()); resizeTextarea() }} />
 
                                 <svg width="28px" height="28px" viewBox="0 0 28 28" version="1.1" onClick={() => sendmessage()}>
                                     <g id="🔍-Product-Icons" stroke="none" stroke-width="1" fill="none" fillRule="evenodd">

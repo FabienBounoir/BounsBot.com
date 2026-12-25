@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { useBot } from "./bot";
 import { Picker, Setting, TEXT, Toggle, usableRoles } from "./settings";
+import { VariableField } from "./variables";
 
 export const Community = ({ guildId, configuration, setConfiguration, applySaved, channels, roles, loading }) => {
     const { t } = useTranslation();
@@ -22,7 +23,7 @@ export const Community = ({ guildId, configuration, setConfiguration, applySaved
             <Setting emoji="📺" name="community.birthdayChannel" control={<Picker label={t("dashboard.community.birthdayChannel.title")} items={texts} value={birthday.channel} onChange={(channel) => change("birthday", { channel })} />} />
             <Setting emoji="🎭" name="community.birthdayRole" control={<Picker label={t("dashboard.community.birthdayRole.title")} items={given} value={birthday.role} onChange={(role) => change("birthday", { role })} />} />
             <Setting emoji="💬" name="community.birthdayMessage">
-                <Form.Control as="textarea" rows={2} maxLength={1000} aria-label={t("dashboard.community.birthdayMessage.title")} value={birthday.message ?? ""} onChange={(event) => change("birthday", { message: event.target.value || null })} />
+                <VariableField variables="birthday" as="textarea" rows={2} maxLength={1000} aria-label={t("dashboard.community.birthdayMessage.title")} value={birthday.message ?? ""} onChange={(event) => change("birthday", { message: event.target.value || null })} />
             </Setting>
         </div></div>
 
