@@ -78,6 +78,14 @@
     font-weight: bold;
 }
 
+.status-docs {
+    color: var(--color-principal);
+}
+
+.status-docs:hover {
+    text-decoration: underline !important;
+}
+
 .shardGrid {
     display: grid;
     max-width: 100%;

@@ -9,6 +9,7 @@ import { useStore } from "../../utils/store";
 import { useNavigate } from "react-router-dom";
 
 import { clearSession } from "../../utils/API/request";
+import { docsUrl } from "../../utils/docs";
 
 // la barre est recréée à chaque page : le profil n'est relu que toutes les 5 minutes
 let lastCheck = 0
@@ -47,7 +48,7 @@ export const Navigation = ({ props, sticky, background }) => {
     }
 
     const eventClick = () => {
-        if (window.innerWidth <= 900) {
+        if (window.innerWidth <= 991) {
             setOpen(false)
         }
     }
@@ -66,6 +67,7 @@ export const Navigation = ({ props, sticky, background }) => {
                         <Link className="link" to="/level" onClick={() => { eventClick() }}>{t("title.levels")}</Link>
                         <Link className="link" to="/status" onClick={() => { eventClick() }}>{t("title.status")}</Link>
                         <Link className="link" to="/demo" onClick={() => { eventClick() }}>{t("title.demo")}</Link>
+                        <a className="link" href={docsUrl()} target="_blank" rel="noopener noreferrer" onClick={() => { eventClick() }}>{t("docs.title")}</a>
                     </div>
                 </div>
 
@@ -106,6 +108,7 @@ export const Navigation = ({ props, sticky, background }) => {
                                 <Link className="link" to="/commands" onClick={() => { eventClick() }}>{t("title.commands")}</Link>
                                 <Link className="link" to="/level" onClick={() => { eventClick() }}>{t("title.levels")}</Link>
                                 <Link className="link" to="/status" onClick={() => { eventClick() }}>{t("title.status")}</Link>
+                                <a className="link" href={docsUrl()} target="_blank" rel="noopener noreferrer" onClick={() => { eventClick() }}>{t("docs.title")}</a>
 
                                 {(() => {
                                     let EtatConnexion = [];

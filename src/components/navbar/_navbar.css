@@ -275,7 +275,7 @@ a{
     display: none; 
 }
 
-@media screen and (max-width: 900px){
+@media screen and (max-width: 991px){
     .navbar-toggler{
         display: initial;
     }

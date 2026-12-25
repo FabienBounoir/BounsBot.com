@@ -4,6 +4,7 @@ import TypeIt from "typeit";
 import { useEffect } from "react";
 import { Trans, useTranslation } from 'react-i18next'
 import Navigation from "../navbar/navbar";
+import { docsUrl } from "../../utils/docs";
 
 export const HomePage = () => {
     const { t } = useTranslation();
@@ -87,6 +88,12 @@ export const HomePage = () => {
                     <span>
                         <a className="support_button" href={"https://discord.gg/KxedRVTutX"} >
                             <span>{t("homepage.support")}</span>
+                        </a>
+                    </span>
+
+                    <span>
+                        <a className="support_button" href={docsUrl()} target="_blank" rel="noopener noreferrer">
+                            <span>{t("docs.title")}</span>
                         </a>
                     </span>
                 </div>
