@@ -4,6 +4,7 @@ import { Tooltip } from 'react-tooltip'
 import * as shardsAPI from "../../utils/API/shardsAPI"
 import { Toaster, toast } from 'sonner'
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "../../utils/docs";
 
 
 /** La shard répond, elle est connectée à Discord (0 = prête) et à sa base de données */
@@ -136,6 +137,7 @@ export const Status = () => {
             </div>
 
             <p>{t("status.description")}</p>
+            <p><a className="status-docs" href={docsUrl("aide")} target="_blank" rel="noopener noreferrer">{t("docs.status_help")}</a></p>
 
 
             <div className="shardManager">

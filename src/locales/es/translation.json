@@ -584,5 +584,13 @@
         },
         "databaseDown": "Base de datos inaccesible",
         "musicDown": "La música no está disponible."
+    },
+    "docs": {
+        "title": "Documentación",
+        "read": "Leer la documentación",
+        "category": "Documentación: {{name}} (en francés)",
+        "all": "Ver toda la documentación (en francés)",
+        "lost": "O busca tu camino en la documentación (en francés)",
+        "status_help": "¿Todo está en línea pero un comando no funciona? Ver la ayuda (en francés)"
     }
 }

@@ -5,6 +5,22 @@ import CommandSqueleton from "../../components/command/commandSqueleton";
 import MenuSqueleton from "../../components/command/MenuSqueleton";
 import * as commandsAPI from "../../utils/API/commandsAPI"
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "../../utils/docs";
+
+// catégorie du bot -> page de la documentation ; les autres renvoient à l'accueil
+const CATEGORY_DOCS = {
+    Bot: "aide",
+    Moderation: "sanctions",
+    Game: "jeux",
+    Config: "setup",
+    "Channel Temporaire": "vocaux-temporaires",
+    Musique: "musique",
+    Radio: "radio",
+    ticket: "tickets",
+    twitch: "twitch",
+    Fun: "amusement",
+    context: "clic-droit",
+}
 
 export const Commandes = () => {
     const { t } = useTranslation();
@@ -342,6 +358,10 @@ export const Commandes = () => {
                         })()}
                     </ul>
                 </div>
+
+                <a className="commands-docs" href={docsUrl(CATEGORY_DOCS[selectedMenu])} target="_blank" rel="noopener noreferrer">
+                    {CATEGORY_DOCS[selectedMenu] ? t("docs.category", { name: menu.find(m => m.value === selectedMenu)?.name || selectedMenu }) : t("docs.all")}
+                </a>
 
                 <div className="commands-listing">
                     {(() => {

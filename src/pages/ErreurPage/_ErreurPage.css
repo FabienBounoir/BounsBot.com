@@ -64,6 +64,17 @@
     color: var(--color-principal);
 }
 
+.ErreurPage__docs {
+    display: block;
+    width: fit-content;
+    margin-top: 1.5em;
+    color: var(--color-principal);
+}
+
+.ErreurPage__docs:hover {
+    text-decoration: underline !important;
+}
+
 .ErreurPage__container__text p {
     padding: 1em 0 1em 0;
     font-size: 100%;

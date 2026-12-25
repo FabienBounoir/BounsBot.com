@@ -580,5 +580,13 @@
         "ban": "Ban",
         "mute": "Mute",
         "warn": "Avvertimento"
+    },
+    "docs": {
+        "title": "Documentazione",
+        "read": "Leggi la documentazione",
+        "category": "Documentazione: {{name}} (in francese)",
+        "all": "Vedi tutta la documentazione (in francese)",
+        "lost": "Oppure cerca la strada nella documentazione (in francese)",
+        "status_help": "È tutto online ma un comando non funziona? Vedi la guida (in francese)"
     }
 }

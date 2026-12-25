@@ -580,5 +580,13 @@
         "ban": "Ban",
         "mute": "Mute",
         "warn": "Warn"
+    },
+    "docs": {
+        "title": "Documentation",
+        "read": "Lire la documentation",
+        "category": "Documentation : {{name}}",
+        "all": "Voir toute la documentation",
+        "lost": "Ou cherche ton chemin dans la documentation",
+        "status_help": "Tout est en ligne mais une commande ne marche pas ? Voir l'aide"
     }
 }

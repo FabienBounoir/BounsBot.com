@@ -33,19 +33,22 @@ export const Features = () => {
             title: "feature.moderation.example1.title",
             img: infractions,
             description: "feature.moderation.example1.description",
-            module: "Moderation"
+            module: "Moderation",
+            docs: "sanctions"
         },
         {
             title: "feature.moderation.example2.title",
             img: dmMessage,
             description: "feature.moderation.example2.description",
-            module: "Moderation"
+            module: "Moderation",
+            docs: "sanctions"
         },
         {
             title: "feature.moderation.example3.title",
             img: logsinfractions,
             description: "feature.moderation.example3.description",
-            module: "Moderation"
+            module: "Moderation",
+            docs: "logs"
         }
     ]
 
@@ -54,19 +57,22 @@ export const Features = () => {
             title: "feature.multimedia.example1.title",
             img: music,
             description: "feature.multimedia.example1.description",
-            module: "Musique"
+            module: "Musique",
+            docs: "musique"
         },
         {
             title: "feature.multimedia.example2.title",
             img: radio,
             description: "feature.multimedia.example2.description",
-            module: "Radio"
+            module: "Radio",
+            docs: "radio"
         },
         {
             title: "feature.multimedia.example3.title",
             img: blindtest,
             description: "feature.multimedia.example3.description",
-            module: "Fun"
+            module: "Fun",
+            docs: "blindtest"
         },
     ]
 
@@ -75,20 +81,23 @@ export const Features = () => {
             title: "feature.ticket.example1.title",
             img: ticket,
             description: "feature.ticket.example1.description",
-            module: "ticket"
+            module: "ticket",
+            docs: "tickets"
 
         },
         {
             title: "feature.ticket.example2.title",
             img: transcript,
             description: "feature.ticket.example2.description",
-            module: "ticket"
+            module: "ticket",
+            docs: "tickets"
         },
         {
             title: "feature.ticket.example3.title",
             img: openTicket,
             description: "feature.ticket.example3.description",
-            module: "ticket"
+            module: "ticket",
+            docs: "tickets"
         }
     ]
 
@@ -97,19 +106,22 @@ export const Features = () => {
             title: "feature.logs.example1.title",
             img: logsjoin,
             description: "feature.logs.example1.description",
-            module: "Config"
+            module: "Config",
+            docs: "logs"
         },
         {
             title: "feature.logs.example2.title",
             img: logsvocal,
             description: "feature.logs.example2.description",
-            module: "Config"
+            module: "Config",
+            docs: "logs"
         },
         {
             title: "feature.logs.example3.title",
             img: logsuser,
             description: "feature.logs.example3.description",
-            module: "Config"
+            module: "Config",
+            docs: "logs"
         }
     ]
 
@@ -118,19 +130,22 @@ export const Features = () => {
             title: "feature.game.example1.title",
             img: chifumi,
             description: "feature.game.example1.description",
-            module: "Game"
+            module: "Game",
+            docs: "duels"
         },
         {
             title: "feature.game.example2.title",
             img: minesweeper,
             description: "feature.game.example2.description",
-            module: "Game"
+            module: "Game",
+            docs: "jeux-de-reflexion"
         },
         {
             title: "feature.game.example3.title",
             img: whothatpokemon,
             description: "feature.game.example3.description",
-            module: "Game"
+            module: "Game",
+            docs: "pokemon"
         }
     ]
 
