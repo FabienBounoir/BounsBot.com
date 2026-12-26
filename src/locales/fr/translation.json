@@ -994,7 +994,7 @@
         },
         "variables": {
             "title": "Variables",
-            "hint": "Tape { ou clique :",
+            "hint": "Variables : clique ici ou tape {",
             "preview": "Aperçu :",
             "user": "Nom du membre",
             "userMention": "Mention du membre",
@@ -1015,7 +1015,22 @@
             "role": "Rôle le plus haut",
             "boosts": "Nombre de boosts",
             "nb": "Le nombre",
-            "goal": "Prochain nombre rond"
+            "goal": "Prochain nombre rond",
+            "all": "Voir la liste complète",
+            "membersLeft": "Membres avant le prochain nombre rond",
+            "memberGoal": "Prochain nombre rond de membres",
+            "channelNamed": "Lien vers un salon, par son nom",
+            "rules": "Lien vers le salon des règles",
+            "voiceCount": "Personnes en vocal",
+            "boostLevel": "Niveau de boost",
+            "serverAge": "Âge du serveur",
+            "time": "Heure, dans le fuseau de chacun",
+            "roll": "Nombre au hasard entre les deux",
+            "countdown": "Jours avant une date (jour/mois)",
+            "nextLevel": "Niveau suivant",
+            "xpLeft": "XP avant le niveau suivant",
+            "memberSince": "Depuis quand il est là",
+            "left": "Ce qu'il manque pour l'atteindre"
         }
     },
     "status": {
