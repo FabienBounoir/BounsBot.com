@@ -2049,7 +2049,7 @@ button.listRow:hover {
     }
 }
 
-/* champ à variables : la liste s'ouvre sous le champ, les étiquettes restent visibles */
+/* champ à variables : un petit « { } » dans le coin, la liste s'ouvre sous le champ */
 .variableField {
     width: 100%;
     max-width: 640px;
@@ -2060,36 +2060,75 @@ button.listRow:hover {
     position: relative;
 }
 
+.dashboard .variableInput > :is(input, textarea) {
+    padding-right: 38px;
+}
+
+.variableButton {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 2px 5px;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: var(--dc-muted);
+    font: 600 11px/16px monospace;
+    white-space: nowrap;
+}
+
+.variableButton:not(:disabled):hover {
+    background-color: var(--dc-active);
+    color: var(--color-principal);
+}
+
+.variableButton:disabled {
+    opacity: 0.4;
+}
+
 .variableList {
     position: absolute;
     z-index: 20;
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    max-height: 260px;
-    overflow-y: auto;
-    margin: 0;
-    padding: 4px;
-    list-style: none;
     background-color: var(--dc-raised);
     border: 1px solid var(--dc-border);
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
+.variableList ul {
+    max-height: 230px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+}
+
 .variableList li {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 10px;
+    padding: 5px 8px;
     border-radius: 5px;
     color: var(--dc-text);
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
 }
 
 .variableList li[aria-selected="true"] {
     background-color: var(--dc-active);
+}
+
+.variableList code {
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.variableList small {
+    font-size: 13px;
 }
 
 .variableList em {
@@ -2101,53 +2140,23 @@ button.listRow:hover {
     text-overflow: ellipsis;
 }
 
-.variableList code,
-.variableChips button {
-    color: white;
-    font-family: monospace;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.variableChips {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-}
-
-.dashboard .variableList span,
-.dashboard .variableChips span,
-.dashboard .variablePreview span {
+.variableList a {
+    display: block;
+    padding: 6px 12px;
+    border-top: 1px solid var(--dc-border);
     color: var(--dc-muted);
-    font-size: 13px;
-    font-weight: 400;
+    font-size: 12px;
 }
 
-.dashboard .variableList span {
-    color: var(--dc-text);
-}
-
-.variableChips button {
-    padding: 3px 8px;
-    border: none;
-    border-radius: 5px;
-    background-color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.4);
-}
-
-.variableChips button:not(:disabled):hover {
-    background-color: rgba(var(--color-red), var(--color-green), var(--color-blue), 0.7);
-}
-
-.variableChips button:disabled {
-    opacity: 0.5;
+.variableList a:hover {
+    color: var(--color-principal);
 }
 
 .variablePreview {
-    margin: 8px 0 0;
-    color: var(--dc-text);
-    font-size: 14px;
+    margin: 4px 0 0;
+    color: var(--dc-muted);
+    font-size: 12px;
+    font-weight: 400;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
@@ -2155,4 +2164,24 @@ button.listRow:hover {
 .addLine > .variableField {
     flex-basis: 100%;
     max-width: none;
+}
+
+/* téléphone : la liste peut dépasser d'un champ étroit, la description passe sous le nom */
+@media (max-width: 600px) {
+    .variableList {
+        right: auto;
+        width: max(100%, 250px);
+    }
+
+    .variableList li {
+        flex-wrap: wrap;
+        gap: 0 10px;
+    }
+
+    .variableList small {
+        order: 1;
+        flex-basis: 100%;
+        color: var(--dc-muted);
+        font-size: 12px;
+    }
 }

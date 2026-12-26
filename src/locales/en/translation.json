@@ -994,7 +994,7 @@
         },
         "variables": {
             "title": "Variables",
-            "hint": "Type { or click:",
+            "hint": "Variables: click here or type {",
             "preview": "Preview:",
             "user": "Member's name",
             "userMention": "Mention of the member",
@@ -1015,7 +1015,22 @@
             "role": "Highest role",
             "boosts": "Number of boosts",
             "nb": "The number",
-            "goal": "Next round number"
+            "goal": "Next round number",
+            "all": "See the full list",
+            "membersLeft": "Members left before the next round number",
+            "memberGoal": "Next round number of members",
+            "channelNamed": "Link to a channel, by its name",
+            "rules": "Link to the rules channel",
+            "voiceCount": "People in voice",
+            "boostLevel": "Boost level",
+            "serverAge": "Age of the server",
+            "time": "Time, in everyone's time zone",
+            "roll": "Random number between the two",
+            "countdown": "Days before a date (day/month)",
+            "nextLevel": "Next level",
+            "xpLeft": "XP left before the next level",
+            "memberSince": "How long they have been here",
+            "left": "How many are missing to reach it"
         }
     },
     "status": {
