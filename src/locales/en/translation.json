@@ -755,7 +755,9 @@
             "TEMPLATE_STEP_LATE": "A step falls after the end of the template.",
             "TEMPLATE_CHOICES": "A poll needs 2 to 5 different choices.",
             "TEMPLATE_CODE": "No template matches this code.",
-            "TOO_MANY_GIVEAWAYS": "20 giveaways are already running on this server."
+            "TOO_MANY_GIVEAWAYS": "20 giveaways are already running on this server.",
+            "TEMPLATE_STEP_EARLY": "A step falls before the start of the template.",
+            "EMOJI_NOT_FOUND": "This emoji does not exist here. Use a regular emoji, or \":name:\" for a server emoji."
         },
         "moderationPage": {
             "appealChannel": {
@@ -1218,7 +1220,17 @@
                 },
                 "createPoll": {
                     "keep": "Keep going after the template ends"
-                }
+                },
+                "reactions": "Bot reactions, separated by a space",
+                "welcomePseudo": "Nickname given to new members",
+                "voiceName": "Temporary voice channel name",
+                "welcomeDesign": "Welcome card design",
+                "welcomeTextColor": "Welcome card text color",
+                "rankImage": "Level card image",
+                "rankColors": "Level card colors",
+                "rankOverlayColor": "Level card overlay color",
+                "rankOverlayOpacity": "Overlay strength",
+                "birthdayMessage": "Birthday message"
             },
             "action": "Action",
             "copy": "Duplicate",
@@ -1361,7 +1373,22 @@
                 "messages_one": "{{count}} message",
                 "messages_other": "{{count}} messages"
             },
-            "default": "Default"
+            "default": "Default",
+            "stepWhen": "When",
+            "stepClock": "At a set time",
+            "day": "Day",
+            "time": "Time",
+            "onDay": "Day {{day}} at {{time}}",
+            "addColor": "Add a color",
+            "test": "Test",
+            "sureTest": "The bot plays the start, every step and the end right away, then undoes everything. Members will see it, so a test server is a better place. Nobody gets pinged and nothing that already exists is deleted.",
+            "trial": "Test: {{ok}} of {{total}} actions worked",
+            "trialOk": "Worked",
+            "trialFailed": "Failed",
+            "trialLeft_one": "{{count}} change could not be undone. The bot tries again every minute.",
+            "trialLeft_other": "{{count}} changes could not be undone. The bot tries again every minute.",
+            "trialSkipped_one": "{{count}} deletion was not played, because it could not be undone.",
+            "trialSkipped_other": "{{count}} deletions were not played, because they could not be undone."
         }
     },
     "status": {

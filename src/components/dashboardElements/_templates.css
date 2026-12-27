@@ -343,6 +343,34 @@
     font-size: 14px;
 }
 
+.tplReport p {
+    margin: 6px 0 0;
+}
+
+.tplReport ol {
+    display: grid;
+    gap: 4px;
+    max-height: 320px;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.dcReactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.dcReactions span {
+    padding: 2px 8px;
+    font-size: 13px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+}
+
 .tplReport ul {
     margin: 6px 0 0;
     padding-left: 18px;
@@ -1302,6 +1330,10 @@
     width: 100%;
 }
 
+.templateButton {
+    grid-template-columns: 64px 1fr 160px 1.5fr auto;
+}
+
 .templateVariable > small {
     grid-column: 1 / -1;
     color: var(--dc-muted);
@@ -1327,6 +1359,10 @@
 
 .templateDelay input {
     width: 76px;
+}
+
+.templateDelay input[type="time"] {
+    width: 120px;
 }
 
 @media (max-width: 900px) {
@@ -1390,6 +1426,10 @@
     .templateButton,
     .templateVariable {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .templateButton {
+        grid-template-columns: 64px 1fr;
     }
 
     .tplCalendar > button {

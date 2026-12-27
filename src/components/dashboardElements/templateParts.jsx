@@ -21,13 +21,23 @@ export const between = (from, to) => Math.round((Date.parse(`${to}Z`) - Date.par
 export const addMinutes = (from, minutes) => new Date(Date.parse(`${from}Z`) + minutes * 60_000).toISOString().slice(0, 16)
 export const stepDate = (startAt, after) => startAt ? new Date(addMinutes(toField(startAt), after)) : null
 
+const minutesOf = (time) => { const [hours, minutes] = time.split(":"); return hours * 60 + +minutes }
+const clockOf = (startAt) => startAt ? minutesOf(toField(startAt).slice(11)) : 0
+/** Une étape part `after` minutes après le début, ou à `at` : { day: 5, time: "21:00" }, le jour 1 étant celui du début */
+export const afterOf = ({ after, at }, startAt) => at ? (at.day - 1) * DAY + minutesOf(at.time) - clockOf(startAt) : after
+export const atOf = (after, startAt) => {
+    const total = after + clockOf(startAt), minutes = total % DAY
+    return { day: Math.floor(total / DAY) + 1, time: [Math.floor(minutes / 60), minutes % 60].map(part => String(part).padStart(2, "0")).join(":") }
+}
+
 /** Écrit les moments d'un template : « 20 déc. 18:00 », ou « 1 j 3 h après le début » sans date */
 export const useMoments = () => {
     const { t, i18n } = useTranslation();
     const short = (date) => new Date(date).toLocaleString(i18n.language, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
     const delay = (minutes) => [[Math.floor(minutes / DAY), "d"], [Math.floor(minutes % DAY / 60), "h"], [minutes % 60, "min"]].filter(([count]) => count).map(([count, unit]) => t(`dashboard.templates.units.${unit}`, { count })).join(" ")
     const offset = (after) => after ? t("dashboard.templates.afterStart", { delay: delay(after) }) : t("dashboard.templates.atStart")
-    return { short, offset, moment: (startAt, after) => startAt ? short(stepDate(startAt, after)) : offset(after) }
+    /** `step` absente : le début */
+    return { short, offset, moment: (startAt, step = { after: 0 }) => startAt ? short(stepDate(startAt, afterOf(step, startAt))) : step.at ? t("dashboard.templates.onDay", step.at) : offset(step.after) }
 }
 
 /** Un choix parmi quelques-uns, tous visibles */

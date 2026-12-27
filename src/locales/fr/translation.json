@@ -755,7 +755,9 @@
             "TEMPLATE_STEP_LATE": "Une étape tombe après la fin du template.",
             "TEMPLATE_CHOICES": "Un sondage a besoin de 2 à 5 choix différents.",
             "TEMPLATE_CODE": "Aucun template ne correspond à ce code.",
-            "TOO_MANY_GIVEAWAYS": "20 concours sont déjà en cours sur ce serveur."
+            "TOO_MANY_GIVEAWAYS": "20 concours sont déjà en cours sur ce serveur.",
+            "TEMPLATE_STEP_EARLY": "Une étape tombe avant le début du template.",
+            "EMOJI_NOT_FOUND": "Cet emoji n'existe pas ici. Utilise un emoji normal, ou « :nom: » pour un emoji du serveur."
         },
         "moderationPage": {
             "appealChannel": {
@@ -1218,7 +1220,17 @@
                 },
                 "createPoll": {
                     "keep": "Continuer après la fin du template"
-                }
+                },
+                "reactions": "Réactions du bot, séparées par un espace",
+                "welcomePseudo": "Pseudo donné aux nouveaux",
+                "voiceName": "Nom des vocaux temporaires",
+                "welcomeDesign": "Modèle de la carte de bienvenue",
+                "welcomeTextColor": "Couleur du texte de la carte",
+                "rankImage": "Image de la carte de niveau",
+                "rankColors": "Couleurs de la carte de niveau",
+                "rankOverlayColor": "Couleur du voile de la carte de niveau",
+                "rankOverlayOpacity": "Force du voile",
+                "birthdayMessage": "Message d'anniversaire"
             },
             "action": "Action",
             "copy": "Dupliquer",
@@ -1361,7 +1373,22 @@
                 "messages_one": "{{count}} message",
                 "messages_other": "{{count}} messages"
             },
-            "default": "Par défaut"
+            "default": "Par défaut",
+            "stepWhen": "Quand",
+            "stepClock": "À une heure précise",
+            "day": "Jour",
+            "time": "Heure",
+            "onDay": "Jour {{day}} à {{time}}",
+            "addColor": "Ajouter une couleur",
+            "test": "Tester",
+            "sureTest": "Le bot joue tout de suite le début, chaque étape et la fin, puis annule tout. Les membres le verront : fais-le plutôt sur un serveur de test. Personne n'est mentionné, et rien d'existant n'est supprimé.",
+            "trial": "Essai : {{ok}} actions réussies sur {{total}}",
+            "trialOk": "Réussie",
+            "trialFailed": "Ratée",
+            "trialLeft_one": "{{count}} changement n'a pas pu être annulé. Le bot réessaie chaque minute.",
+            "trialLeft_other": "{{count}} changements n'ont pas pu être annulés. Le bot réessaie chaque minute.",
+            "trialSkipped_one": "{{count}} suppression n'a pas été jouée : elle ne pourrait pas être annulée.",
+            "trialSkipped_other": "{{count}} suppressions n'ont pas été jouées : elles ne pourraient pas être annulées."
         }
     },
     "status": {
