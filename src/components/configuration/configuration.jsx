@@ -47,6 +47,7 @@ const MENU = [
     }],
     ["utility", {
         recurrents: { component: page(() => import("../dashboardElements/recurrents"), "Recurrents"), docs: "messages-programmes" },
+        templates: { component: page(() => import("../dashboardElements/templates"), "Templates"), docs: "templates", isNew: true },
         guild_message: { component: page(() => import("../dashboardElements/send"), "Send"), docs: "dashboard" },
     }],
 ]

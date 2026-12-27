@@ -1,0 +1,1460 @@
+/* Templates du serveur. --tint : la couleur du template, posée sur chaque carte et sur l'éditeur */
+.tplCards,
+.tplGallery,
+.tplEditor {
+    text-align: left;
+}
+
+:where(.tplCards, .tplGallery, .tplEditor, .tplCalendar) :where(button) {
+    border: 0;
+}
+
+.tplEditor :is(h5, h6),
+.tplCard h5,
+.tplGallery h4 {
+    margin: 0;
+    color: var(--dc-text);
+}
+
+.tplEditor h6 {
+    color: var(--dc-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tplQuiet,
+.tplActionTools button {
+    padding: 8px 10px;
+    color: var(--dc-muted);
+    font-size: 14px;
+    background: none;
+    border-radius: 6px;
+}
+
+.tplQuiet:hover,
+.tplActionTools button:hover:not(:disabled) {
+    color: var(--dc-text);
+    background-color: var(--dc-hover);
+}
+
+.tplActionTools button:disabled {
+    opacity: 0.4;
+}
+
+.tplEditor .danger:is(button):hover:not(:disabled),
+.tplMenu button.danger {
+    color: #f57678;
+}
+
+.tplTodo {
+    flex-shrink: 0;
+    padding: 1px 8px;
+    color: #f0b232;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: rgba(240, 178, 50, 0.14);
+    border-radius: 10px;
+}
+
+/* choix entre quelques valeurs */
+.tplSegments {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    background-color: var(--dc-sunken);
+    border-radius: 8px;
+}
+
+.tplSegments button {
+    padding: 6px 14px;
+    color: var(--dc-muted);
+    font-size: 14px;
+    background: none;
+    border-radius: 6px;
+}
+
+.tplSegments button[aria-pressed="true"] {
+    color: #fff;
+    background-color: var(--dc-raised);
+}
+
+/* question posée sur place : appliquer, supprimer, quitter */
+.tplAsk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 14px;
+    background-color: color-mix(in srgb, var(--tint) 12%, var(--dc-sunken));
+    border-radius: 8px;
+}
+
+.tplAsk.danger {
+    background-color: rgba(218, 55, 60, 0.14);
+}
+
+.tplAsk.danger .saveButton {
+    background-color: #da373c;
+}
+
+.tplAsk p {
+    flex: 1 1 280px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.tplAsk > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tplCode {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    background-color: var(--dc-input);
+    border: 1px dashed var(--dc-muted);
+    border-radius: 8px;
+}
+
+.tplCode span {
+    color: var(--dc-muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* calendrier */
+.block.tplCalendar {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+}
+
+.tplCalendar > button {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    color: inherit;
+    background: none;
+}
+
+.tplCalendarName {
+    padding-right: 12px;
+    overflow: hidden;
+    color: var(--dc-text);
+    font-size: 14px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tplCalendarName b {
+    font-weight: 500;
+}
+
+.tplCalendar > button:hover b {
+    text-decoration: underline;
+}
+
+.tplMonths {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    margin-left: 170px;
+    color: var(--dc-muted);
+    font-size: 12px;
+    text-align: left;
+}
+
+.tplMonths span {
+    padding: 0 0 6px 4px;
+    overflow: hidden;
+}
+
+.tplCalendarTrack {
+    position: relative;
+    height: 30px;
+    background: repeating-linear-gradient(90deg, var(--dc-border) 0 1px, transparent 1px calc(100% / 12));
+}
+
+.tplCalendarTrack i {
+    position: absolute;
+    top: 9px;
+    min-width: 8px;
+    height: 12px;
+    background-color: var(--tint);
+    border-radius: 4px;
+}
+
+.tplCalendar .off .tplCalendarTrack i:not(.now) {
+    opacity: 0.45;
+}
+
+.tplCalendarTrack .now {
+    top: 0;
+    width: 2px;
+    min-width: 0;
+    height: 100%;
+    background-color: var(--dc-muted);
+    border-radius: 0;
+}
+
+/* templates du serveur */
+.tplCards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tplCard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 10px;
+}
+
+.tplCardTop {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+}
+
+.tplIcon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    background-color: color-mix(in srgb, var(--tint) 28%, var(--dc-sunken));
+    border-radius: 14px;
+}
+
+.tplCard h5 {
+    font-size: 17px;
+}
+
+.tplCardTop p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin: 4px 0 0;
+    color: var(--dc-muted);
+    font-size: 13px;
+}
+
+.tplState {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dc-text);
+}
+
+.tplState::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--dc-muted);
+    border-radius: 50%;
+}
+
+.tplState.active::before {
+    background-color: #43a25a;
+}
+
+.tplState.planned::before {
+    background-color: var(--tint);
+}
+
+.tplState.running::before {
+    background-color: #f0b232;
+}
+
+.tplTrack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--dc-muted);
+    font-size: 12px;
+}
+
+.tplTrack > div {
+    position: relative;
+    flex: 0 0 100%;
+    height: 6px;
+    background-color: var(--dc-sunken);
+    border-radius: 3px;
+}
+
+.tplTrack i {
+    display: block;
+    height: 100%;
+    background-color: var(--tint);
+    border-radius: 3px;
+}
+
+.tplTrack b {
+    position: absolute;
+    top: -2px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    background-color: var(--dc-card);
+    border: 2px solid var(--tint);
+    border-radius: 50%;
+}
+
+.tplProgress {
+    width: 100%;
+    height: 6px;
+    accent-color: var(--tint);
+}
+
+.tplAuto {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dc-muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tplAuto .form-check {
+    min-height: 0;
+    margin: 0;
+}
+
+.tplReport {
+    color: var(--dc-muted);
+    font-size: 14px;
+}
+
+.tplReport ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.tplMenu {
+    position: relative;
+}
+
+.tplMenu summary {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    list-style: none;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tplMenu summary::-webkit-details-marker {
+    display: none;
+}
+
+.tplMenu > div {
+    position: absolute;
+    z-index: 20;
+    top: 44px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 210px;
+    padding: 6px;
+    background-color: var(--dc-sunken);
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tplMenu button {
+    padding: 8px 10px;
+    color: var(--dc-text);
+    font-size: 14px;
+    text-align: left;
+    background: none;
+    border-radius: 4px;
+}
+
+.tplMenu button:is(:hover, :focus-visible) {
+    background-color: var(--dc-hover);
+}
+
+/* modèles tout prêts */
+.dashboard .config > .tplGallery {
+    margin-top: 36px;
+}
+
+.tplGalleryHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.tplGallery h4 {
+    font-size: 20px;
+}
+
+.tplImport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 14px;
+    color: var(--dc-muted);
+    background-color: var(--dc-sunken);
+    border-radius: 8px;
+}
+
+.tplImport form {
+    display: flex;
+    flex: 1 1 280px;
+    gap: 8px;
+}
+
+.tplPresets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.tplPreset {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 0 16px 14px;
+    overflow: hidden;
+    color: var(--dc-text);
+    text-align: left;
+    background-color: var(--dc-card);
+    border: 1px solid var(--dc-border);
+    border-radius: 10px;
+    transition: border-color 0.15s;
+}
+
+.tplPreset:is(:hover, :focus-visible) {
+    border-color: var(--tint);
+}
+
+.tplPreset small {
+    color: var(--dc-muted);
+    font-size: 12px;
+}
+
+.tplPresetTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -16px 6px;
+    padding: 10px 16px;
+    font-size: 26px;
+    background-color: color-mix(in srgb, var(--tint) 26%, var(--dc-sunken));
+}
+
+.tplPreset .tplPresetTop small {
+    color: var(--dc-text);
+}
+
+.tplPreset strong {
+    font-size: 16px;
+}
+
+.tplPresetAbout {
+    flex-grow: 1;
+    color: var(--dc-muted);
+    font-size: 14px;
+}
+
+.tplPresetChannels {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 4px 0;
+    padding: 8px 10px;
+    color: var(--dc-muted);
+    font-size: 13px;
+    background-color: var(--dc-sunken);
+    border-radius: 6px;
+}
+
+.tplPresetChannels > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tplPresetChannels i {
+    display: inline-block;
+    width: 20px;
+    font-style: normal;
+}
+
+/* éditeur et aperçu : la barre du haut reste visible */
+.tplBar {
+    position: sticky;
+    z-index: 15;
+    top: -2em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 -8px 16px;
+    padding: 10px 8px;
+    background-color: var(--dc-main);
+    border-bottom: 2px solid var(--tint);
+}
+
+.tplBar > :is(input, h5) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dashboard .tplBar > input {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tplBar button {
+    flex-shrink: 0;
+}
+
+.tplEditor > .tplAsk {
+    margin-bottom: 16px;
+}
+
+.tplLayout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.tplNav {
+    position: sticky;
+    top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tplMoment {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0 8px;
+    width: 100%;
+    padding: 9px 12px;
+    color: var(--dc-muted);
+    text-align: left;
+    background: none;
+    border-radius: 8px;
+}
+
+.tplMoment strong {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tplMoment small {
+    grid-column: 1;
+    font-size: 12px;
+}
+
+.tplMoment .tplTodo {
+    grid-area: 1 / 2 / span 2;
+}
+
+.tplMoment:hover {
+    background-color: var(--dc-hover);
+}
+
+.tplMoment[aria-current] {
+    color: #fff;
+    background-color: var(--dc-active);
+}
+
+/* la ligne du temps : du début à la fin */
+.tplRail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--dc-border);
+}
+
+.tplRail::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    bottom: 26px;
+    left: 11px;
+    width: 2px;
+    background-color: color-mix(in srgb, var(--tint) 55%, var(--dc-main));
+}
+
+.tplMoment.dot {
+    padding-left: 32px;
+}
+
+.tplMoment.dot::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 6px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--dc-main);
+    border: 3px solid var(--tint);
+    border-radius: 50%;
+}
+
+.tplMoment.dot[aria-current]::before {
+    background-color: var(--tint);
+}
+
+.tplAddStep {
+    padding: 8px 12px 8px 32px;
+    color: var(--dc-muted);
+    font-size: 14px;
+    text-align: left;
+    background: none;
+    border-radius: 8px;
+}
+
+.tplAddStep:hover {
+    color: var(--dc-text);
+    background-color: var(--dc-hover);
+}
+
+.tplPanel {
+    min-width: 0;
+}
+
+.tplPanel > h5,
+.tplPanelHead h5 {
+    font-size: 20px;
+}
+
+.tplPanelHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.tplSwitch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--dc-card);
+    border-radius: 8px;
+}
+
+/* actions : une ligne chacune, une seule ouverte */
+.tplActions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tplActions > li {
+    background-color: var(--dc-card);
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.tplActions > li.open {
+    border-color: var(--tint);
+}
+
+.tplActionRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--dc-text);
+    text-align: left;
+    background: none;
+    border-radius: 8px;
+}
+
+.tplActionRow:hover {
+    background-color: var(--dc-hover);
+}
+
+.tplActionIcon {
+    width: 24px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.tplActionText {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tplActionText strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tplActionText small {
+    overflow: hidden;
+    color: var(--dc-muted);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tplActionText small b {
+    margin-right: 6px;
+    color: var(--dc-text);
+    font-weight: 500;
+}
+
+.tplNumber {
+    min-width: 18px;
+    color: var(--dc-muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+.tplActionBody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 14px 10px;
+}
+
+.tplActionBody details {
+    width: 100%;
+}
+
+.tplActionBody summary {
+    margin-bottom: 10px;
+    color: var(--dc-muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tplDanger {
+    margin: 0;
+    padding: 10px 12px;
+    color: #fbb6b8;
+    font-size: 14px;
+    background-color: rgba(218, 55, 60, 0.14);
+    border-radius: 6px;
+}
+
+.tplActionTools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--dc-border);
+}
+
+.tplActionTools button {
+    font-size: 13px;
+}
+
+.tplActionTools .danger {
+    margin-left: auto;
+}
+
+.tplAdd {
+    width: 100%;
+    padding: 12px;
+    color: var(--dc-muted);
+    font-size: 14px;
+    background: none;
+    border: 1px dashed var(--dc-active);
+    border-radius: 8px;
+}
+
+.tplAdd:hover {
+    color: var(--dc-text);
+    border-color: var(--tint);
+}
+
+.tplPalette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 14px 20px;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--dc-sunken);
+    border-radius: 8px;
+}
+
+.tplPalette h6 {
+    margin-bottom: 6px;
+}
+
+.tplPalette button {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    color: var(--dc-text);
+    font-size: 14px;
+    text-align: left;
+    background: none;
+    border-radius: 6px;
+}
+
+.tplPalette button:hover {
+    background-color: var(--dc-hover);
+}
+
+/* aperçu : le serveur comme dans Discord */
+.tplPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.tplPreviewBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tplPreviewBar .form-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+}
+
+.tplPreviewBar .form-check-input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.tplTotals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 0;
+    padding: 0;
+    color: var(--dc-text);
+    font-size: 14px;
+    list-style: none;
+}
+
+.tplPreview .added {
+    --mark: #57c776;
+}
+
+.tplPreview .changed {
+    --mark: #e3b341;
+}
+
+.tplPreview .removed {
+    --mark: #f57678;
+}
+
+.tplTotals :is(.added, .changed, .removed) {
+    color: var(--mark);
+}
+
+.dcWindow {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    height: 580px;
+    overflow: hidden;
+    background-color: #1a1a1e;
+    border: 1px solid var(--dc-active);
+    border-radius: 10px;
+}
+
+.dcSide {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background-color: #121214;
+}
+
+.dcBanner {
+    width: 100%;
+    max-height: 110px;
+    object-fit: cover;
+}
+
+.dcSide header,
+.dcMain header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--dc-border);
+}
+
+.dcSide header.changed strong {
+    color: var(--mark);
+}
+
+.dcSide header img,
+.dcIcon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+}
+
+.dcIcon {
+    display: grid;
+    place-items: center;
+    background-color: #5865f2;
+}
+
+.dcSide ul {
+    flex: 1 1 0;
+    margin: 0;
+    padding: 6px 8px 14px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.dcSide li.category,
+.dcSide li button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 5px 8px;
+    color: #94959c;
+    font-size: 15px;
+    text-align: left;
+    background: none;
+    border-radius: 6px;
+}
+
+.dcSide li.category {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dcSide li button:hover {
+    background-color: var(--dc-hover);
+}
+
+.dcSide li button[aria-current] {
+    color: #fff;
+    background-color: var(--dc-active);
+}
+
+.dcSide li.unread .dcName {
+    color: #fff;
+    font-weight: 600;
+}
+
+.dcSide li.hidden .dcName {
+    opacity: 0.55;
+}
+
+.dcSide li.removed .dcName {
+    text-decoration: line-through;
+}
+
+.dcSide .dcMark {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 3px;
+    margin-left: -6px;
+    background-color: var(--mark, transparent);
+    border-radius: 2px;
+}
+
+.dcSide li.added .dcName {
+    color: var(--mark);
+}
+
+.dcName {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dcType {
+    color: #94959c;
+}
+
+.dcMain {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.dcMain header strong {
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dcMain header > span {
+    padding-left: 12px;
+    overflow: hidden;
+    color: #94959c;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-left: 1px solid var(--dc-active);
+}
+
+.dcFacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 8px 14px 0;
+    color: #94959c;
+    font-size: 13px;
+}
+
+.dcFacts :is(.added, .changed, .removed) {
+    color: var(--mark);
+    font-weight: 600;
+}
+
+.dcMessages {
+    flex: 1 1 0;
+    padding: 8px 14px 18px;
+    overflow-y: auto;
+}
+
+.dcEmpty {
+    margin: 24px 0;
+    color: #94959c;
+    font-size: 14px;
+    text-align: center;
+}
+
+.dcDate {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 6px;
+    color: #94959c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dcDate::before,
+.dcDate::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--dc-active);
+}
+
+.dcMessage {
+    display: flex;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.dcMessage > img {
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.dcMessage > div {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.dcAuthor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.dcAuthor span {
+    padding: 0 5px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    background-color: #5865f2;
+    border-radius: 4px;
+}
+
+.dcCard {
+    max-width: 520px;
+    padding: 12px 16px;
+    background-color: #242429;
+    border: 1px solid var(--dc-border);
+    border-left: 4px solid #5865f2;
+    border-radius: 8px;
+}
+
+/* seul le liseré prend la couleur du message */
+.dcCard[style] {
+    border-top-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: transparent !important;
+}
+
+.dcMessage p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dcCard img {
+    max-width: 100%;
+    max-height: 240px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.dcButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.dcButtons span {
+    padding: 6px 14px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #5865f2;
+    border-radius: 8px;
+}
+
+.dcRoles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.dcRoles span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    color: var(--dc-text);
+    font-size: 13px;
+    background-color: var(--dc-card);
+    border: 1px solid var(--mark, transparent);
+    border-radius: 6px;
+}
+
+.dcRoles i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dcRoles small {
+    color: var(--dc-muted);
+}
+
+.tplAlso {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    list-style: none;
+    white-space: pre-wrap;
+}
+
+/* champs */
+.templateFields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+}
+
+.templateField {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    text-align: left;
+}
+
+.templateField.wide {
+    grid-column: 1 / -1;
+}
+
+.templateField > .variableField {
+    max-width: none;
+}
+
+.templateField > span,
+.templateColor > span {
+    color: var(--dc-muted);
+    font-size: 13px;
+}
+
+.templateFields > .form-check {
+    align-self: end;
+    min-height: 38px;
+}
+
+.templateColor,
+.templateImage {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.templateColor input {
+    width: 48px;
+    height: 38px;
+    padding: 2px;
+    background: none;
+    border: 1px solid var(--dc-border);
+    border-radius: 8px;
+}
+
+.templateImage label {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.templateImage img {
+    border-radius: 6px;
+}
+
+.recurrentForm .templateAdd {
+    max-width: 320px;
+}
+
+.templateField .channelExcluded .channelExcludedList .channelExcludedElement {
+    max-width: 100%;
+    text-align: left;
+    text-wrap: wrap;
+}
+
+.templateButtons {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+}
+
+.templateButton,
+.templateVariable {
+    display: grid;
+    grid-template-columns: 1fr 160px 1.5fr auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.templateVariable > small {
+    grid-column: 1 / -1;
+    color: var(--dc-muted);
+    text-align: left;
+}
+
+.templateVariable.missing > :nth-child(3) {
+    outline: 1px solid #f0b232;
+    border-radius: 8px;
+}
+
+.templateDelay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.templateDelay label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.templateDelay input {
+    width: 76px;
+}
+
+@media (max-width: 900px) {
+    .tplCardTop {
+        grid-template-columns: auto 1fr;
+    }
+
+    .tplCardTop .rowActions {
+        grid-column: 1 / -1;
+    }
+
+    .tplLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    /* la ligne du temps se couche, et défile */
+    .tplNav {
+        z-index: 14;
+        top: 38px;
+        flex-direction: row;
+        margin: 0 -8px;
+        padding: 6px 8px;
+        overflow-x: auto;
+        background-color: var(--dc-main);
+        scrollbar-width: none;
+        mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    }
+
+    .tplNav::after {
+        content: "";
+        flex: 0 0 32px;
+    }
+
+    .tplRail {
+        position: static;
+        flex-direction: row;
+        margin: 0 0 0 6px;
+        padding: 0 0 0 6px;
+        border-top: 0;
+        border-left: 1px solid var(--dc-border);
+    }
+
+    .tplRail::before {
+        display: none;
+    }
+
+    .tplMoment {
+        flex-shrink: 0;
+        width: auto;
+        max-width: 210px;
+    }
+
+    .tplAddStep {
+        flex-shrink: 0;
+        padding-left: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+    .templateButton,
+    .templateVariable {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tplCalendar > button {
+        grid-template-columns: 34px 1fr;
+    }
+
+    .tplCalendarName b {
+        display: none;
+    }
+
+    .tplMonths {
+        margin-left: 34px;
+        font-size: 10px;
+    }
+
+    .tplMonths span {
+        padding-left: 1px;
+        overflow: visible;
+    }
+
+    .tplMonths span:nth-child(even) {
+        visibility: hidden;
+    }
+
+    .tplCard .rowActions {
+        flex-wrap: nowrap;
+    }
+
+    .tplCard .rowActions > button {
+        flex: 1 1 auto;
+        padding: 9px 10px;
+    }
+
+    .tplBar {
+        flex-wrap: wrap;
+    }
+
+    .tplBar > input {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .tplBar .tplQuiet {
+        margin-right: auto;
+    }
+
+    .tplNav {
+        top: 84px;
+    }
+
+    .dcWindow {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .dcSide {
+        height: 320px;
+    }
+
+    .dcMessages {
+        flex: none;
+        max-height: 420px;
+    }
+
+    .dcMain {
+        border-top: 1px solid var(--dc-active);
+    }
+}
