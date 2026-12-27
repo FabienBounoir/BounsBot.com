@@ -17,7 +17,7 @@ const compare = (list, others, missing) => {
 
 const bold = (text) => text.split(/\*\*(.+?)\*\*/s).map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)
 
-const Message = ({ message: { title, content, color, image, buttons }, bot, avatar }) => (
+const Message = ({ message: { title, content, color, image, buttons, reactions = [] }, bot, avatar }) => (
     <div className="dcMessage">
         <img src={avatar ?? "/logo192.png"} alt="" width="40" height="40" />
         <div>
@@ -28,6 +28,7 @@ const Message = ({ message: { title, content, color, image, buttons }, bot, avat
                 {image && <img src={image} alt="" />}
                 {buttons.length > 0 && <div className="dcButtons">{buttons.map((label, index) => <span key={index}>{label}</span>)}</div>}
             </div>
+            {reactions.length > 0 && <div className="dcReactions">{reactions.map(emoji => <span key={emoji}>{emoji.replace(/^<a?(:\w+:)\d+>$/, "$1")} 1</span>)}</div>}
         </div>
     </div>
 )
@@ -87,7 +88,7 @@ const Server = ({ preview, template }) => {
                 <div className="dcMessages">
                     {!sent.length && <p className="dcEmpty">{t(`dashboard.templates.${side === "before" ? "emptyBefore" : "emptyChannel"}`)}</p>}
                     {sent.map((message, index) => {
-                        const step = steps[message.step - 1], when = step ? moment(startAt, step.after) : moment(startAt, 0), last = sent[index - 1]
+                        const step = steps[message.step - 1], when = moment(startAt, step), last = sent[index - 1]
                         return <div key={index}>
                             {(!last || last.step !== message.step) && <div className="dcDate"><span>{when}{step?.repeat && `, ${t("dashboard.templates.then")} ${t(`dashboard.templates.repeats.${step.repeat}`).toLowerCase()}`}</span></div>}
                             <Message message={message} bot={after.nickname ?? "Bouns'Bot"} avatar={preview.avatar} />
@@ -128,7 +129,7 @@ export const TemplatePreview = ({ guildId, source, template, onError }) => {
         {(events.length > 0 || emojis.length > 0 || settings.length > 0) && <><h6>{t("dashboard.templates.also")}</h6><ul className="tplAlso">
             {events.map(({ name, location }, index) => <li key={index}>📅 <strong>{name}</strong> {location}</li>)}
             {emojis.map(({ name, image }) => <li key={name}><img src={image} alt="" height="20" /> :{name}:</li>)}
-            {settings.flatMap((action, index) => Object.entries(action).map(([key, value]) => <li key={index + key}>⚙️ <strong>{t(`dashboard.templates.fields.${key}`)}</strong> {key === "xp" ? `×${value}` : value}</li>))}
+            {settings.flatMap((action, index) => Object.entries(action).map(([key, value]) => <li key={index + key}>⚙️ <strong>{t(`dashboard.templates.fields.${key}`)}</strong> {key === "xp" ? `×${value}` : key === "welcomeDesign" ? value + 1 || "⛔️" : key === "rankOverlayOpacity" ? `${Math.round(value * 100)} %` : [value].flat().join(", ")}</li>))}
         </ul></>}
     </div>)
 }

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useBot } from "./bot";
 import { CATEGORY, MultiPicker, Picker, usableRoles } from "./settings";
-import { DAY, addMinutes, between, fromField, stepDate, tintOf, toField, useMoments } from "./templateParts";
+import { DAY, addMinutes, afterOf, atOf, between, fromField, stepDate, tintOf, toField, useMoments } from "./templateParts";
 import { TemplatePreview } from "./templatePreview";
 import { VariableExamples, VariableField } from "./variables";
 
@@ -18,13 +18,16 @@ const TYPES = {
     editChannel: { emoji: "✏️", fields: { target: "channel", name: "short", topic: "short", parent: "category", place: "place", slowmode: "slowmode", userLimit: "number", access: "access", rolesAccess: "access", roles: "roles" } },
     createChannel: { emoji: "#️⃣", fields: { kind: "kind", name: "short", topic: "short", parent: "category", place: "place", slowmode: "slowmode", userLimit: "number", access: "access", rolesAccess: "access", roles: "roles", keep: "switch" }, start: { kind: "text" } },
     deleteChannel: { emoji: "🗑️", fields: { target: "channel" }, danger: true },
-    sendMessage: { emoji: "💬", fields: { target: "text", content: "long", title: "short", color: "color", image: "link", buttons: "buttons", pin: "switch", keep: "switch" } },
+    sendMessage: { emoji: "💬", fields: { target: "text", content: "long", title: "short", color: "color", image: "link", buttons: "buttons", reactions: "emojis", pin: "switch", keep: "switch" } },
     editRole: { emoji: "🏷️", fields: { target: "role", name: "short", color: "color", color2: "color", grant: "permissions", revoke: "permissions" } },
     createRole: { emoji: "🆕", fields: { name: "short", color: "color", color2: "color", permissions: "permissions", hoist: "switch", mentionable: "switch", keep: "switch" } },
     deleteRole: { emoji: "🗑️", fields: { target: "role" }, danger: true },
     createGiveaway: { emoji: "🎁", fields: { target: "text", title: "short", description: "long", prize: "prize", gift: "short", amount: "number", role: "role", winners: "number", duration: "duration", keep: "switch" }, start: { prize: "xp", amount: 500, winners: 1, duration: DAY } },
     createPoll: { emoji: "📊", fields: { target: "text", question: "short", choices: "lines", maxVotes: "number", duration: "duration", keep: "switch" }, start: { choices: [], maxVotes: 1, duration: DAY } },
-    editSettings: { emoji: "⚙️", fields: { welcome: "long", welcomeImage: "image", welcomeColor: "color", levelMessage: "long", xp: "xp" } },
+    editSettings: { emoji: "⚙️", fields: {
+        welcome: "long", welcomePseudo: "short", voiceName: "short", xp: "xp", levelMessage: "long", birthdayMessage: "long", welcomeImage: "image", welcomeDesign: "design", welcomeColor: "color", welcomeTextColor: "color",
+        rankImage: "image", rankColors: "colors", rankOverlayColor: "color", rankOverlayOpacity: "opacity", keep: "switch"
+    } },
     createEmoji: { emoji: "😀", fields: { name: "plain", image: "image", keep: "switch" } },
     createEvent: { emoji: "📅", fields: { name: "short", description: "long", location: "short", image: "image" } },
 }
@@ -33,7 +36,8 @@ const GROUPS = { messages: ["sendMessage", "createGiveaway", "createPoll", "crea
 /** Champs moins courants, repliés tant qu'ils sont vides */
 const MORE = {
     createChannel: ["topic", "slowmode", "userLimit", "access", "rolesAccess", "roles"], editChannel: ["topic", "parent", "place", "slowmode", "userLimit", "rolesAccess", "roles"],
-    createRole: ["color2", "permissions", "hoist", "mentionable"], editRole: ["color2", "grant", "revoke"], sendMessage: ["image", "pin"],
+    createRole: ["color2", "permissions", "hoist", "mentionable"], editRole: ["color2", "grant", "revoke"], sendMessage: ["image", "reactions", "pin"],
+    editSettings: ["welcomeImage", "welcomeDesign", "welcomeColor", "welcomeTextColor", "rankImage", "rankColors", "rankOverlayColor", "rankOverlayOpacity"],
 }
 /** Sans eux, le bot refuse l'action */
 const NEEDED = { decorate: ["style"], editChannel: ["target"], createChannel: ["name"], deleteChannel: ["target"], sendMessage: ["target"], editRole: ["target"], createRole: ["name"], deleteRole: ["target"], createEmoji: ["name", "image"], createEvent: ["name", "location"], createGiveaway: ["target"], createPoll: ["target", "question"] }
@@ -99,6 +103,7 @@ const ButtonsField = ({ value, onChange, roles }) => {
     const update = (index, changes) => onChange(value.map((button, other) => other === index ? { ...button, ...changes } : button))
     return (<div className="templateButtons">
         {value.map((button, index) => <div key={index} className="templateButton">
+            <Form.Control maxLength={80} aria-label={`${t("dashboard.templates.fields.emoji")} : ${button.label}`} placeholder="🎉" value={button.emoji ?? ""} onChange={(event) => update(index, { emoji: event.target.value.trim() || undefined })} />
             <Form.Control maxLength={80} aria-label={t("dashboard.templates.buttonLabel")} placeholder={t("dashboard.templates.buttonLabel")} value={button.label} onChange={(event) => update(index, { label: event.target.value })} />
             <Form.Select aria-label={t("dashboard.templates.fields.buttons")} value={"role" in button ? "role" : "link"} onChange={(event) => update(index, event.target.value === "role" ? { role: "", link: undefined } : { role: undefined, link: "" })}>
                 <option value="link">{t("dashboard.templates.buttonLink")}</option><option value="role">{t("dashboard.templates.buttonRole")}</option>
@@ -136,13 +141,18 @@ const Field = ({ kind, name, type, action, set, items, guildId }) => {
     if (name === "userLimit" && !VOICE.includes(channelType) || ["topic", "slowmode", "parent"].includes(name) && channelType === 4 || name === "topic" && VOICE.includes(channelType)) return null
 
     const control = {
-        short: () => <VariableField variables="message" maxLength={{ topic: 1024, nickname: 32, question: 240, gift: 200, title: 200 }[name] ?? 100} {...text} />,
-        long: () => <VariableField variables={{ welcome: "welcome", levelMessage: "level" }[name] ?? "message"} as="textarea" rows={3} maxLength={{ createEvent: 1000, createGiveaway: 1000, editSettings: 1800 }[type] ?? (/\{step:/i.test(value) ? 4000 : 2000)} {...text} />,
+        short: () => <VariableField variables={{ welcomePseudo: "nickname", voiceName: "voice" }[name] ?? "message"} maxLength={{ topic: 1024, nickname: 32, welcomePseudo: 32, question: 240, gift: 200, title: 200 }[name] ?? 100} {...text} />,
+        long: () => <VariableField variables={{ welcome: "welcome", levelMessage: "level", birthdayMessage: "birthday" }[name] ?? "message"} as="textarea" rows={3} maxLength={name === "birthdayMessage" ? 1000 : { createEvent: 1000, createGiveaway: 1000, editSettings: 1800 }[type] ?? (/\{step:/i.test(value) ? 4000 : 2000)} {...text} />,
         plain: () => <Form.Control maxLength={32} {...text} onChange={(event) => set({ [name]: event.target.value.replace(/\W/g, "") })} />,
         emoji: () => <Form.Control maxLength={20} {...text} />,
         link: () => <Form.Control placeholder="https://" {...text} onChange={(event) => set({ [name]: event.target.value.trim() })} />,
         image: () => <ImageField guildId={guildId} label={label} value={value} onChange={(link) => set({ [name]: link })} />,
         color: () => <ColorField label={label} value={value} colors={items.colors} empty={empty} onChange={(color) => set({ [name]: color, ...(name === "color" && !color && { color2: "" }) })} />,
+        colors: () => <div className="templateButtons">{[...value ?? [], ""].slice(0, 5).map((color, index, list) => <ColorField key={index} label={`${label} ${index + 1}`} value={color} colors={items.colors} empty={index ? t("dashboard.templates.addColor") : empty} onChange={(next) => set({ [name]: list.map((other, at) => at === index ? next : other).filter(Boolean) })} />)}</div>,
+        // non contrôlé : l'espace tapé entre deux emojis ne doit pas disparaître
+        emojis: () => <Form.Control aria-label={label} placeholder="👍 👎" defaultValue={(value ?? []).join(" ")} onChange={(event) => set({ [name]: [...new Set(event.target.value.split(/\s+/).filter(Boolean))].slice(0, 20) })} />,
+        design: () => <Form.Select aria-label={label} value={value ?? ""} onChange={(event) => set({ [name]: event.target.value === "" ? null : Number(event.target.value) })}><option value="">{empty}</option><option value={-1}>⛔️ {t("dashboard.welcome.guild.dontsendcard")}</option>{[0, 1, 2, 3].map(theme => <option key={theme} value={theme}>🃏 {t("dashboard.welcome.guild.theme")} {theme + 1}</option>)}</Form.Select>,
+        opacity: () => <Form.Select aria-label={label} value={value ?? ""} onChange={(event) => set({ [name]: event.target.value === "" ? null : Number(event.target.value) })}><option value="">{empty}</option>{Array.from({ length: 11 }, (_, step) => step / 10).map(part => <option key={part} value={part}>{Math.round(part * 100)} %</option>)}</Form.Select>,
         buttons: () => <ButtonsField value={value ?? []} roles={items.roles} onChange={(buttons) => set({ buttons })} />,
         roles: () => <div className="channelExcluded"><MultiPicker label={label} items={items.roles} values={value ?? []} onChange={(roles) => set({ roles, rolesAccess: roles.length ? action.rolesAccess || "open" : "" })} /></div>,
         permissions: () => <div className="channelExcluded"><MultiPicker label={label} items={permissionNames(i18n.language)} values={value ?? []} onChange={(names) => set({ [name]: names })} /></div>,
@@ -169,7 +179,7 @@ const Field = ({ kind, name, type, action, set, items, guildId }) => {
         exclude: () => <div className="channelExcluded"><MultiPicker label={label} items={items.channels.filter(({ id }) => !id.startsWith("new:"))} values={value ?? []} onChange={(exclude) => set({ exclude })} /></div>,
     }[kind]()
 
-    return <div className={["long", "lines", "image", "exclude", "roles", "permissions", "buttons"].includes(kind) ? "templateField wide" : "templateField"}><span>{label}</span>{control}</div>
+    return <div className={["long", "lines", "image", "exclude", "roles", "permissions", "buttons", "colors"].includes(kind) ? "templateField wide" : "templateField"}><span>{label}</span>{control}</div>
 }
 
 /** Ce que fait l'action, sans l'ouvrir : où, puis quoi */
@@ -258,32 +268,39 @@ const Variables = ({ vars, onChange, items }) => {
 }
 
 /** Quand part une étape : à une date si le template en a une, sinon un délai après son lancement */
-const StepDate = ({ startAt, after, onChange }) => {
-    const { t } = useTranslation();
+const StepDate = ({ startAt, step, onChange }) => {
+    const { t } = useTranslation(), after = afterOf(step, startAt), move = (minutes) => onChange(step.at ? { at: atOf(minutes, startAt) } : { after: minutes })
     if (startAt) {
         const start = toField(startAt)
-        return <label className="templateField"><span>{t("dashboard.templates.stepAt")}</span><Form.Control type="datetime-local" min={start} value={addMinutes(start, after)} onChange={(event) => event.target.value && onChange(Math.min(366 * DAY, Math.max(0, between(start, event.target.value))))} /></label>
+        return <label className="templateField"><span>{t("dashboard.templates.stepAt")}</span><Form.Control type="datetime-local" min={start} value={addMinutes(start, after)} onChange={(event) => event.target.value && move(Math.min(366 * DAY, Math.max(0, between(start, event.target.value))))} /></label>
     }
     const parts = { days: Math.floor(after / DAY), hours: Math.floor(after % DAY / 60), minutes: after % 60 }, max = { days: 365, hours: 23, minutes: 59 }
-    const set = (name) => (value) => { const next = { ...parts, [name]: value ?? 0 }; onChange(next.days * DAY + next.hours * 60 + next.minutes) }
-    return <div className="templateField"><span>{t("dashboard.templates.stepAfter")}</span><div className="templateDelay">
+    const set = (name) => (value) => { const next = { ...parts, [name]: value ?? 0 }; move(next.days * DAY + next.hours * 60 + next.minutes) }
+    const how = <Form.Select aria-label={t("dashboard.templates.stepWhen")} value={step.at ? "at" : "after"} onChange={(event) => onChange(event.target.value === "at" ? { at: atOf(after), after: undefined } : { after, at: undefined })}>
+        <option value="after">{t("dashboard.templates.stepAfter")}</option><option value="at">{t("dashboard.templates.stepClock")}</option>
+    </Form.Select>
+    if (step.at) return <div className="templateField">{how}<div className="templateDelay">
+        <label>{t("dashboard.templates.day")} <NumberField label={t("dashboard.templates.day")} value={step.at.day} limits={[1, 367]} onChange={(day) => onChange({ at: { ...step.at, day: day ?? 1 } })} /></label>
+        <Form.Control type="time" aria-label={t("dashboard.templates.time")} value={step.at.time} onChange={(event) => event.target.value && onChange({ at: { ...step.at, time: event.target.value } })} />
+    </div></div>
+    return <div className="templateField">{how}<div className="templateDelay">
         {Object.keys(parts).map(name => <label key={name}><NumberField label={t(`dashboard.templates.delays.${name}`)} value={parts[name]} limits={[0, max[name]]} onChange={set(name)} /> {t(`dashboard.templates.delays.${name}`)}</label>)}
     </div></div>
 }
 
 /** Une étape : sa date, sa répétition */
-const StepSettings = ({ step: { after, repeat, times }, template, onChange }) => {
-    const { t } = useTranslation(), { offset } = useMoments()
+const StepSettings = ({ step, template, onChange }) => {
+    const { t } = useTranslation(), { offset } = useMoments(), { repeat, times } = step
     return (<>
         <div className="templateFields">
-            <StepDate startAt={template.startAt} after={after} onChange={(after) => onChange({ after })} />
+            <StepDate startAt={template.startAt} step={step} onChange={onChange} />
             <label className="templateField"><span>{t("dashboard.templates.repeat")}</span><Form.Select value={repeat ?? ""} onChange={(event) => onChange({ repeat: event.target.value || undefined, ...(!event.target.value && { times: undefined }) })}>
                 <option value="">{t("dashboard.templates.repeats.NEVER")}</option>
                 {["DAY", "WEEK"].map(period => <option key={period} value={period}>{t(`dashboard.templates.repeats.${period}`)}</option>)}
             </Form.Select></label>
             {repeat && <div className="templateField"><span>{t("dashboard.templates.times")}</span><NumberField label={t("dashboard.templates.times")} value={times} limits={[1, 366]} onChange={(times) => onChange({ times })} /></div>}
         </div>
-        {template.startAt && <p className="hint">{offset(after)}{template.repeat && `, ${t(`dashboard.templates.repeats.${template.repeat}`).toLowerCase()}. ${t("dashboard.templates.follows")}`}</p>}
+        {template.startAt && <p className="hint">{offset(afterOf(step, template.startAt))}{template.repeat && `, ${t(`dashboard.templates.repeats.${template.repeat}`).toLowerCase()}. ${t("dashboard.templates.follows")}`}</p>}
         {repeat && <p className="hint">{t("dashboard.templates.repeatHint")}</p>}
     </>)
 }
@@ -335,7 +352,7 @@ export const Editor = ({ draft, setDraft, busy, onSave, onCancel, ...shared }) =
     const setStep = (changes) => set({ steps: steps.map(other => other === step ? { ...step, ...changes } : other) })
     const todo = (list) => list.filter(action => !isReady(action)).length
     const addStep = () => { const id = newId(); set({ steps: [...steps, { id, after: DAY, actions: [] }] }); setView(id) }
-    const nameOf = ({ actions: [first], repeat, times, after }) => `${first ? `${TYPES[first.type].emoji} ${first.title || t(`dashboard.templates.types.${first.type}`)}` : t("dashboard.templates.step")}${repeat && times ? ` ×${times}` : ""}`.replace(/\{(\w+)\}/g, (found, key) => ({ step: 1, year: (stepDate(startAt, after) ?? new Date()).getFullYear(), ...own })[key.toLowerCase()] || found)
+    const nameOf = ({ actions: [first], repeat, times, ...step }) => `${first ? `${TYPES[first.type].emoji} ${first.title || t(`dashboard.templates.types.${first.type}`)}` : t("dashboard.templates.step")}${repeat && times ? ` ×${times}` : ""}`.replace(/\{(\w+)\}/g, (found, key) => ({ step: 1, year: (stepDate(startAt, afterOf(step, startAt)) ?? new Date()).getFullYear(), ...own })[key.toLowerCase()] || found)
 
     /** Le bot a refusé l'action n° 12 : on l'ouvre */
     const showError = (error) => {
@@ -357,7 +374,7 @@ export const Editor = ({ draft, setDraft, busy, onSave, onCancel, ...shared }) =
     const showStep = () => <>
         <div className="tplPanelHead"><h5>{t("dashboard.templates.step")}</h5><button type="button" className="tplQuiet danger" onClick={() => { set({ steps: steps.filter(other => other !== step) }); setView("start") }}>{t("dashboard.templates.removeStep")}</button></div>
         <StepSettings step={step} template={draft} onChange={setStep} />
-        {list(stepDate(startAt, step.after), { offset: steps.slice(0, steps.indexOf(step)).reduce((total, { actions }) => total + actions.length, actions.length), max: MAX_END, actions: step.actions, onChange: (actions) => setStep({ actions }) })}
+        {list(stepDate(startAt, afterOf(step, startAt)), { offset: steps.slice(0, steps.indexOf(step)).reduce((total, { actions }) => total + actions.length, actions.length), max: MAX_END, actions: step.actions, onChange: (actions) => setStep({ actions }) })}
     </>
 
     return (<div className="tplEditor" style={tintOf(draft)} ref={panel}>
@@ -375,10 +392,10 @@ export const Editor = ({ draft, setDraft, busy, onSave, onCancel, ...shared }) =
                 {go("dates", { dot: false, title: `📅 ${t("dashboard.templates.dates")}`, when: repeat ? t(`dashboard.templates.repeats.${repeat}`) : null })}
                 {go("vars", { dot: false, title: `🔧 ${t("dashboard.templates.variables")}`, todo: missing })}
                 <div className="tplRail">
-                    {go("start", { title: t("dashboard.templates.actions"), when: startAt ? moment(startAt, 0) : t("dashboard.templates.byHand"), todo: todo(actions) })}
-                    {[...steps].sort((a, b) => a.after - b.after).map(item => go(item.id, { title: nameOf(item), when: `${moment(startAt, item.after)}${item.repeat ? `, ${t("dashboard.templates.then")} ${t(`dashboard.templates.repeats.${item.repeat}`).toLowerCase()}` : ""}`, todo: todo(item.actions) || +!item.actions.length }))}
+                    {go("start", { title: t("dashboard.templates.actions"), when: startAt ? moment(startAt) : t("dashboard.templates.byHand"), todo: todo(actions) })}
+                    {[...steps].sort((a, b) => afterOf(a, startAt) - afterOf(b, startAt)).map(item => go(item.id, { title: nameOf(item), when: `${moment(startAt, item)}${item.repeat ? `, ${t("dashboard.templates.then")} ${t(`dashboard.templates.repeats.${item.repeat}`).toLowerCase()}` : ""}`, todo: todo(item.actions) || +!item.actions.length }))}
                     {steps.length < MAX_STEPS && <button type="button" className="tplAddStep" onClick={addStep}>＋ {t("dashboard.templates.addStep")}</button>}
-                    {go("end", { title: t("dashboard.templates.endActions"), when: endAt ? moment(endAt, 0) : t("dashboard.templates.byHand"), todo: todo(endActions) })}
+                    {go("end", { title: t("dashboard.templates.endActions"), when: endAt ? moment(endAt) : t("dashboard.templates.byHand"), todo: todo(endActions) })}
                 </div>
             </nav>
             <section className="tplPanel recurrentForm">{step ? showStep() : (panels[view] ?? panels.start)()}</section>

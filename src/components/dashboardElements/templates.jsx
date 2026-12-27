@@ -7,12 +7,14 @@ import LoadingComponent from "../loading/LoadingComponent.jsx";
 import { useBot, useBotData, useDate, useLocale } from "./bot";
 import { Toggle } from "./settings";
 import { Editor, targets } from "./templateEditor";
-import { Segments, addMinutes, splitName, tintOf, toField, useMoments } from "./templateParts";
+import { Segments, afterOf, splitName, stepDate, tintOf, useMoments } from "./templateParts";
 import { TemplatePreview } from "./templatePreview";
 import "./_templates.css";
 
 const isEmpty = ({ actions, steps = [] }) => !actions.length && !steps.length
 const YEAR = 365 * 86_400_000
+/** Le bot répond tout de suite et travaille ensuite */
+const WORKS = ["start", "stop", "clean", "test"]
 /** Tous les passages d'un template avant `until` */
 const passages = ({ startAt, endAt, repeat }, until) => {
     const list = [], start = new Date(startAt), end = new Date(endAt ?? startAt), move = (date) => repeat === "WEEK" ? date.setDate(date.getDate() + 7) : date.setMonth(date.getMonth() + (repeat === "YEAR" ? 12 : 1))
@@ -43,9 +45,20 @@ const Track = ({ template: { startAt, endAt, steps = [], status } }) => {
     if (!startAt || !endAt) return null
     const from = +new Date(startAt), length = new Date(endAt) - from, place = (date) => `${Math.min(100, Math.max(0, (date - from) / length * 100))}%`
     return (<div className="tplTrack">
-        <div><i style={{ width: status === "ACTIVE" ? place(Date.now()) : 0 }} />{steps.map(({ id, after }) => { const date = new Date(addMinutes(toField(startAt), after)); return <b key={id} style={{ left: place(date) }} title={short(date)} /> })}</div>
+        <div><i style={{ width: status === "ACTIVE" ? place(Date.now()) : 0 }} />{steps.map(step => { const { id } = step, date = stepDate(startAt, afterOf(step, startAt)); return <b key={id} style={{ left: place(date) }} title={short(date)} /> })}</div>
         <span>{short(startAt)}</span><span>{short(endAt)}</span>
     </div>)
+}
+
+/** Ce que « Tester » a donné : chaque action, puis ce qui n'a pas marché */
+const Trial = ({ report: { at, actions, errors, left, skipped }, errorOf }) => {
+    const { t } = useTranslation(), date = useDate(), ok = actions.filter(({ ok }) => ok).length
+    return (<details className="tplReport"><summary>🧪 {t("dashboard.templates.trial", { ok, total: actions.length })}, {date(at)}</summary>
+        {left > 0 && <p>⚠️ {t("dashboard.templates.trialLeft", { count: left })}</p>}
+        {skipped > 0 && <p>{t("dashboard.templates.trialSkipped", { count: skipped })}</p>}
+        {errors.length > 0 && <ul>{errors.map((error, index) => <li key={index}>{errorOf(error)}</li>)}</ul>}
+        <ol>{actions.map(({ type, label, ok }, index) => <li key={index}><span aria-label={t(`dashboard.templates.${ok ? "trialOk" : "trialFailed"}`)}>{ok ? "✅" : "❌"}</span> {t(`dashboard.templates.types.${type}`)} {label && <b>{label}</b>}</li>)}</ol>
+    </details>)
 }
 
 /** Ce qui sert moins souvent. Se ferme dès qu'on choisit ou qu'on sort */
@@ -95,9 +108,9 @@ export const Templates = ({ guildId, channels, roles, reloadGuild }) => {
 
     const act = async (act, template, onError) => {
         setAsked(null)
-        const result = await run("changeTemplate", { act, template, locale }, { quiet: ["start", "stop", "clean"].includes(act), onError })
+        const result = await run("changeTemplate", { act, template, locale }, { quiet: WORKS.includes(act), onError })
         // le bot a répondu avant d'avoir commencé
-        if (result) setData(["start", "stop", "clean"].includes(act) ? { ...result, templates: result.templates.map(item => item._id === template ? { ...item, status: "RUNNING", progress: null } : item) } : result)
+        if (result) setData(WORKS.includes(act) ? { ...result, templates: result.templates.map(item => item._id === template ? { ...item, status: "RUNNING", progress: null } : item) } : result)
         return result
     }
     const save = async (onError) => {
@@ -149,8 +162,8 @@ export const Templates = ({ guildId, channels, roles, reloadGuild }) => {
     const stateOf = ({ status, enabled, startAt, progress }) => status === "RUNNING" ? ["running", `${t("dashboard.templates.running")}${progress?.total ? ` ${progress.done} / ${progress.total}` : ""}`]
         : status === "ACTIVE" ? ["active", t("dashboard.templates.active")] : enabled ? ["planned", `${t("dashboard.templates.starts")} ${relative(startAt)}`] : ["off", t("dashboard.templates.manual")]
     const errorOf = ({ label, code, text }) => `${label} : ${code && i18n.exists(`dashboard.botError.${code}`) ? t(`dashboard.botError.${code}`) : text}`
-    const questions = { start: ({ kept, actions, steps = [] }) => kept > 0 ? t("dashboard.templates.alreadyThere") : t("dashboard.templates.sureStart", { count: actions.length + steps.reduce((total, { actions }) => total + actions.length, 0) }), clean: ({ kept }) => t("dashboard.templates.sureClean", { count: kept }), delete: ({ name }) => t("dashboard.templates.sureDelete", { name }) }
-    const answers = { start: "start", clean: "clean", delete: "remove" }
+    const questions = { start: ({ kept, actions, steps = [] }) => kept > 0 ? t("dashboard.templates.alreadyThere") : t("dashboard.templates.sureStart", { count: actions.length + steps.reduce((total, { actions }) => total + actions.length, 0) }), clean: ({ kept }) => t("dashboard.templates.sureClean", { count: kept }), test: () => t("dashboard.templates.sureTest"), delete: ({ name }) => t("dashboard.templates.sureDelete", { name }) }
+    const answers = { start: "start", clean: "clean", test: "test", delete: "remove" }
     const dated = data.templates.filter(({ startAt, endAt, repeat }) => startAt && (repeat || new Date(endAt ?? startAt) > Date.now() - 86_400_000) && new Date(startAt) < Date.now() + YEAR).sort((a, b) => new Date(a.startAt) - new Date(b.startAt))
     const presets = data.presets.filter(preset => preset.group === group).sort((a, b) => new Date(a.startAt ?? 0) - new Date(b.startAt ?? 0))
 
@@ -176,6 +189,7 @@ export const Templates = ({ guildId, channels, roles, reloadGuild }) => {
                             <button type="button" className="cancelButton" disabled={busy} onClick={() => open(template)}>{t("dashboard.templates.edit")}</button>
                             <Menu label={`${t("dashboard.templates.moreActions")} : ${title}`} items={[
                                 { name: t("dashboard.templates.share"), onClick: () => share(_id) }, { name: t("dashboard.templates.copy"), onClick: () => act("copy", _id) }, { name: t("dashboard.templates.export"), onClick: () => download(template) },
+                                status === "IDLE" && !isEmpty(template) && !working && { name: t("dashboard.templates.test"), onClick: () => setAsked({ id: _id, act: "test" }) },
                                 kept > 0 && { name: t("dashboard.templates.clean"), danger: true, onClick: () => setAsked({ id: _id, act: "clean" }) }, status === "IDLE" && { name: t("dashboard.templates.remove"), danger: true, onClick: () => setAsked({ id: _id, act: "delete" }) },
                             ]} />
                         </div>
@@ -183,13 +197,14 @@ export const Templates = ({ guildId, channels, roles, reloadGuild }) => {
                     {progress?.total > 0 ? <><progress className="tplProgress" value={progress.done} max={progress.total} aria-label={title} />{progress.waiting > 0 && <p className="hint">{t("dashboard.templates.waiting")}</p>}</> : <Track template={template} />}
                     {status === "ACTIVE" && nextStep && <p className="hint">{t("dashboard.templates.nextStep")} {short(nextStep)}</p>}
                     {startAt && status === "IDLE" && <label className="tplAuto"><Toggle label={`${t("dashboard.templates.enabled")} : ${title}`} checked={enabled} disabled={busy} onChange={(on) => act(on ? "on" : "off", _id)} /> {t("dashboard.templates.enabled")}</label>}
-                    {question && <div className={question === "start" ? "tplAsk" : "tplAsk danger"} role="alert"><p>{questions[question](template)}</p><div>
+                    {question && <div className={["start", "test"].includes(question) ? "tplAsk" : "tplAsk danger"} role="alert"><p>{questions[question](template)}</p><div>
                         <button type="button" className="saveButton" disabled={busy || working} onClick={() => act(question, _id)}>{t(`dashboard.templates.${answers[question]}`)}</button>
                         {question === "start" && <button type="button" className="cancelButton" onClick={() => setPreview(template)}>{t("dashboard.templates.preview")}</button>}
                         <button type="button" className="cancelButton" onClick={() => setAsked(null)}>{t("dashboard.cancel")}</button>
                     </div></div>}
                     {code && shared === _id && <div className="tplAsk"><p>{t("dashboard.templates.codeHint")}</p><div><button type="button" className="tplCode" onClick={() => copyCode(code)}>{code}<span>{t("dashboard.templates.copyCode")}</span></button></div></div>}
-                    {report?.total > 0 && status !== "RUNNING" && <details className="tplReport"><summary>⚠️ {t("dashboard.templates.errors", { count: report.total })}, {date(report.at)}</summary>
+                    {report?.test && status !== "RUNNING" && <Trial report={report} errorOf={errorOf} />}
+                    {report?.total > 0 && !report.test && status !== "RUNNING" && <details className="tplReport"><summary>⚠️ {t("dashboard.templates.errors", { count: report.total })}, {date(report.at)}</summary>
                         <ul>{report.errors.map((error, index) => <li key={index}>{errorOf(error)}</li>)}</ul>
                     </details>}
                 </article>)
