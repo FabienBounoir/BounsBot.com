@@ -4,18 +4,18 @@ import { toast } from 'sonner'
 import * as guildsAPI from "../../utils/API/guildsAPI";
 import { getUserInformations } from "../../utils/API/userAPI";
 
-/** Le bot répond un code quand il refuse, avec un texte pour chacun */
+/** Le bot répond un code quand il refuse, avec un texte pour chacun. « CODE:3 » : la troisième action d'un template */
 export const errorText = (t, i18n, error, fallback = "dashboard.botError.FAILED") => {
-    const key = `dashboard.botError.${error.message}`
-    return t(error.status === 503 || error.name === "TimeoutError" ? "dashboard.error.bot" : i18n.exists(key) ? key : fallback)
+    const [code, number] = String(error.message).split(":"), key = `dashboard.botError.${code}`
+    return (/^\d+$/.test(number) && i18n.exists(key) ? `${t("dashboard.templates.action")} ${number} : ` : "") + t(error.status === 503 || error.name === "TimeoutError" ? "dashboard.error.bot" : i18n.exists(key) ? key : fallback)
 }
 
-/** Actions faites tout de suite par le bot, sans le bouton Enregistrer. `run` renvoie null si le bot a refusé */
+/** Actions faites tout de suite par le bot, sans le bouton Enregistrer. `run` renvoie null si le bot a refusé ; `onError` dit pourquoi */
 export const useBot = (guildId) => {
     const { t, i18n } = useTranslation();
     const [busy, setBusy] = useState(false)
 
-    const run = async (action, data, { quiet } = {}) => {
+    const run = async (action, data, { quiet, onError } = {}) => {
         setBusy(true)
         try {
             const result = await guildsAPI.bot(guildId, action, data)
@@ -25,6 +25,7 @@ export const useBot = (guildId) => {
         catch (error) {
             console.error("Bot action error", action, error)
             toast.error(errorText(t, i18n, error))
+            onError?.(error)
             return null
         }
         finally { setBusy(false) }

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { docsUrl } from "../../utils/docs";
 
 const ANY = ["random", "roll", "countdown", "emoji"]
-const SERVER = ["server", "membercount", "membersLeft", "memberGoal", "channelNamed", "rules", "voiceCount", "boosts", "boostLevel", "serverAge", "bot", "day", "date", "time", ...ANY]
+const SERVER = ["server", "membercount", "membersLeft", "memberGoal", "channelNamed", "rules", "voiceCount", "boosts", "boostLevel", "serverAge", "bot", "day", "date", "year", "nextYear", "time", ...ANY]
 /** Variables proposées selon le texte réglé, les plus utiles d'abord. Même liste que le bot (src/utils/varReplace.js) et que la page « variables » de la documentation : à tenir à jour ensemble */
 const VARIABLES = {
     welcome: ["user", "userMention", "accountAge", ...SERVER, "serverOwner"],
@@ -20,16 +20,16 @@ const VARIABLES = {
 const WITH_VALUE = { random: ["random", "a,b,c"], roll: ["roll", "1-100"], countdown: ["countdown", "25/12"], channelNamed: ["channel", "general"] }
 const written = (name) => `{${WITH_VALUE[name]?.join(":") ?? name}}`
 
-/** Ce que l'on sait du serveur ouvert, pour un aperçu parlant : { user, server, membercount } */
+/** Ce que l'on sait du serveur ouvert, pour un aperçu parlant : { user, server, membercount }, et `date` si le texte part un autre jour, et `own` pour les variables d'un template */
 export const VariableExamples = createContext({})
 
 const useExamples = (kind) => {
-    const { user = "Wumpus", server = "Discord", membercount = 1250 } = useContext(VariableExamples), { language } = useTranslation().i18n
-    const number = (value) => Number(value).toLocaleString(language), today = (options) => new Date().toLocaleDateString(language, options), years = (count) => new Intl.RelativeTimeFormat(language).format(-count, "year")
+    const { user = "Wumpus", server = "Discord", membercount = 1250, date = new Date(), own } = useContext(VariableExamples), { language } = useTranslation().i18n
+    const number = (value) => Number(value).toLocaleString(language), today = (options) => date.toLocaleDateString(language, options), years = (count) => new Intl.RelativeTimeFormat(language).format(-count, "year")
     return {
         user: kind === "birthday" ? `@${user}` : user, pseudo: user, displayname: user, usermention: `@${user}`, server, guild: server, membercount, serverowner: "Wumpus", bot: "@Bouns'Bot",
-        accountage: years(3), serverage: years(5), membersince: years(1), membergoal: 2500, membersleft: Math.max(2500 - membercount, 1), rules: "#rules", voicecount: 7, boostlevel: 2, time: new Date().toLocaleTimeString(language, { timeStyle: "short" }), date: today({ dateStyle: "long" }), day: today({ weekday: "long" }), emoji: "🎉", randomemoji: "🎉",
-        level: 5, nextlevel: 6, xpleft: number(475), xp: number(1250), messages: number(84), channel: "#chat", number: 2, role: "VIP", boosts: 9, nb: number(1250), goal: number(2500), left: number(1250),
+        accountage: years(3), serverage: years(5), membersince: years(1), membergoal: 2500, membersleft: Math.max(2500 - membercount, 1), rules: "#rules", voicecount: 7, boostlevel: 2, time: new Date().toLocaleTimeString(language, { timeStyle: "short" }), date: today({ dateStyle: "long" }), year: date.getFullYear(), nextyear: date.getFullYear() + 1, day: today({ weekday: "long" }), emoji: "🎉", randomemoji: "🎉",
+        level: 5, nextlevel: 6, xpleft: number(475), xp: number(1250), messages: number(84), channel: "#chat", number: 2, role: "VIP", boosts: 9, nb: number(1250), goal: number(2500), left: number(1250), ...own,
     }
 }
 

@@ -265,7 +265,8 @@ a{
     opacity: 0;
 }
 
-.navigationMenu a, span{
+/* :where ne pèse rien : la règle reste la même partout ailleurs */
+.navigationMenu a, span:not(:where(.tplCards *, .tplGallery *, .tplEditor *, .tplCalendar *)){
     font-size: 1rem !important;
     line-height: 1.5rem !important;
     font-weight: 600 !important;

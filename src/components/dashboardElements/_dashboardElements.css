@@ -2185,3 +2185,7 @@ button.listRow:hover {
         font-size: 12px;
     }
 }
+
+.recurrentForm input[type="datetime-local"] {
+    color-scheme: dark;
+}
