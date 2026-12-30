@@ -20,12 +20,13 @@ const MODULES = [
     ["🎮", "community", "gaming", ({ gaming }) => gaming?.channel],
     ["🌟", "channels", "starboard", ({ starChannel }) => isSet(starChannel)],
     ["🔢", "channels", "counter", ({ counterChannel }) => isSet(counterChannel)],
+    ["🎧", "channels", "musicChannel", ({ musicChannel }) => musicChannel?.channel],
 ]
 const COUNTS = [["👥", "members", "members"], ["🚀", "boosts", "community"], ["🎫", "tickets", "tickets"], ["🔨", "sanctions", "infractions"], ["🔁", "recurrents", "recurrents"], ["🎉", "giveaways", "activities"], ["📊", "polls", "activities"], ["💡", "suggestions", "activities"]]
 
 const TOGGLES = {
     textual: [["👋", "heyreaction", "reaction"], ["🏷️", "rename", "rename"], ["🤫", "sheesh", "sheesh"], ["🗣️", "phoneticPun", "phonetic-pun"]],
-    multimedia: [["📻", "radio", "radio"], ["🎵", "musique", "music"], ["💿", "playlist", "playlist"]],
+    multimedia: [["📻", "radio", "radio"], ["🎵", "musique", "music"], ["🗳️", "voteSkip", "voteSkip"], ["📌", "singlePlayer", "singlePlayer"], ["💿", "playlist", "playlist"]],
     activity: [["🎲", "game", "game"], ["🎈", "fun", "fun"]],
 }
 

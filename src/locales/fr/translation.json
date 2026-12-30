@@ -258,6 +258,61 @@
                 "welcomeontheguild": "Bienvenue {{username}} sur le serveur !",
                 "youarethe": "Tu es le {{number}}ème membre",
                 "readRules": "Assure toi de lire les règles !"
+            },
+            "editor": {
+                "title": "Mon visuel",
+                "stage": "Carte : clique sur un élément, puis déplace-le avec la souris ou les flèches",
+                "help": "Clique sur un élément pour le déplacer, tire un coin pour l'agrandir. Flèches : déplacer, Suppr : retirer, Ctrl+Z : annuler.",
+                "start": "Partir d'un modèle",
+                "starts": {
+                    "glass": "Verre",
+                    "portrait": "Portrait",
+                    "polaroid": "Polaroïd",
+                    "poster": "Affiche",
+                    "blank": "Page vide"
+                },
+                "undo": "Annuler",
+                "redo": "Rétablir",
+                "layers": "Éléments",
+                "background": "Fond",
+                "avatar": "Avatar",
+                "text": "Texte",
+                "shape": "Forme",
+                "image": "Image",
+                "up": "Mettre devant",
+                "down": "Mettre derrière",
+                "copy": "Dupliquer",
+                "remove": "Supprimer",
+                "color": "Couleur",
+                "color2": "Dégradé vers",
+                "blur": "Flou",
+                "veil": "Assombrir",
+                "size": "Taille",
+                "weight": "Épaisseur",
+                "weights": {
+                    "300": "Fin",
+                    "400": "Normal",
+                    "600": "Gras",
+                    "800": "Très gras"
+                },
+                "align": "Alignement",
+                "aligns": {
+                    "left": "À gauche",
+                    "center": "Au centre",
+                    "right": "À droite"
+                },
+                "form": "Forme",
+                "forms": {
+                    "rect": "Rectangle",
+                    "round": "Coins arrondis",
+                    "circle": "Rond",
+                    "hexagon": "Hexagone"
+                },
+                "border": "Contour",
+                "borderColor": "Couleur du contour",
+                "angle": "Rotation",
+                "opacity": "Opacité",
+                "shadow": "Ombre"
             }
         },
         "logs": {
@@ -486,7 +541,14 @@
                 "BOOSTS": "Boosts",
                 "ROLE": "Membres d'un rôle",
                 "GOAL": "Prochain objectif"
-            }
+            },
+            "music": {
+                "title": "Salon du lecteur",
+                "description": "Un salon avec un seul message : le lecteur. On y écrit un titre pour le lancer. S'applique tout de suite."
+            },
+            "musicWarning": "Chaque nouveau message y est effacé, même ceux des administrateurs et des autres bots.",
+            "musicCreate": "Créer le salon",
+            "musicNew": "Salon créé"
         },
         "recurrents": {
             "empty": "Aucun message programmé pour le moment.",
@@ -563,6 +625,14 @@
             "prefix": {
                 "title": "Préfixe",
                 "description": "5 caractères au plus."
+            },
+            "voteSkip": {
+                "title": "Vote pour passer une musique",
+                "description": "La moitié du vocal doit être d'accord. On passe toujours son propre morceau, et les DJ et administrateurs aussi."
+            },
+            "singlePlayer": {
+                "title": "Un seul message de lecteur",
+                "description": "Le même message change à chaque musique, tant que personne n'écrit après."
             }
         },
         "pages": {
@@ -610,7 +680,8 @@
             "suggestions": "Suggestions",
             "gaming": "Rôles de jeu",
             "starboard": "Starboard",
-            "counter": "Compteur"
+            "counter": "Compteur",
+            "musicChannel": "Salon musique"
         },
         "overview": {
             "counts": {
@@ -703,7 +774,11 @@
             "stop": "remis comme avant",
             "on": "dates activées",
             "off": "dates éteintes",
-            "delete": "supprimé"
+            "delete": "supprimé",
+            "musicChannel_channel": "Salon musique",
+            "music": "Salon musique",
+            "voteSkip": "Vote pour passer une musique",
+            "singlePlayer": "Un seul message de lecteur"
         },
         "botError": {
             "GUILD_UNAVAILABLE": "Bouns'Bot ne répond pas pour ce serveur.",

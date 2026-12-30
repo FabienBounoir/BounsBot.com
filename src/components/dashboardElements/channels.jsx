@@ -22,6 +22,11 @@ export const Channels = ({ guildId, configuration, setConfiguration, applySaved,
     const ofType = (types) => channels.filter(({ type }) => types.includes(type))
     const restricted = Object.entries(configuration.channelOnly ?? {}).filter(([, rules]) => rules?.length)
     const { starChannel, starMinCount, counterChannel } = configuration
+    const music = configuration.musicChannel?.channel
+    const setMusic = async (data) => {
+        const result = !busy && await run("setPanel", { panel: "music", ...data })
+        if (result) applySaved(() => ({ musicChannel: { channel: result.channel ?? null } }))
+    }
     const nameOf = (id) => channels.find(channel => channel.id === id)?.name ?? id
 
     return (<>
@@ -59,6 +64,14 @@ export const Channels = ({ guildId, configuration, setConfiguration, applySaved,
                         <Picker items={usableRoles(roles, guildId)} value={configuration.counterRole?.[count]} onChange={(role) => change({ counterRole: { ...configuration.counterRole, [count]: role } })} /></label>)}
                 </div></Setting>
             </>}
+        </div></div>
+
+        <div className="block"><h3>🎧 {t("dashboard.modules.musicChannel")}</h3><div className="modules">
+            <Setting emoji="🎵" name="channels.music" control={<Picker label={t("dashboard.channels.music.title")} value={music} onChange={(channel) => setMusic({ channel })}
+                items={music && !channels.some(({ id }) => id === music) ? [{ id: music, name: t("dashboard.channels.musicNew") }, ...ofType([0])] : ofType([0])} />}>
+                <p className="hint">⚠️ {t("dashboard.channels.musicWarning")}</p>
+                {!music && <button type="button" className="cancelButton" disabled={busy} onClick={() => setMusic({ create: true })}>{t("dashboard.channels.musicCreate")}</button>}
+            </Setting>
         </div></div>
 
         <StatChannels guildId={guildId} stats={configuration.statChannels} channels={channels} roles={roles} applySaved={applySaved} />

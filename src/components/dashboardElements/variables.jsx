@@ -45,6 +45,9 @@ const fill = (text, examples) => text.replace(/\{channel:#?([^{}]+)\}/gi, "#$1")
     .replace(/\{random:((?:[^{}]|\{\w+\})+)\}/gi, (_, list) => list.trim().split(",")[0])
     .replace(/\{\{(\w+)\}\}|\{(\w+)\}/g, (found, double, simple) => examples[(double ?? simple).toLowerCase()] ?? found)
 
+/** Remplace les variables d'un texte par leurs exemples */
+export const useFilled = (kind) => { const examples = useExamples(kind); return (text) => fill(text, examples) }
+
 /**
  * Champ de texte à variables : « { » ou le petit bouton du coin ouvre la liste, et la variable choisie s'écrit à l'endroit du curseur.
  * Mêmes propriétés que Form.Control, plus `variables` (une clé de VARIABLES) et `inputRef`
