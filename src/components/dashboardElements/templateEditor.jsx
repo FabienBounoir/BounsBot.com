@@ -1,14 +1,14 @@
 import { useContext, useEffect, useRef, useState } from "react"
 import { Form } from 'react-bootstrap/'
-import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { useBot } from "./bot";
 import { CATEGORY, MultiPicker, Picker, usableRoles } from "./settings";
 import { DAY, addMinutes, afterOf, atOf, between, fromField, stepDate, tintOf, toField, useMoments } from "./templateParts";
 import { TemplatePreview } from "./templatePreview";
 import { VariableExamples, VariableField } from "./variables";
+import { ImageField } from "./imageField";
+import { THEME_COUNT, themeName } from "../../utils/welcomeCards.mjs";
 
-const MAX_ACTIONS = 100, MAX_END = 25, MAX_STEPS = 40, MAX_FILE = 700_000, MAX_VARS = 60
+const MAX_ACTIONS = 100, MAX_END = 25, MAX_STEPS = 40, MAX_VARS = 60
 /**
  * Champs de chaque action : { champ: contrôle }. Même liste que le bot (READ dans src/utils/templateRead.js), qui vérifie tout
  */
@@ -64,30 +64,6 @@ const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), byte =
 
 const permissionNames = (language) => PERMISSIONS.map(id => ({ id, name: language.startsWith("fr") ? FRENCH[id] : id.replace(/(?<=[a-z])(?=[A-Z])/g, " ") }))
 const FRENCH = { ViewChannel: "Voir les salons", SendMessages: "Envoyer des messages", AddReactions: "Ajouter des réactions", AttachFiles: "Joindre des fichiers", EmbedLinks: "Intégrer des liens", UseExternalEmojis: "Emojis d'autres serveurs", CreatePublicThreads: "Créer des fils", Connect: "Se connecter en vocal", Speak: "Parler", Stream: "Partager son écran", PrioritySpeaker: "Voix prioritaire", ChangeNickname: "Changer son pseudo", CreateInstantInvite: "Créer une invitation", MentionEveryone: "Mentionner @everyone", ManageMessages: "Gérer les messages", ManageThreads: "Gérer les fils", ManageNicknames: "Gérer les pseudos", MuteMembers: "Rendre muet", DeafenMembers: "Mettre en sourdine", MoveMembers: "Déplacer des membres", ModerateMembers: "Exclure temporairement", KickMembers: "Expulser", BanMembers: "Bannir", ManageEvents: "Gérer les événements", ManageGuildExpressions: "Gérer les emojis", ManageChannels: "Gérer les salons", ManageRoles: "Gérer les rôles", ManageGuild: "Gérer le serveur", Administrator: "Administrateur" }
-
-const ImageField = ({ guildId, label, value, onChange }) => {
-    const { t } = useTranslation();
-    const { busy, run } = useBot(guildId)
-    const send = (event) => {
-        const [file] = event.target.files
-        event.target.value = ""
-        if (!file) return
-        if (file.size > MAX_FILE) return toast.error(t("dashboard.templates.fileTooBig"))
-        const reader = new FileReader()
-        reader.onload = async () => {
-            const link = await run("uploadImage", { data: reader.result }, { quiet: true })
-            if (link) onChange(link)
-        }
-        reader.readAsDataURL(file)
-    }
-    return (
-        <div className="templateImage">
-            {value && <img src={value} alt="" height="38" />}
-            <Form.Control aria-label={label} placeholder="https://i.imgur.com/….png" value={value ?? ""} onChange={(event) => onChange(event.target.value.trim())} />
-            <label className="cancelButton">{busy ? "…" : t("dashboard.templates.chooseFile")}<input type="file" hidden accept="image/png,image/jpeg,image/gif" disabled={busy} onChange={send} /></label>
-        </div>
-    )
-}
 
 /** Couleur : une valeur, ou une variable du template */
 const ColorField = ({ label, value, onChange, colors = [], empty }) => (
@@ -151,7 +127,7 @@ const Field = ({ kind, name, type, action, set, items, guildId }) => {
         colors: () => <div className="templateButtons">{[...value ?? [], ""].slice(0, 5).map((color, index, list) => <ColorField key={index} label={`${label} ${index + 1}`} value={color} colors={items.colors} empty={index ? t("dashboard.templates.addColor") : empty} onChange={(next) => set({ [name]: list.map((other, at) => at === index ? next : other).filter(Boolean) })} />)}</div>,
         // non contrôlé : l'espace tapé entre deux emojis ne doit pas disparaître
         emojis: () => <Form.Control aria-label={label} placeholder="👍 👎" defaultValue={(value ?? []).join(" ")} onChange={(event) => set({ [name]: [...new Set(event.target.value.split(/\s+/).filter(Boolean))].slice(0, 20) })} />,
-        design: () => <Form.Select aria-label={label} value={value ?? ""} onChange={(event) => set({ [name]: event.target.value === "" ? null : Number(event.target.value) })}><option value="">{empty}</option><option value={-1}>⛔️ {t("dashboard.welcome.guild.dontsendcard")}</option>{[0, 1, 2, 3].map(theme => <option key={theme} value={theme}>🃏 {t("dashboard.welcome.guild.theme")} {theme + 1}</option>)}</Form.Select>,
+        design: () => <Form.Select aria-label={label} value={value ?? ""} onChange={(event) => set({ [name]: event.target.value === "" ? null : Number(event.target.value) })}><option value="">{empty}</option><option value={-1}>⛔️ {t("dashboard.welcome.guild.dontsendcard")}</option>{Array.from({ length: THEME_COUNT }, (_, theme) => <option key={theme} value={theme}>🃏 {themeName(theme, i18n.language)}</option>)}</Form.Select>,
         opacity: () => <Form.Select aria-label={label} value={value ?? ""} onChange={(event) => set({ [name]: event.target.value === "" ? null : Number(event.target.value) })}><option value="">{empty}</option>{Array.from({ length: 11 }, (_, step) => step / 10).map(part => <option key={part} value={part}>{Math.round(part * 100)} %</option>)}</Form.Select>,
         buttons: () => <ButtonsField value={value ?? []} roles={items.roles} onChange={(buttons) => set({ buttons })} />,
         roles: () => <div className="channelExcluded"><MultiPicker label={label} items={items.roles} values={value ?? []} onChange={(roles) => set({ roles, rolesAccess: roles.length ? action.rolesAccess || "open" : "" })} /></div>,

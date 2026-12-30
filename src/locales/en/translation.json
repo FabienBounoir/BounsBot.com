@@ -258,6 +258,61 @@
                 "welcomeontheguild": "Welcome {{username}} to the server!",
                 "youarethe": "You are the {{number}}th member",
                 "readRules": "Make sure to read the rules!"
+            },
+            "editor": {
+                "title": "My own design",
+                "stage": "Card: click an item, then move it with the mouse or the arrow keys",
+                "help": "Click an item to move it, drag a corner to resize it. Arrows: move, Delete: remove, Ctrl+Z: undo.",
+                "start": "Start from a design",
+                "starts": {
+                    "glass": "Glass",
+                    "portrait": "Portrait",
+                    "polaroid": "Polaroid",
+                    "poster": "Poster",
+                    "blank": "Blank page"
+                },
+                "undo": "Undo",
+                "redo": "Redo",
+                "layers": "Items",
+                "background": "Background",
+                "avatar": "Avatar",
+                "text": "Text",
+                "shape": "Shape",
+                "image": "Image",
+                "up": "Bring forward",
+                "down": "Send backward",
+                "copy": "Duplicate",
+                "remove": "Delete",
+                "color": "Color",
+                "color2": "Gradient to",
+                "blur": "Blur",
+                "veil": "Darken",
+                "size": "Size",
+                "weight": "Weight",
+                "weights": {
+                    "300": "Light",
+                    "400": "Regular",
+                    "600": "Bold",
+                    "800": "Extra bold"
+                },
+                "align": "Alignment",
+                "aligns": {
+                    "left": "Left",
+                    "center": "Center",
+                    "right": "Right"
+                },
+                "form": "Shape",
+                "forms": {
+                    "rect": "Rectangle",
+                    "round": "Rounded corners",
+                    "circle": "Circle",
+                    "hexagon": "Hexagon"
+                },
+                "border": "Border",
+                "borderColor": "Border color",
+                "angle": "Rotation",
+                "opacity": "Opacity",
+                "shadow": "Shadow"
             }
         },
         "logs": {
@@ -486,7 +541,14 @@
                 "BOOSTS": "Boosts",
                 "ROLE": "Members with a role",
                 "GOAL": "Next goal"
-            }
+            },
+            "music": {
+                "title": "Player channel",
+                "description": "A channel with a single message: the player. Type a title there to play it. Applied right away."
+            },
+            "musicWarning": "Every new message is deleted there, even from administrators and other bots.",
+            "musicCreate": "Create the channel",
+            "musicNew": "Channel created"
         },
         "recurrents": {
             "empty": "No scheduled message yet.",
@@ -563,6 +625,14 @@
             "prefix": {
                 "title": "Prefix",
                 "description": "5 characters at most."
+            },
+            "voteSkip": {
+                "title": "Vote to skip",
+                "description": "Half of the voice channel must agree. You can always skip your own track, and so can DJs and administrators."
+            },
+            "singlePlayer": {
+                "title": "Single player message",
+                "description": "The same message changes with each track, as long as nobody writes after it."
             }
         },
         "pages": {
@@ -610,7 +680,8 @@
             "suggestions": "Suggestions",
             "gaming": "Game roles",
             "starboard": "Starboard",
-            "counter": "Counting"
+            "counter": "Counting",
+            "musicChannel": "Music channel"
         },
         "overview": {
             "counts": {
@@ -703,7 +774,11 @@
             "stop": "put back",
             "on": "dates on",
             "off": "dates off",
-            "delete": "deleted"
+            "delete": "deleted",
+            "musicChannel_channel": "Music channel",
+            "music": "Music channel",
+            "voteSkip": "Vote to skip",
+            "singlePlayer": "Single player message"
         },
         "botError": {
             "GUILD_UNAVAILABLE": "Bouns'Bot is not answering for this server.",
